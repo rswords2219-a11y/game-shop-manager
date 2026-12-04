@@ -16,6 +16,13 @@ jobs:
           python-version: '3.12'
       - name: Build
         run: python3 build.py
+      - name: Create the Pages project if it does not exist yet
+        continue-on-error: true
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages project create game-shop-manager --production-branch=main
       - name: Deploy
         uses: cloudflare/wrangler-action@v3
         with:
