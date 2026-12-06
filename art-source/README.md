@@ -46,3 +46,10 @@ one long shop with the back wall facing the camera and slim pillars instead of w
 (lobby, repair, paint, detail). With the back wall facing the camera, front-view items work without redrawing.
 It is a reference for the art tool to redraw (prompt in the board's Prompt helper), not final art.
 `tools/open_floor_mockup.py` rebuilds it.
+
+## December 6 update
+
+- New lobby set (rooms and all 9 props). The chairs are drawn from behind, facing the back wall.
+- `*-clean.png`: the trash can removed (`tools/remove_lobby_trash_can.py`, a warped mirror of the right wall) and the shared lighting pass applied (`tools/room_lighting.py`: bloom from lights and windows, slight warm balance, soft vignette). The game copies in `public/art/` are made from these.
+- `rusty-paint-bg-1` is drawn from a different camera than the lobby, so it does not line up with the other rooms; regenerate it from the room handoff doc.
+- `public/art/rusty/open-floor/`: the open-floor layout mockup, rebuilt from the new lobby art in four 1152x864 sections.
