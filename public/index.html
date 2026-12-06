@@ -345,6 +345,26 @@ body{overscroll-behavior:none;-webkit-user-select:none;user-select:none}
  .lot{grid-template-columns:repeat(4,minmax(0,200px))}
  .front{height:300px}
 }
+/* Rusty's open-floor shop */
+.rnote{margin:10px 2px 6px}
+.rpano{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border:3px solid var(--line);border-radius:20px;box-shadow:0 5px 0 var(--line);background:#141a33;margin:0 0 14px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.rroom{flex:0 0 auto;width:min(100%,calc(64vh * 4 / 3));aspect-ratio:4/3;position:relative;scroll-snap-align:start;background:center/cover no-repeat;overflow:hidden}
+.rtag{position:absolute;left:10px;top:10px;z-index:30;background:#141a33cc;color:#fff;font-weight:900;font-size:13px;padding:4px 10px;border-radius:999px;pointer-events:none}
+.ri{position:absolute;padding:0;margin:0;border:0;background:none;line-height:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ri img{width:100%;height:auto;display:block;transform-origin:50% 100%;pointer-events:none;-webkit-user-select:none;user-select:none}
+.ri:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.ri.buy{width:40px;height:40px;margin-left:-20px;border-radius:50%;background:var(--yel);border:3px solid var(--line);box-shadow:0 3px 0 var(--line);display:grid;place-items:center;font:900 24px/1 system-ui;color:var(--line);animation:rbob 1.6s ease-in-out infinite}
+.ri.buy.lock{background:#4a5078;color:#fff;font-size:16px;animation:none;opacity:.85}
+.ri.pop img{animation:rpop .8s ease-out}
+.ri.pop::after{content:'';position:absolute;left:50%;top:40%;width:20px;height:20px;margin:-10px;border-radius:50%;box-shadow:0 -40px 0 -4px #fff6a8,28px -28px 0 -5px #ffd23d,40px 0 0 -4px #fff6a8,28px 28px 0 -5px #ffd23d,0 40px 0 -4px #fff6a8,-28px 28px 0 -5px #ffd23d,-40px 0 0 -4px #fff6a8,-28px -28px 0 -5px #ffd23d;animation:rspark .8s ease-out forwards;pointer-events:none}
+@keyframes rpop{0%{filter:brightness(2.2);scale:.7}55%{scale:1.1}100%{filter:none;scale:1}}
+@keyframes rspark{0%{opacity:1;scale:.3}100%{opacity:0;scale:1.6}}
+@keyframes rbob{50%{translate:0 -5px}}
+.rprev{background:#0e1430;border:3px solid var(--line);border-radius:16px;display:grid;place-items:center;padding:10px;margin:8px 0}
+.rprev img{max-width:100%;max-height:34vh;object-fit:contain}
+.rprev.ghost img{opacity:.85}
+.rlv i{width:34px;height:10px}
+@media (prefers-reduced-motion:reduce){.ri.buy,.ri.pop img,.ri.pop::after{animation:none}}
 </style>
 </head>
 <body>
@@ -427,7 +447,7 @@ const SUPS=[{t:'a cracked bumper reinforcement behind the cover',k:'parts'},{t:'
 const NAMES=['Rosa','Mr. Patel','Jen','Big Mike','Aunt Carol','Theo','Priya','Duke','Mrs. Kim','Leo','Sam','Nadia','Frank','Ivy','Omar','Gloria','Wes','Tia'];
 /* ---------- progression data ---------- */
 const SHOPS=[
- {id:'rusty',n:"Rusty's Corner",sign:"RUSTY'S",bays:1,max:2,cls:['eco'],cost:0,lvl:1,stars:0,pay:1,um:1,d:'A one-man shop with a cracked sign. Rusty retired and left you the keys.'},
+ {id:'rusty',n:"Rusty's Garage",sign:"RUSTY'S",bays:1,max:2,cls:['eco'],cost:0,lvl:1,stars:0,pay:1,um:1,d:'A one-man shop with a cracked sign. Rusty retired and left you the keys.'},
  {id:'two',n:'Two-Bay Garage',sign:'TWO-BAY',bays:2,max:3,cls:['eco','suv'],cost:6000,lvl:8,stars:45,pay:1.25,um:2,d:'Room for two cars, a parts counter, your first crew, and a buyer card for the auction yard.'},
  {id:'main',n:'Main Street Collision',sign:'MAIN ST',bays:3,max:4,cls:['eco','suv','lux'],cost:25000,lvl:16,stars:45,pay:1.6,um:4,d:'A real storefront on Main Street. Insurance work, a frame rack and rush hour.'},
  {id:'cert',n:'Certified Collision Center',sign:'CERTIFIED',bays:4,max:4,cls:['suv','lux','exo'],cost:80000,lvl:25,stars:45,pay:2,um:8,d:'Factory certified. VIP owners, exotics and hail-storm season.'},
@@ -446,6 +466,54 @@ const UPS=[
  {k:'shelf',n:'Parts shelf',d:'Aftermarket parts are in stock: no waiting on the truck.',base:[900],from:1},
  {k:'rack',n:'Frame rack',d:'Take T-bone frame jobs, the biggest tickets in town.',base:[2500],from:2}];
 const DECOR=[{k:'sign',n:'Fix the sign',d:'New letters and fresh paint out front.',base:400},{k:'floor',n:'Epoxy floor',d:'Grind out the oil stains and coat the floor.',base:900},{k:'lights',n:'New shop lights',d:'Every fixture working, bright and even.',base:1500},{k:'lounge',n:'Customer lounge',d:'Coffee, a TV and comfy chairs.',base:2500}];
+/* ---- Rusty's Garage: open-floor shop with upgradable items (data from art/rusty/rusty-shop.json) ---- */
+const RROOMS=[["lobby", "art/rusty/rooms/lobby.webp"], ["repair", "art/rusty/rooms/repair.webp"], ["paint", "art/rusty/rooms/paint.webp"], ["detail", "art/rusty/rooms/detail.webp"]];
+const RNAME={lobby:'Lobby',repair:'Repair area',paint:'Paint shop',detail:'Detail bay'};
+const RITEMS=[{"id":"door","room":"lobby","name":"Entry door","oneTime":false,"unlockShopLevel":1,"effect":"Customers arrive a little more often","art":["art/rusty/items/door-1.webp","art/rusty/items/door-2.webp","art/rusty/items/door-3.webp"],"x":0.5069,"y":0.7051,"z":1,"w":[0.2518,0.252,0.252],"sy":[136,136,136],"rotate":[0,0,0],"turn":[0,0,0],"tilt":[0,0,0],"mirror":false},{"id":"desk","room":"lobby","name":"Front counter","oneTime":false,"unlockShopLevel":1,"effect":"Customers check in faster","art":["art/rusty/items/desk-1.webp","art/rusty/items/desk-2.webp","art/rusty/items/desk-3.webp"],"x":0.1958,"y":0.9704,"z":3,"w":[0.33,0.36,0.36],"sy":[100,100,100],"rotate":[0,0,0],"turn":[0,0,0],"tilt":[0,0,0],"mirror":false},{"id":"chairs","room":"lobby","name":"Waiting chairs","oneTime":false,"unlockShopLevel":1,"effect":"Customers wait longer before walking out","art":["art/rusty/items/chair-1.webp","art/rusty/items/chair-2.webp","art/rusty/items/chair-3.webp"],"x":0.7792,"y":0.9536,"z":2,"w":[0.4407,0.441,0.4547],"sy":[100,100,100],"rotate":[0,0,0],"turn":[0,0,0],"tilt":[0,0,0],"mirror":false},{"id":"tv","room":"lobby","name":"TV","oneTime":false,"unlockShopLevel":1,"effect":"Customers lose patience more slowly","art":["art/rusty/items/tv-1.webp","art/rusty/items/tv-2.webp","art/rusty/items/tv-3.webp"],"x":0.8027,"y":0.5268,"z":1,"w":[0.165,0.2284,0.2899],"sy":[100,100,100],"rotate":[0,0,0],"turn":[0,0,0],"tilt":[0,0,0],"mirror":false},{"id":"neonsign","room":"lobby","name":"Retro neon sign","oneTime":true,"unlockShopLevel":10,"effect":"Customer satisfaction up: bigger tips","art":["art/rusty/items/neonsign.webp"],"x":0.198,"y":0.4294,"z":1,"w":[0.16],"sy":[100],"rotate":[0],"turn":[0],"tilt":[0],"mirror":false},{"id":"gaspump","room":"lobby","name":"Old gas pump","oneTime":true,"unlockShopLevel":15,"effect":"Customer satisfaction up: bigger tips","art":["art/rusty/items/gaspump.webp"],"x":0.9528,"y":0.7296,"z":4,"w":[0.1322],"sy":[100],"rotate":[0],"turn":[0],"tilt":[0],"mirror":false},{"id":"lift","room":"repair","name":"Car lift","oneTime":false,"unlockShopLevel":1,"effect":"Cars go up and down faster","art":["art/rusty/items/lift-1.webp","art/rusty/items/lift-2.webp","art/rusty/items/lift-3.webp"],"x":0.5827,"y":0.8271,"z":3,"w":[0.52,0.52,0.52],"sy":[80,80,80],"rotate":[0,0,0],"turn":[0,0,0],"tilt":[0,0,0],"mirror":false},{"id":"toolchest","room":"repair","name":"Tool chest","oneTime":false,"unlockShopLevel":1,"effect":"Dent and sanding jobs take fewer swipes","art":["art/rusty/items/toolchest-1.webp","art/rusty/items/toolchest-2.webp","art/rusty/items/toolchest-3.webp"],"x":0.172,"y":0.771,"z":2,"w":[0.2251,0.2427,0.3342],"sy":[100,100,131.5],"rotate":[0,0,0],"turn":[0,0,0],"tilt":[0,0,0],"mirror":false},{"id":"welder","room":"repair","name":"Welder","oneTime":false,"unlockShopLevel":1,"effect":"Wider green zone on frame jobs","art":["art/rusty/items/welder-1.webp","art/rusty/items/welder-2.webp","art/rusty/items/welder-3.webp"],"x":0.9,"y":0.7499,"z":3,"w":[0.2,0.165,0.16],"sy":[100,100,140.5],"rotate":[0,0,0],"turn":[0,0,0],"tilt":[0,0,0],"mirror":false},{"id":"creeper","room":"repair","name":"Creeper","oneTime":false,"unlockShopLevel":1,"effect":"Jobs under the car take fewer taps","art":["art/rusty/items/creeper-1.webp","art/rusty/items/creeper-2.webp","art/rusty/items/creeper-3.webp"],"x":0.1762,"y":0.9746,"z":4,"w":[0.28,0.28,0.315],"sy":[100,100,100],"rotate":[0,0,0],"turn":[0,0,0],"tilt":[0,0,0],"mirror":false},{"id":"lights","room":"repair","name":"Shop lights","oneTime":false,"unlockShopLevel":1,"effect":"Paint shade test shows fewer wrong swatches","art":["art/rusty/items/lights-1.webp","art/rusty/items/lights-2.webp","art/rusty/items/lights-3.webp"],"x":0.4727,"y":0.2469,"z":5,"w":[0.34,0.34,0.34],"sy":[100,100,100],"rotate":[0,0,0],"turn":[0,0,0],"tilt":[0,0,0],"mirror":false},{"id":"poster","room":"repair","name":"Inspiration poster","oneTime":true,"unlockShopLevel":12,"effect":"Rusty works a little faster on every job","art":["art/rusty/items/poster.webp"],"x":0.8802,"y":0.391,"z":1,"w":[0.1524],"sy":[100],"rotate":[0],"turn":[0],"tilt":[0],"mirror":false},{"id":"sander","room":"repair","name":"Vacuum sander","oneTime":true,"unlockShopLevel":18,"effect":"Sanding takes fewer rubs, never needs a redo","art":["art/rusty/items/sander.webp"],"x":0.8961,"y":0.9863,"z":4,"w":[0.1557],"sy":[100],"rotate":[0],"turn":[0],"tilt":[0],"mirror":false},{"id":"booth","room":"paint","name":"Paint booth","oneTime":false,"unlockShopLevel":3,"effect":"Spraying is faster and less likely to need a redo","art":["art/rusty/items/booth-1.webp","art/rusty/items/booth-2.webp","art/rusty/items/booth-3.webp"],"x":0.6987,"y":0.8807,"z":1,"w":[0.6,0.68,0.68],"sy":[100,100,100],"rotate":[0,0,0],"turn":[0,0,0],"tilt":[0,0,0],"mirror":false},{"id":"mixing","room":"paint","name":"Mixing station","oneTime":false,"unlockShopLevel":3,"effect":"Paint jobs cost less","art":["art/rusty/items/mixing-1.webp","art/rusty/items/mixing-2.webp","art/rusty/items/mixing-3.webp"],"x":0.2207,"y":0.737,"z":2,"w":[0.184,0.1858,0.3142],"sy":[100,100,100],"rotate":[0,0,0],"turn":[0,0,0],"tilt":[0,0,0],"mirror":false},{"id":"airfilter","room":"paint","name":"Air filtration unit","oneTime":false,"unlockShopLevel":3,"effect":"Fewer flaws on paint jobs","art":["art/rusty/items/airfilter-1.webp","art/rusty/items/airfilter-2.webp","art/rusty/items/airfilter-3.webp"],"x":0.1033,"y":0.4083,"z":1,"w":[0.14,0.16,0.18],"sy":[100,100,100],"rotate":[0,0,0],"turn":[0,0,0],"tilt":[0,0,0],"mirror":false},{"id":"respirator","room":"paint","name":"Respirator","oneTime":false,"unlockShopLevel":3,"effect":"Painter sprays faster","art":["art/rusty/items/respirator-1.webp","art/rusty/items/respirator-2.webp","art/rusty/items/respirator-3.webp"],"x":0.4185,"y":0.5965,"z":2,"w":[0.07,0.0961,0.1612],"sy":[100,100,100],"rotate":[0,0,0],"turn":[0,0,0],"tilt":[0,0,0],"mirror":false},{"id":"paintgun","room":"paint","name":"Paint gun","oneTime":false,"unlockShopLevel":3,"effect":"Fewer swipes, smoother finish","art":["art/rusty/items/paintgun-1.webp","art/rusty/items/paintgun-2.webp","art/rusty/items/paintgun-3.webp"],"x":0.5408,"y":0.6823,"z":2,"w":[0.06,0.065,0.07],"sy":[100,100,100],"rotate":[0,0,0],"turn":[0,0,0],"tilt":[0,0,0],"mirror":false},{"id":"baydoor","room":"detail","name":"Bay door","oneTime":false,"unlockShopLevel":1,"effect":"Cars roll in and out of detailing faster","art":["art/rusty/items/baydoor-1.webp","art/rusty/items/baydoor-2.webp","art/rusty/items/baydoor-3.webp"],"x":0.5044,"y":0.7071,"z":0,"w":[0.44,0.4678,0.44],"sy":[68,68,68],"rotate":[0,0,0],"turn":[0,0,0],"tilt":[0,0,0],"mirror":false},{"id":"wash","room":"detail","name":"Wash station","oneTime":false,"unlockShopLevel":1,"effect":"Washing and scrubbing go faster","art":["art/rusty/items/wash-1.webp","art/rusty/items/wash-2.webp","art/rusty/items/wash-3.webp"],"x":0.6614,"y":0.8847,"z":2,"w":[0.16,0.2,0.6075],"sy":[100,100,100],"rotate":[0,0,0],"turn":[0,0,0],"tilt":[0,0,0],"mirror":false},{"id":"detailcart","room":"detail","name":"Detail cart","oneTime":false,"unlockShopLevel":1,"effect":"Shine bonus on every handoff: bigger tips","art":["art/rusty/items/detailcart-1.webp","art/rusty/items/detailcart-2.webp","art/rusty/items/detailcart-3.webp"],"x":0.1517,"y":0.7381,"z":2,"w":[0.2077,0.2183,0.1708],"sy":[100,100,100],"rotate":[0,0,0],"turn":[0,0,0],"tilt":[0,0,0],"mirror":false},{"id":"vacuum","room":"detail","name":"Shop vacuum","oneTime":true,"unlockShopLevel":21,"effect":"Interior cleaning jobs go much faster","art":["art/rusty/items/vacuum.webp"],"x":0.2202,"y":0.8901,"z":3,"w":[0.1322],"sy":[100],"rotate":[0],"turn":[0],"tilt":[0],"mirror":false},{"id":"grille","room":"detail","name":"Classic car grille","oneTime":true,"unlockShopLevel":24,"effect":"Customer satisfaction up: bigger tips","art":["art/rusty/items/grille.webp"],"x":0.1685,"y":0.4376,"z":1,"w":[0.1847],"sy":[100],"rotate":[0],"turn":[0],"tilt":[0],"mirror":false}];
+const RIT=Object.fromEntries(RITEMS.map(i=>[i.id,i]));
+// Prices: first guess, tune in beta. Upgradable: [level 2, level 3]. One-time buys: one price.
+const RCOST={door:[600,1800],desk:[500,1500],chairs:[400,1200],tv:[450,1300],lift:[900,2400],toolchest:[500,1400],welder:[800,2000],creeper:[300,900],lights:[600,1600],
+ booth:[1000,2600],mixing:[700,1800],airfilter:[600,1600],respirator:[400,1100],paintgun:[500,1400],baydoor:[700,1800],wash:[500,1400],detailcart:[450,1300],
+ neonsign:1500,gaspump:2500,poster:900,sander:2000,vacuum:2200,grille:3000};
+// Effects: first guess, tune in beta. Items without a hook yet (door, lift, welder, creeper, paint gear, wash, bay door,
+// poster, sander, vacuum) are bought and shown but have no gameplay effect yet. TODO: wire them in Phase 2.
+const RTUNE={chairs:.88,tv:.92,desk:.95,satDrain:.04,satTip:.05,cartTip:.04};
+const isRusty=()=>SHOPS[S.cur].id==='rusty';
+const rLv=id=>{const v=S.shops.rusty.items[id];return v!=null?v:(RIT[id].oneTime?0:1)};
+const rOpen=id=>nextLevel(0)>=RIT[id].unlockShopLevel;
+const rCost=id=>{const c=RCOST[id],l=rLv(id);return RIT[id].oneTime?(l?null:c):(l>=3?null:c[l-1])};
+const waitMul=()=>isRusty()?Math.pow(RTUNE.chairs,rLv('chairs')-1)*Math.pow(RTUNE.tv,rLv('tv')-1)*Math.pow(RTUNE.desk,rLv('desk')-1):Math.pow(.8,S.up.wait);
+const satN=()=>isRusty()?['neonsign','gaspump','grille'].filter(k=>rLv(k)).length:decorN();
+const upTools=()=>isRusty()?rLv('toolchest')-1:S.up.tools;
+const upBooth=()=>isRusty()?rLv('lights')-1:S.up.booth;
+const cartTip=()=>isRusty()?RTUNE.cartTip*(rLv('detailcart')-1):0;
+function rItemHTML(it){
+ const l=rLv(it.id),n=Math.max(0,l-1),w=it.w[Math.min(n,it.w.length-1)],sy=(it.sy[Math.min(n,it.sy.length-1)]||100)/100,a=t=>(t&&t[Math.min(n,t.length-1)])||0;
+ if(it.oneTime&&!l){const open=rOpen(it.id);
+  return `<button class="ri buy ${open?'':'lock'}" data-act="ritem" data-k="${it.id}" style="left:${(it.x*100).toFixed(2)}%;bottom:${((1-it.y)*100+3).toFixed(2)}%;z-index:${it.z+10}" aria-label="${esc(it.name)}: ${open?'for sale':'locked'}"><span>${open?'+':'&#128274;'}</span></button>`}
+ const src=it.art[Math.min(n,it.art.length-1)],tf=`perspective(900px) rotateY(${a(it.turn)}deg) rotateX(${a(it.tilt)}deg) rotate(${a(it.rotate)}deg) scaleY(${sy})${it.mirror?' scaleX(-1)':''}`;
+ return `<button class="ri" data-act="ritem" data-k="${it.id}" data-rid="${it.id}" style="left:${((it.x-w/2)*100).toFixed(2)}%;bottom:${((1-it.y)*100).toFixed(2)}%;width:${(w*100).toFixed(2)}%;z-index:${it.z}" aria-label="${esc(it.name)}${it.oneTime?'':', level '+l}"><img src="${src}" alt="" style="transform:${tf}" draggable="false"></button>`}
+function rustyShopHTML(){
+ const bays=UPS.find(u=>u.k==='bays'),bl=S.up.bays,bmx=upMax(bays),bc=upCost(bays,bl);
+ const can=bc&&S.cash>=bc.cash;
+ return `<p class="note rnote">Swipe through the shop. Tap anything to upgrade it; tap a <b>+</b> to buy something new.</p>
+ <div class="rpano" tabindex="0" aria-label="Rusty's Garage">${RROOMS.map(([id,src])=>`<div class="rroom" style="background-image:url('${src}')"><span class="rtag">${RNAME[id]}</span>${RITEMS.filter(i=>i.room===id).map(rItemHTML).join('')}</div>`).join('')}</div>
+ <div class="panelc"><div class="row"><div><b>${bays.n}</b><p>${bays.d}</p><div class="lv">${Array.from({length:bmx},(_,i)=>`<i class="${i<bl?'on':''}"></i>`).join('')}</div></div><button class="btn ${can?'pri':''}" data-act="buy" data-k="bays" ${can?'':'disabled'}>${bc?money(bc.cash):'Maxed'}</button></div></div>`}
+function rItemOpen(id){
+ const it=RIT[id],l=rLv(id),c=rCost(id),open=rOpen(id),src=it.art[Math.min(Math.max(0,l-1),it.art.length-1)];
+ const dots=it.oneTime?'':`<div class="lv rlv">${[1,2,3].map(i=>`<i class="${i<=l?'on':''}"></i>`).join('')}</div>`;
+ const status=!open?`Unlocks at Rusty's level ${it.unlockShopLevel}.`:it.oneTime?(l?'Owned.':'One-time buy.'):(c==null?'Fully upgraded.':`Level ${l} of 3.`);
+ const btns=[];
+ if(open&&c!=null)btns.push({t:`${it.oneTime?'Buy':'Upgrade'} for ${money(c)}`,cls:S.cash>=c?'pri':'',f:()=>rBuy(id)});
+ btns.push({t:'Close'});
+ modal(`<h2>${esc(it.name)}</h2><div class="rprev ${it.oneTime&&!l?'ghost':''}"><img src="${src}" alt=""></div>${dots}<p>${esc(it.effect)}</p><p class="note">${status}</p>`,btns)}
+function rBuy(id){
+ const c=rCost(id);if(c==null||!rOpen(id))return;if(S.cash<c)return toast('Not enough cash','bad');
+ S.cash-=c;S.shops.rusty.items[id]=RIT[id].oneTime?1:rLv(id)+1;save();
+ const sc=$('.rpano'),x=sc?sc.scrollLeft:0,top=$('#hub').scrollTop;renderHub();
+ const p=$('.rpano');if(p)p.scrollLeft=x;$('#hub').scrollTop=top;
+ const el=document.querySelector(`[data-rid="${id}"]`);if(el){el.classList.add('pop');setTimeout(()=>el.classList.remove('pop'),900)}
+ toast(RIT[id].oneTime?`${RIT[id].name}: bought`:`${RIT[id].name}: level ${rLv(id)}`,'cash')}
 const TIPS={
  '0-1':'Tap a car in the lot to pull it onto the lift, then tap the bay to work it. Fast work earns tips.',
  '0-3':'Paint time. Compare each swatch with the factory side. If none is dead-on, pay for the blend.',
@@ -499,7 +567,7 @@ const KEY='shopManager.v1';
 const FMAX=10,FMS=12*60000;
 const dstr=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const today=()=>dstr(new Date());
-const newShop=o=>({owned:!!o,stars:[],up:{bays:0,tools:0,wait:0,booth:0,shelf:0,rack:0},decor:{}});
+const newShop=o=>({owned:!!o,stars:[],up:{bays:0,tools:0,wait:0,booth:0,shelf:0,rack:0},decor:{},items:{}});
 const fresh=()=>({v:2,cur:0,day:1,cash:800,gems:10,xp:0,lvl:1,fuel:FMAX,fuelAt:Date.now(),boost:{coffee:1,spray:1,tow:1,turbo:1},crew:[],garage:[],lots:[],lotsDay:0,stats:{cars:0,flips:0,profit:0,perfect:0,shifts:0,seized:0},shops:Object.fromEntries(SHOPS.map((s,i)=>[s.id,newShop(i===0)])),daily:{last:'',streak:0},ch:{date:'',list:[]},ach:{},book:{},seen:{}});
 let S=null,D=null,tab='lv',view='shop',PB={};
 const shop=(i=S.cur)=>S.shops[SHOPS[i].id];
@@ -507,7 +575,7 @@ function wire(){Object.defineProperty(S,'up',{get:()=>shop().up,enumerable:false
 function migrate(d){
  if(!d)return null;
  if(d.v===2){const n=fresh();for(const k in n)if(d[k]===undefined)d[k]=n[k];
-  for(const id in n.shops){const o=d.shops[id]||{};d.shops[id]={...newShop(),...o,up:{...newShop().up,...(o.up||{})},decor:o.decor||{},stars:o.stars||[]}}
+  for(const id in n.shops){const o=d.shops[id]||{};d.shops[id]={...newShop(),...o,up:{...newShop().up,...(o.up||{})},decor:o.decor||{},items:o.items||{},stars:o.stars||[]}}
   d.shops.rusty.owned=true;d.stats={...n.stats,...d.stats};d.boost={...n.boost,...d.boost};if(!SHOPS[d.cur]||!d.shops[SHOPS[d.cur].id].owned)d.cur=0;return d}
  if(d.v!==1)return null;
  const n=fresh();n.cash=d.cash||0;n.crew=d.crew||[];n.garage=d.garage||[];n.day=d.day||1;n.stats={...n.stats,...(d.stats||{})};
@@ -521,7 +589,7 @@ const isDone=c=>c.jobs.every(j=>j.done);
 const nextJob=c=>c.jobs.find(j=>!j.done);
 const blocked=(c,j)=>j.k==='parts'&&c.bo&&S.day<c.bo;
 const sortJobs=c=>c.jobs.sort((a,b)=>(b.done-a.done)||ORDER.indexOf(a.k)-ORDER.indexOf(b.k));
-const tl=()=>S.up.tools+(D&&D.turboUntil>D.t?2:0);
+const tl=()=>upTools()+(D&&D.turboUntil>D.t?2:0);
 const decorN=(i=S.cur)=>Object.keys(shop(i).decor).length;
 const starCount=i=>shop(i).stars.reduce((s,v)=>s+(v||0),0);
 const auctionOpen=()=>S.shops.two.owned||S.lvl>=8;
@@ -716,14 +784,14 @@ function tick(dt){
  D.t+=dt;const L=D.L;
  if(D.t<D.len-10){D.spawnIn-=dt;if(D.spawnIn<=0){if(D.lot.length<4){D.lot.push(spawnCustomer());D.dirty=true}D.spawnIn=L.spawn+R(0,2.5)}}
  if(!D.vipSpawned&&D.t>12){D.vipSpawned=true;D.vipDue=true;D.lot.push(spawnCustomer());D.dirty=true;toast('A VIP just pulled in','cash')}
- const drain=Math.pow(.8,S.up.wait)*(D.coffee?.7:1)*(1-.04*decorN())*L.drain;
+ const drain=waitMul()*(D.coffee?.7:1)*(1-RTUNE.satDrain*satN())*L.drain;
  for(const c of [...D.lot]){c.pat-=dt/32*drain*TYPES[c.type].drain;if(c.pat<=0)walkout(c)}
  for(const c of [...D.bays]){
   if(!c)continue;
   if(c.cust&&!isDone(c)&&!c.mg){c.pat-=dt/95*drain*TYPES[c.type].drain;if(c.pat<=0){walkout(c);continue}}
   for(const j of c.jobs)if(j.eta>0){j.eta-=dt;if(j.eta<=0){j.eta=0;j.done=true;j.q=j.amq||.82;D.dirty=true;toast('The parts truck is here');afterJob(c,j)}}
  }
- const tt=Math.max(3,7-S.up.tools*.8);
+ const tt=Math.max(3,7-upTools()*.8);
  for(const id of S.crew){
   const w=D.busy[id];
   if(w){w.left-=dt;if(w.left<=0){delete D.busy[id];w.job.tech=null;if(D.bays.includes(w.car)&&!w.job.done){w.job.done=true;w.job.q=.86;afterJob(w.car,w.job)}D.dirty=true}continue}
@@ -760,7 +828,7 @@ function supplement(c){
 }
 function deliver(i,auto){
  const c=D.bays[i];let q=avg(c.jobs.map(j=>j.q));if(c.ignored)q*=.85;
- const tip=auto?0:c.est*.18*c.pat*(1+.05*decorN());
+ const tip=auto?0:c.est*.18*c.pat*(1+RTUNE.satTip*satN()+cartTip());
  if(!auto){D.combo=D.t-D.lastDel<10?D.combo+1:0;D.lastDel=D.t;D.maxCombo=Math.max(D.maxCombo,D.combo+1);if(D.combo+1>=4&&!D.comboCh){D.comboCh=true;chal('combo')}}
  const bonus=auto?0:Math.min(.25,D.combo*.05),pay=Math.round((c.est*q+tip)*(1+bonus));
  S.cash+=pay;D.earned+=pay;D.done++;S.stats.cars++;book(c.model,'fixed');chal('cars');
@@ -904,7 +972,7 @@ G.sand=x=>{
 const mixC=(a,b,t)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),A=p(a),B=p(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')};
 const paintCode=()=>`${pick(['NH','PY','RR','KX','WA','G','B'])}${RI(10,99)}`;
 function shadeVariant(col,err,used){
- const a=[0,.07,.15,.27][err]*(1+S.up.booth*.35)*(err===1&&D&&D.n>5?.8:1);
+ const a=[0,.07,.15,.27][err]*(1+upBooth()*.35)*(err===1&&D&&D.n>5?.8:1);
  const ops=[c=>shade(c,a),c=>shade(c,-a),c=>mixC(c,'#ff9a3c',a*1.3),c=>mixC(c,'#3c8cff',a*1.3),c=>mixC(c,'#3cff8c',a*1.2)];
  let i;do{i=RI(0,ops.length-1)}while(used.has(err+':'+i)&&used.size<15);used.add(err+':'+i);return ops[i](col);
 }
@@ -1125,6 +1193,7 @@ function pathSVG(){
  return `<svg class="path" viewBox="0 0 360 ${H}" aria-label="Level map"><path d="${d}" fill="none" stroke="#141a33" stroke-width="34" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#3a4160" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#ffc93c" stroke-width="3" stroke-dasharray="10 10" stroke-linejoin="round"/>${nodes}</svg>`;
 }
 function shopTab(){
+ if(isRusty())return rustyShopHTML();
  const si=S.cur,dn=decorN();
  return `<div class="panelc"><h3 class="sub pop">Upgrades</h3>${UPS.filter(u=>upOk(u)&&upMax(u)>0).map(u=>{const l=S.up[u.k],mx=upMax(u),c=upCost(u,l);
   const lbl=!c?'Maxed':c.cash!=null?money(c.cash):`${c.gems} gems`,can=c&&(c.cash!=null?S.cash>=c.cash:S.gems>=c.gems);
@@ -1206,6 +1275,7 @@ const ACT={
  buy:el=>{const u=UPS.find(x=>x.k===el.dataset.k),c=upCost(u,S.up[u.k]);if(!c)return;
   if(c.cash!=null){if(S.cash<c.cash)return;S.cash-=c.cash}else{if(S.gems<c.gems)return;S.gems-=c.gems}
   S.up[u.k]++;save();renderHub();toast(`${u.n} installed`,'cash')},
+ ritem:el=>rItemOpen(el.dataset.k),
  decor:el=>{const d=DECOR.find(x=>x.k===el.dataset.k),c=decorCost(d);if(shop().decor[d.k]||S.cash<c)return;S.cash-=c;shop().decor[d.k]=1;applyScene();save();renderHub();toast(`${d.n}: done`,'cash')},
  claim:el=>{const c=S.ch.list[+el.dataset.i];if(!c||c.claimed||c.p<CH[c.id].goal)return;c.claimed=true;S.gems+=3;save();renderHub();toast('+3 gems','cash')},
  hire:el=>{const c=TECH[el.dataset.id];if(S.cash<c.hire)return;S.cash-=c.hire;S.crew.push(c.id);save();renderHub();toast(`${c.n} starts next shift`,'cash')},
