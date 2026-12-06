@@ -1,0 +1,40 @@
+# Art sources
+
+Original images as they came out of the image generator, kept out of `public/` so they are not deployed.
+The game loads the processed copies in `public/art/`.
+
+## Folders
+
+| Folder | What | Deployed |
+|---|---|---|
+| `art-source/rusty/lobby/` | Rusty's Garage lobby: 3 room stages and 3 levels each of the front counter, waiting chairs and TV (PNG, items on flat #00FF00 green) | No |
+| `public/art/rusty/lobby/` | Game-ready copies: rooms resized to 1152x864 WebP; items cut out of the green, cropped, max 640 px wide, WebP with transparency | Yes |
+
+## Names
+
+`rusty-<item>-<level>`: level 1 to 3. Rooms are `rusty-bg-<stage>` (1 run-down, 2 partly fixed, 3 renovated).
+Later areas follow the same pattern: `rusty-repair-bg`, `rusty-lift-1`, `rusty-paint-bg`, `rusty-booth-1`, and so on.
+
+## Rusty's Garage plan
+
+Four rooms the player swipes between, each seen straight on with the same camera as `rusty-bg-1`:
+lobby and reception, repair area (lift, tool chest, frame machine), paint shop (booth, mixing station), detail bay (wash station, detail cart).
+Only the lobby has three room stages; the others improve through their items.
+
+## Cutting out new items
+
+```bash
+python3 tools/cutout.py /tmp/cut art-source/rusty/lobby/rusty-desk-1.png
+```
+
+Then convert to WebP (max 640 px wide) into `public/art/...`. Add `--fix-floor-line` if the generator drew a ground line under the item.
+
+## Placement
+
+Where each item sits in its room comes from the mockup room on the production board and will be added as
+`public/art/rusty/<room>-layout.json`: `x` = item center, `y` = item bottom edge, `w` = width per level, all as a fraction of the room image; `z` = layer; `f` = mirrored.
+
+## Known fixes
+
+- `rusty-bg-3`: the broom and mop are still painted in; regenerate without them.
+- `rusty-chair-3`: the source has a stray floor line; the game copy has it removed.
