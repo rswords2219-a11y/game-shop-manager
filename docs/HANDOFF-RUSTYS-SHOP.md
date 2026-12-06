@@ -12,7 +12,7 @@ has played it on a phone.
 - `public/art/rusty/rusty-shop.json`: the source of truth. Rooms in left-to-right order, and 23 items, each with
   its room, name, art paths, placement, effect text, one-time flag and the shop level it unlocks at.
 - `public/art/rusty/rooms/*.webp`: four 1152x864 room images that join edge to edge into one 4608x864 panorama.
-  They are a layout mockup cut from the lobby art; final room art will replace them with the same names.
+  They are the plain room walls uploaded to the production board (no doors or furniture painted in; doors are items). Final room art will replace them with the same names.
 - `public/art/rusty/items/*.webp`: cut-out items on transparency, `<art>-1/2/3.webp` for levels, `<art>.webp`
   for one-time buys. `char-rusty.webp` is Rusty himself.
 - `art-source/`: originals, not deployed. `art-source/MASTER-ART-PROMPT.md` has the art rules.
