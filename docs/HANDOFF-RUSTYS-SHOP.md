@@ -21,7 +21,7 @@ has played it on a phone.
 All values are fractions of the item's room image. `x` = item center, `y` = item bottom edge, `w[n]` = item width.
 Draw the image at width `w[n] * roomWidth`, keep its aspect ratio, multiply its height by `sy[n] / 100`,
 and anchor its bottom-center at `(roomLeft + x * roomWidth, y * roomHeight)`. Sort by `z` (higher draws in front).
-Items may slightly overlap the bottom edge (`y` > 1 is allowed).
+Items may slightly overlap the bottom edge (`y` > 1 is allowed). `rotate`, `turn` and `tilt` are per-level degrees (CSS `perspective(900px) rotateY(turn) rotateX(tilt) rotate(rotate)`, around the bottom center); `mirror` flips the image. All are 0/false for now. Placements come from the board's Separate rooms layout, which is the one the owner tuned.
 
 ## What to build
 1. **Shop screen**: in the hub's shop view, render the four rooms side by side as one horizontally scrollable
