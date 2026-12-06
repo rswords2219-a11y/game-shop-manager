@@ -1,0 +1,586 @@
+{
+ "shop": "rusty",
+ "note": "Generated from the production board. Placement: x = item center, y = item bottom edge, w = item width, all as fractions of its room image (1152x864); per level index 0-2. sy = extra vertical scale in percent. z = layer (higher draws in front). Rooms sit side by side in this order to form one open-floor panorama.",
+ "rooms": [
+  {
+   "id": "lobby",
+   "art": "art/rusty/rooms/lobby.webp"
+  },
+  {
+   "id": "repair",
+   "art": "art/rusty/rooms/repair.webp"
+  },
+  {
+   "id": "paint",
+   "art": "art/rusty/rooms/paint.webp"
+  },
+  {
+   "id": "detail",
+   "art": "art/rusty/rooms/detail.webp"
+  }
+ ],
+ "items": [
+  {
+   "id": "door",
+   "room": "lobby",
+   "name": "Entry door",
+   "oneTime": false,
+   "unlockShopLevel": 1,
+   "effect": "Customers arrive a little more often",
+   "art": [
+    "art/rusty/items/door-1.webp",
+    "art/rusty/items/door-2.webp",
+    "art/rusty/items/door-3.webp"
+   ],
+   "x": 0.4727,
+   "y": 0.7032,
+   "z": 1,
+   "w": [
+    0.35,
+    0.35,
+    0.35
+   ],
+   "sy": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "id": "desk",
+   "room": "lobby",
+   "name": "Front counter",
+   "oneTime": false,
+   "unlockShopLevel": 1,
+   "effect": "Customers check in faster",
+   "art": [
+    "art/rusty/items/desk-1.webp",
+    "art/rusty/items/desk-2.webp",
+    "art/rusty/items/desk-3.webp"
+   ],
+   "x": 0.7898,
+   "y": 0.8076,
+   "z": 3,
+   "w": [
+    0.32,
+    0.35,
+    0.35
+   ],
+   "sy": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "id": "chairs",
+   "room": "lobby",
+   "name": "Waiting chairs",
+   "oneTime": false,
+   "unlockShopLevel": 1,
+   "effect": "Customers wait longer before walking out",
+   "art": [
+    "art/rusty/items/chair-1.webp",
+    "art/rusty/items/chair-2.webp",
+    "art/rusty/items/chair-3.webp"
+   ],
+   "x": 0.2155,
+   "y": 0.9675,
+   "z": 2,
+   "w": [
+    0.4,
+    0.4266,
+    0.4759
+   ],
+   "sy": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "id": "tv",
+   "room": "lobby",
+   "name": "TV",
+   "oneTime": false,
+   "unlockShopLevel": 1,
+   "effect": "Customers lose patience more slowly",
+   "art": [
+    "art/rusty/items/tv-1.webp",
+    "art/rusty/items/tv-2.webp",
+    "art/rusty/items/tv-3.webp"
+   ],
+   "x": 0.1874,
+   "y": 0.5288,
+   "z": 1,
+   "w": [
+    0.13,
+    0.2137,
+    0.2964
+   ],
+   "sy": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "id": "neonsign",
+   "room": "lobby",
+   "name": "Retro neon sign",
+   "oneTime": true,
+   "unlockShopLevel": 10,
+   "effect": "Customer satisfaction up: bigger tips",
+   "art": [
+    "art/rusty/items/neonsign.webp"
+   ],
+   "x": 0.8,
+   "y": 0.4,
+   "z": 1,
+   "w": [
+    0.16
+   ],
+   "sy": [
+    100
+   ]
+  },
+  {
+   "id": "gaspump",
+   "room": "lobby",
+   "name": "Old gas pump",
+   "oneTime": true,
+   "unlockShopLevel": 15,
+   "effect": "Customer satisfaction up: bigger tips",
+   "art": [
+    "art/rusty/items/gaspump.webp"
+   ],
+   "x": 0.93,
+   "y": 0.95,
+   "z": 4,
+   "w": [
+    0.1
+   ],
+   "sy": [
+    100
+   ]
+  },
+  {
+   "id": "lift",
+   "room": "repair",
+   "name": "Car lift",
+   "oneTime": false,
+   "unlockShopLevel": 1,
+   "effect": "Cars go up and down faster",
+   "art": [
+    "art/rusty/items/lift-1.webp",
+    "art/rusty/items/lift-2.webp",
+    "art/rusty/items/lift-3.webp"
+   ],
+   "x": 0.5827,
+   "y": 0.8271,
+   "z": 3,
+   "w": [
+    0.52,
+    0.52,
+    0.52
+   ],
+   "sy": [
+    80,
+    80,
+    80
+   ]
+  },
+  {
+   "id": "toolchest",
+   "room": "repair",
+   "name": "Tool chest",
+   "oneTime": false,
+   "unlockShopLevel": 1,
+   "effect": "Dent and sanding jobs take fewer swipes",
+   "art": [
+    "art/rusty/items/toolchest-1.webp",
+    "art/rusty/items/toolchest-2.webp",
+    "art/rusty/items/toolchest-3.webp"
+   ],
+   "x": 0.172,
+   "y": 0.771,
+   "z": 2,
+   "w": [
+    0.2251,
+    0.2427,
+    0.3342
+   ],
+   "sy": [
+    100,
+    100,
+    131.5
+   ]
+  },
+  {
+   "id": "welder",
+   "room": "repair",
+   "name": "Welder",
+   "oneTime": false,
+   "unlockShopLevel": 1,
+   "effect": "Wider green zone on frame jobs",
+   "art": [
+    "art/rusty/items/welder-1.webp",
+    "art/rusty/items/welder-2.webp",
+    "art/rusty/items/welder-3.webp"
+   ],
+   "x": 0.9,
+   "y": 0.7499,
+   "z": 3,
+   "w": [
+    0.2,
+    0.165,
+    0.16
+   ],
+   "sy": [
+    100,
+    100,
+    140.5
+   ]
+  },
+  {
+   "id": "creeper",
+   "room": "repair",
+   "name": "Creeper",
+   "oneTime": false,
+   "unlockShopLevel": 1,
+   "effect": "Jobs under the car take fewer taps",
+   "art": [
+    "art/rusty/items/creeper-1.webp",
+    "art/rusty/items/creeper-2.webp",
+    "art/rusty/items/creeper-3.webp"
+   ],
+   "x": 0.1762,
+   "y": 0.9746,
+   "z": 4,
+   "w": [
+    0.28,
+    0.28,
+    0.315
+   ],
+   "sy": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "id": "lights",
+   "room": "repair",
+   "name": "Shop lights",
+   "oneTime": false,
+   "unlockShopLevel": 1,
+   "effect": "Paint shade test shows fewer wrong swatches",
+   "art": [
+    "art/rusty/items/lights-1.webp",
+    "art/rusty/items/lights-2.webp",
+    "art/rusty/items/lights-3.webp"
+   ],
+   "x": 0.4727,
+   "y": 0.2469,
+   "z": 5,
+   "w": [
+    0.34,
+    0.34,
+    0.34
+   ],
+   "sy": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "id": "poster",
+   "room": "repair",
+   "name": "Inspiration poster",
+   "oneTime": true,
+   "unlockShopLevel": 12,
+   "effect": "Rusty works a little faster on every job",
+   "art": [
+    "art/rusty/items/poster.webp"
+   ],
+   "x": 0.8802,
+   "y": 0.391,
+   "z": 1,
+   "w": [
+    0.1524
+   ],
+   "sy": [
+    100
+   ]
+  },
+  {
+   "id": "sander",
+   "room": "repair",
+   "name": "Vacuum sander",
+   "oneTime": true,
+   "unlockShopLevel": 18,
+   "effect": "Sanding takes fewer rubs, never needs a redo",
+   "art": [
+    "art/rusty/items/sander.webp"
+   ],
+   "x": 0.8961,
+   "y": 0.9863,
+   "z": 4,
+   "w": [
+    0.1557
+   ],
+   "sy": [
+    100
+   ]
+  },
+  {
+   "id": "booth",
+   "room": "paint",
+   "name": "Paint booth",
+   "oneTime": false,
+   "unlockShopLevel": 3,
+   "effect": "Spraying is faster and less likely to need a redo",
+   "art": [
+    "art/rusty/items/booth-1.webp",
+    "art/rusty/items/booth-2.webp",
+    "art/rusty/items/booth-3.webp"
+   ],
+   "x": 0.6987,
+   "y": 0.8807,
+   "z": 1,
+   "w": [
+    0.6,
+    0.68,
+    0.68
+   ],
+   "sy": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "id": "mixing",
+   "room": "paint",
+   "name": "Mixing station",
+   "oneTime": false,
+   "unlockShopLevel": 3,
+   "effect": "Paint jobs cost less",
+   "art": [
+    "art/rusty/items/mixing-1.webp",
+    "art/rusty/items/mixing-2.webp",
+    "art/rusty/items/mixing-3.webp"
+   ],
+   "x": 0.2207,
+   "y": 0.737,
+   "z": 2,
+   "w": [
+    0.184,
+    0.1858,
+    0.3142
+   ],
+   "sy": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "id": "airfilter",
+   "room": "paint",
+   "name": "Air filtration unit",
+   "oneTime": false,
+   "unlockShopLevel": 3,
+   "effect": "Fewer flaws on paint jobs",
+   "art": [
+    "art/rusty/items/airfilter-1.webp",
+    "art/rusty/items/airfilter-2.webp",
+    "art/rusty/items/airfilter-3.webp"
+   ],
+   "x": 0.1033,
+   "y": 0.4083,
+   "z": 1,
+   "w": [
+    0.14,
+    0.16,
+    0.18
+   ],
+   "sy": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "id": "respirator",
+   "room": "paint",
+   "name": "Respirator",
+   "oneTime": false,
+   "unlockShopLevel": 3,
+   "effect": "Painter sprays faster",
+   "art": [
+    "art/rusty/items/respirator-1.webp",
+    "art/rusty/items/respirator-2.webp",
+    "art/rusty/items/respirator-3.webp"
+   ],
+   "x": 0.4185,
+   "y": 0.5965,
+   "z": 2,
+   "w": [
+    0.07,
+    0.0961,
+    0.1612
+   ],
+   "sy": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "id": "paintgun",
+   "room": "paint",
+   "name": "Paint gun",
+   "oneTime": false,
+   "unlockShopLevel": 3,
+   "effect": "Fewer swipes, smoother finish",
+   "art": [
+    "art/rusty/items/paintgun-1.webp",
+    "art/rusty/items/paintgun-2.webp",
+    "art/rusty/items/paintgun-3.webp"
+   ],
+   "x": 0.5408,
+   "y": 0.6823,
+   "z": 2,
+   "w": [
+    0.06,
+    0.065,
+    0.07
+   ],
+   "sy": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "id": "baydoor",
+   "room": "detail",
+   "name": "Bay door",
+   "oneTime": false,
+   "unlockShopLevel": 1,
+   "effect": "Cars roll in and out of detailing faster",
+   "art": [
+    "art/rusty/items/baydoor-1.webp",
+    "art/rusty/items/baydoor-2.webp",
+    "art/rusty/items/baydoor-3.webp"
+   ],
+   "x": 0.5044,
+   "y": 0.7071,
+   "z": 0,
+   "w": [
+    0.44,
+    0.4678,
+    0.44
+   ],
+   "sy": [
+    68,
+    68,
+    68
+   ]
+  },
+  {
+   "id": "wash",
+   "room": "detail",
+   "name": "Wash station",
+   "oneTime": false,
+   "unlockShopLevel": 1,
+   "effect": "Washing and scrubbing go faster",
+   "art": [
+    "art/rusty/items/wash-1.webp",
+    "art/rusty/items/wash-2.webp",
+    "art/rusty/items/wash-3.webp"
+   ],
+   "x": 0.6614,
+   "y": 0.8847,
+   "z": 2,
+   "w": [
+    0.16,
+    0.2,
+    0.6075
+   ],
+   "sy": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "id": "detailcart",
+   "room": "detail",
+   "name": "Detail cart",
+   "oneTime": false,
+   "unlockShopLevel": 1,
+   "effect": "Shine bonus on every handoff: bigger tips",
+   "art": [
+    "art/rusty/items/detailcart-1.webp",
+    "art/rusty/items/detailcart-2.webp",
+    "art/rusty/items/detailcart-3.webp"
+   ],
+   "x": 0.1517,
+   "y": 0.7381,
+   "z": 2,
+   "w": [
+    0.2077,
+    0.2183,
+    0.1708
+   ],
+   "sy": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "id": "vacuum",
+   "room": "detail",
+   "name": "Shop vacuum",
+   "oneTime": true,
+   "unlockShopLevel": 21,
+   "effect": "Interior cleaning jobs go much faster",
+   "art": [
+    "art/rusty/items/vacuum.webp"
+   ],
+   "x": 0.2202,
+   "y": 0.8901,
+   "z": 3,
+   "w": [
+    0.1322
+   ],
+   "sy": [
+    100
+   ]
+  },
+  {
+   "id": "grille",
+   "room": "detail",
+   "name": "Classic car grille",
+   "oneTime": true,
+   "unlockShopLevel": 24,
+   "effect": "Customer satisfaction up: bigger tips",
+   "art": [
+    "art/rusty/items/grille.webp"
+   ],
+   "x": 0.1685,
+   "y": 0.4376,
+   "z": 1,
+   "w": [
+    0.1847
+   ],
+   "sy": [
+    100
+   ]
+  }
+ ]
+}
