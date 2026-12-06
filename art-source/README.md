@@ -38,3 +38,11 @@ Where each item sits in its room comes from the mockup room on the production bo
 
 - `rusty-bg-3`: the broom and mop are still painted in; regenerate without them.
 - `rusty-chair-3`: the source has a stray floor line; the game copy has it removed.
+
+## Open-floor idea
+
+`art-source/rusty/open-floor/open-floor-mockup.png` (4608x864) is a rough layout, cut and rearranged from `rusty-bg-3`:
+one long shop with the back wall facing the camera and slim pillars instead of walls, in four 1152-wide sections
+(lobby, repair, paint, detail). With the back wall facing the camera, front-view items work without redrawing.
+It is a reference for the art tool to redraw (prompt in the board's Prompt helper), not final art.
+`tools/open_floor_mockup.py` rebuilds it.
