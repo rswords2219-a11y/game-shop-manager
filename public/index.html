@@ -346,6 +346,20 @@ body{overscroll-behavior:none;-webkit-user-select:none;user-select:none}
  .front{height:300px}
 }
 /* Rusty's open-floor shop */
+.rfull{position:fixed;inset:0;z-index:20;background:#141a33;display:flex}
+.rfull .rpano{flex:1;height:100%;border:0;border-radius:0;box-shadow:none;margin:0}
+.rfull .rroom{height:100%;width:auto;aspect-ratio:4/3}
+html.rin,html.rin body{overflow:hidden}
+.rhud{position:absolute;left:0;right:0;top:0;display:flex;gap:8px;padding:calc(env(safe-area-inset-top) + 10px) calc(env(safe-area-inset-right) + 10px) 0 calc(env(safe-area-inset-left) + 10px);pointer-events:none;z-index:40}
+.rchip{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:4px 14px;border-radius:999px;background:#141a33e6;border:3px solid var(--line);color:#fff;font-weight:900;font-size:16px;box-shadow:0 3px 0 var(--line)}
+.rchip svg{width:22px;height:22px}
+.rback{background:var(--yel);color:var(--line);font-size:17px;margin-right:auto}
+.rbay{position:absolute;right:calc(env(safe-area-inset-right) + 10px);bottom:calc(env(safe-area-inset-bottom) + 10px);z-index:40;opacity:.95}
+.rbay.on{background:var(--yel);color:var(--line)}.rbay:disabled{opacity:.7}
+.rhint{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 66px);translate:-50% 0;margin:0;z-index:40;background:#141a33e6;color:#fff;font-weight:800;font-size:14px;padding:8px 14px;border-radius:14px;max-width:min(90vw,520px);text-align:center;pointer-events:none;animation:rfade 6s forwards}
+@keyframes rfade{0%,75%{opacity:1}100%{opacity:0}}
+.rfull .rtag{top:auto;bottom:calc(env(safe-area-inset-bottom) + 14px)}
+@media (orientation:portrait){.rfull{background:linear-gradient(#ddd4c9 0 50%,#b3bdbe 50%)}.rfull .rpano{align-items:center;background:none}.rfull .rroom{height:min(100%,calc(100vw * .75 * 1.45))}.rfull .rtag{bottom:10px}}
 .rnote{margin:10px 2px 6px}
 .rpano{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border:3px solid var(--line);border-radius:20px;box-shadow:0 5px 0 var(--line);background:#141a33;margin:0 0 14px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .rroom{flex:0 0 auto;width:min(100%,calc(64vh * 4 / 3));aspect-ratio:4/3;position:relative;scroll-snap-align:center;background:center/cover no-repeat;overflow:hidden}
@@ -495,11 +509,13 @@ function rItemHTML(it){
  const src=it.art[Math.min(n,it.art.length-1)],tf=`perspective(900px) rotateY(${a(it.turn)}deg) rotateX(${a(it.tilt)}deg) rotate(${a(it.rotate)}deg) scaleY(${sy})${it.mirror?' scaleX(-1)':''}`;
  return `<button class="ri" data-act="ritem" data-k="${it.id}" data-rid="${it.id}" style="left:${((it.x-w/2)*100).toFixed(2)}%;bottom:${((1-it.y)*100).toFixed(2)}%;width:${(w*100).toFixed(2)}%;z-index:${it.z}" aria-label="${esc(it.name)}${it.oneTime?'':', level '+l}"><img src="${src}" alt="" style="transform:${tf}" draggable="false"></button>`}
 function rustyShopHTML(){
- const bays=UPS.find(u=>u.k==='bays'),bl=S.up.bays,bmx=upMax(bays),bc=upCost(bays,bl);
- const can=bc&&S.cash>=bc.cash;
- return `<p class="note rnote">Swipe left and right through the shop. Tap anything to upgrade it; tap a <b>+</b> to buy something new.</p>
- <div class="rpano" tabindex="0" aria-label="Rusty's Garage">${RROOMS.map(([id,src])=>`<div class="rroom" data-room="${id}" style="background-image:url('${src}')">${RNAME[id]?`<span class="rtag">${RNAME[id]}</span>`:''}${RITEMS.filter(i=>i.room===id).map(rItemHTML).join('')}</div>`).join('')}</div>
- <div class="panelc"><div class="row"><div><b>${bays.n}</b><p>${bays.d}</p><div class="lv">${Array.from({length:bmx},(_,i)=>`<i class="${i<bl?'on':''}"></i>`).join('')}</div></div><button class="btn ${can?'pri':''}" data-act="buy" data-k="bays" ${can?'':'disabled'}>${bc?money(bc.cash):'Maxed'}</button></div></div>`}
+ const bays=UPS.find(u=>u.k==='bays'),bl=S.up.bays,bc=upCost(bays,bl),can=bc&&S.cash>=bc.cash;
+ return `<div class="rfull" role="dialog" aria-label="Inside Rusty's Garage">
+ <div class="rpano" tabindex="0">${RROOMS.map(([id,src])=>`<div class="rroom" data-room="${id}" style="background-image:url('${src}')">${RNAME[id]?`<span class="rtag">${RNAME[id]}</span>`:''}${RITEMS.filter(i=>i.room===id).map(rItemHTML).join('')}</div>`).join('')}</div>
+ <div class="rhud"><button class="rchip rback" data-act="rclose" aria-label="Leave the shop">&#8249; Back</button><span class="rchip">${COIN}<b>${money(S.cash)}</b></span><span class="rchip">${GEM}<b>${S.gems}</b></span></div>
+ <button class="rchip rbay ${can?'on':''}" data-act="buy" data-k="bays" ${can?'':'disabled'}>${bc?`Extra bay ${bl+1}: ${money(bc.cash)}`:'Extra bay: maxed'}</button>
+ ${rX==null?'<p class="rhint">Swipe to look around. Tap anything to upgrade it, or a + to buy something new.</p>':''}
+ </div>`}
 function rItemOpen(id){
  const it=RIT[id],l=rLv(id),c=rCost(id),open=rOpen(id),src=it.art[Math.min(Math.max(0,l-1),it.art.length-1)];
  const dots=it.oneTime?'':`<div class="lv rlv">${[1,2,3].map(i=>`<i class="${i<=l?'on':''}"></i>`).join('')}</div>`;
@@ -1231,6 +1247,7 @@ function renderHub(){
  <nav class="tabs t6">${tabs.map(([k,n,lk])=>`<button data-act="tab" data-t="${k}" aria-pressed="${tab===k}">${n}${lk?' <span class="lock">(locked)</span>':''}</button>`).join('')}</nav>
  ${body}${footHTML()}`;
  rPano();
+ document.documentElement.classList.toggle('rin',!!$('.rfull'));
 }
 function rPano(){const p=$('.rpano');if(!p)return;const lb=p.querySelector('[data-room="lobby"]');
  p.scrollLeft=rX!=null?rX:lb.offsetLeft-(p.clientWidth-lb.offsetWidth)/2;
@@ -1280,6 +1297,7 @@ const ACT={
   if(c.cash!=null){if(S.cash<c.cash)return;S.cash-=c.cash}else{if(S.gems<c.gems)return;S.gems-=c.gems}
   S.up[u.k]++;save();renderHub();toast(`${u.n} installed`,'cash')},
  ritem:el=>rItemOpen(el.dataset.k),
+ rclose:()=>{tab='lv';rX=null;renderHub()},
  decor:el=>{const d=DECOR.find(x=>x.k===el.dataset.k),c=decorCost(d);if(shop().decor[d.k]||S.cash<c)return;S.cash-=c;shop().decor[d.k]=1;applyScene();save();renderHub();toast(`${d.n}: done`,'cash')},
  claim:el=>{const c=S.ch.list[+el.dataset.i];if(!c||c.claimed||c.p<CH[c.id].goal)return;c.claimed=true;S.gems+=3;save();renderHub();toast('+3 gems','cash')},
  hire:el=>{const c=TECH[el.dataset.id];if(S.cash<c.hire)return;S.cash-=c.hire;S.crew.push(c.id);save();renderHub();toast(`${c.n} starts next shift`,'cash')},
