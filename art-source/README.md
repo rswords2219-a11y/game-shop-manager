@@ -13,13 +13,13 @@ The game loads the processed copies in `public/art/`.
 ## Names
 
 `rusty-<item>-<level>`: level 1 to 3. Rooms are `rusty-bg-<stage>` (1 run-down, 2 partly fixed, 3 renovated).
-Later areas follow the same pattern: `rusty-repair-bg`, `rusty-lift-1`, `rusty-paint-bg`, `rusty-booth-1`, and so on.
+Later areas follow the same pattern: `rusty-repair-bg-1`, `rusty-lift-1`, `rusty-paint-bg-1`, `rusty-booth-1`, and so on.
 
 ## Rusty's Garage plan
 
 Four rooms the player swipes between, each seen straight on with the same camera as `rusty-bg-1`:
 lobby and reception, repair area (lift, tool chest, frame machine), paint shop (booth, mixing station), detail bay (wash station, detail cart).
-Only the lobby has three room stages; the others improve through their items.
+Every room has three stages (run-down, partly fixed up, renovated): `rusty-repair-bg-1` to `-3`, and so on. Proposed rule: a room renovates when all its items reach level 2, then level 3.
 
 ## Cutting out new items
 
