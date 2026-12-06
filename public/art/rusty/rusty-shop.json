@@ -1,10 +1,25 @@
 {
  "shop": "rusty",
- "note": "Generated from the production board. Placement: x = item center, y = item bottom edge, w = item width, all as fractions of its room image (1152x864); per level index 0-2. sy = extra vertical scale in percent. z = layer (higher draws in front). Rooms sit side by side in this order to form one open-floor panorama. Placements come from the board's Separate rooms layout. rotate, turn (rotateY) and tilt (rotateX) are degrees per level (all 0 for now); mirror flips the image left to right.",
+ "note": "Generated from the production board. Placement: x = item center, y = item bottom edge, w = item width, all as fractions of its room image (1152x864); per level index 0-2. sy = extra vertical scale in percent. z = layer (higher draws in front). Rooms sit side by side in this order (blank = empty wall between areas); the screen opens centered on the lobby. Placements come from the board's Separate rooms layout. rotate, turn (rotateY) and tilt (rotateX) are degrees per level (all 0 for now); mirror flips the image left to right.",
  "rooms": [
   {
+   "id": "detail",
+   "art": "art/rusty/rooms/detail.webp"
+  },
+  {
+   "id": "gapL",
+   "art": "art/rusty/rooms/gap.webp",
+   "blank": true
+  },
+  {
    "id": "lobby",
-   "art": "art/rusty/rooms/lobby.webp"
+   "art": "art/rusty/rooms/lobby.webp",
+   "start": true
+  },
+  {
+   "id": "gapR",
+   "art": "art/rusty/rooms/gap.webp",
+   "blank": true
   },
   {
    "id": "repair",
@@ -13,10 +28,6 @@
   {
    "id": "paint",
    "art": "art/rusty/rooms/paint.webp"
-  },
-  {
-   "id": "detail",
-   "art": "art/rusty/rooms/detail.webp"
   }
  ],
  "items": [
