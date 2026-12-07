@@ -263,6 +263,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .rusty{display:flex;gap:10px;align-items:center;background:#fff4d1;color:var(--line);border:3px solid var(--line);border-radius:16px;padding:8px 10px;margin:8px 0}
 .rusty p{margin:0}
 .av.big{width:54px;height:54px}
+.rface{border-radius:50%;background:#ffe9b3;border:3px solid var(--line);object-fit:cover}
 .lbl2{display:block;color:var(--mute);font-size:13px;margin-top:8px}
 .bst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:4px 0}
 .bstb{border:3px solid var(--line);border-radius:14px;background:#26346e;padding:6px 8px;text-align:left;display:flex;flex-direction:column;gap:1px;min-height:64px;box-shadow:0 3px 0 var(--line);position:relative}
@@ -346,6 +347,9 @@ body{overscroll-behavior:none;-webkit-user-select:none;user-select:none}
  .front{height:300px}
 }
 /* Rusty's open-floor shop */
+.rsay{position:absolute;left:calc(env(safe-area-inset-left) + 10px);bottom:calc(env(safe-area-inset-bottom) + 58px);z-index:45;display:flex;gap:10px;align-items:center;max-width:min(92vw,460px);padding:8px 14px 8px 8px;background:#fff4d1;color:var(--line);border:3px solid var(--line);border-radius:18px;box-shadow:0 4px 0 var(--line);text-align:left;font:700 15px/1.35 system-ui,sans-serif;cursor:pointer;animation:rsayin .35s ease-out}
+.rsay .av{width:58px;height:58px}.rsay b{display:block;font-weight:900;font-size:13px;color:#b5401f}
+@keyframes rsayin{from{opacity:0;translate:0 14px}}
 .rfull{position:fixed;inset:0;z-index:20;background:#141a33;display:flex}
 .rfull .rpano{flex:1;height:100%;border:0;border-radius:0;box-shadow:none;margin:0}
 .rfull .rroom{height:100%;width:auto;aspect-ratio:4/3}
@@ -378,7 +382,7 @@ html.rin,html.rin body{overflow:hidden}
 .rprev img{max-width:100%;max-height:34vh;object-fit:contain}
 .rprev.ghost img{opacity:.85}
 .rlv i{width:34px;height:10px}
-@media (prefers-reduced-motion:reduce){.ri.buy,.ri.pop img,.ri.pop::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.ri.buy,.ri.pop img,.ri.pop::after,.rsay{animation:none}}
 </style>
 </head>
 <body>
@@ -490,14 +494,39 @@ const RIT=Object.fromEntries(RITEMS.map(i=>[i.id,i]));
 const RCOST={door:[600,1800],desk:[500,1500],chairs:[400,1200],tv:[450,1300],lift:[900,2400],toolchest:[500,1400],welder:[800,2000],creeper:[300,900],lights:[600,1600],
  booth:[1000,2600],mixing:[700,1800],airfilter:[600,1600],respirator:[400,1100],paintgun:[500,1400],baydoor:[700,1800],wash:[500,1400],detailcart:[450,1300],
  neonsign:1500,gaspump:2500,poster:900,sander:2000,vacuum:2200,grille:3000};
-// Effects: first guess, tune in beta. Items without a hook yet (door, lift, welder, creeper, paint gear, wash, bay door,
-// poster, sander, vacuum) are bought and shown but have no gameplay effect yet. TODO: wire them in Phase 2.
-const RTUNE={chairs:.88,tv:.92,desk:.95,satDrain:.04,satTip:.05,cartTip:.04};
+// Effects of Rusty's items, all first guesses to tune in beta. Upgradable items scale with (level - 1); one-time buys are on or off.
+const RTUNE={chairs:.88,tv:.92,desk:.06,door:.08,lift:.12,baydoor:2,satDrain:.04,satTip:.05,cartTip:.04,poster:1.25,
+ respirator:2,paintgun:.06,booth:.03,airfilter:.03,mixing:.2,sanderFloor:.95};
 const isRusty=()=>SHOPS[S.cur].id==='rusty';
 const rLv=id=>{const v=S.shops.rusty.items[id];return v!=null?v:(RIT[id].oneTime?0:1)};
 const rOpen=id=>nextLevel(0)>=RIT[id].unlockShopLevel;
 const rCost=id=>{const c=RCOST[id],l=rLv(id);return RIT[id].oneTime?(l?null:c):(l>=3?null:c[l-1])};
-const waitMul=()=>isRusty()?Math.pow(RTUNE.chairs,rLv('chairs')-1)*Math.pow(RTUNE.tv,rLv('tv')-1)*Math.pow(RTUNE.desk,rLv('desk')-1):Math.pow(.8,S.up.wait);
+const up1=id=>isRusty()?Math.max(0,rLv(id)-1):0, own=id=>isRusty()&&rLv(id)>0;
+const waitMul=()=>isRusty()?Math.pow(RTUNE.chairs,up1('chairs'))*Math.pow(RTUNE.tv,up1('tv')):Math.pow(.8,S.up.wait);
+const checkIn=()=>.15+RTUNE.desk*up1('desk');
+const spawnMul=()=>1-RTUNE.door*up1('door');
+const bayMul=()=>1-RTUNE.lift*up1('lift');
+const comboWin=()=>10+RTUNE.baydoor*up1('baydoor');
+const parMul=()=>own('poster')?RTUNE.poster:1;
+const sprayExtra=()=>RTUNE.respirator*up1('respirator');
+const coverNeed=()=>.85-RTUNE.paintgun*up1('paintgun');
+const paintQ=()=>RTUNE.booth*up1('booth')+RTUNE.airfilter*up1('airfilter');
+const blendMul=()=>1-RTUNE.mixing*up1('mixing');
+const sandFloor=()=>own('sander')?RTUNE.sanderFloor:0;
+const jobBonus=k=>!isRusty()?0:k==='sand'?(own('sander')?1:0):k==='wiring'?up1('creeper'):k==='frame'?up1('creeper')+up1('welder'):k==='detail'?up1('wash')+(own('vacuum')?1:0):0;
+const pc=v=>Math.round(v*100)+'%';
+// What each item does at a given level (shown in its upgrade panel).
+const REFF={door:l=>`Customers arrive ${pc(RTUNE.door*(l-1))} more often`,desk:l=>`Pulling a car in restores ${pc(.15+RTUNE.desk*(l-1))} patience`,
+ chairs:l=>`Waiting customers lose patience ${pc(1-RTUNE.chairs**(l-1))} slower`,tv:l=>`Waiting customers lose patience ${pc(1-RTUNE.tv**(l-1))} slower`,
+ lift:l=>`Customers lose patience ${pc(RTUNE.lift*(l-1))} slower while their car is in a bay`,toolchest:l=>`${l-1} fewer pulls, rubs and taps on every job`,
+ welder:l=>`Frame jobs: ${l-1} fewer pulls and a wider green zone`,creeper:l=>`Wiring and frame jobs: ${l-1} fewer steps`,
+ lights:l=>`Wrong paint shades stand out ${pc(.35*(l-1))} more`,booth:l=>`Paint quality +${pc(RTUNE.booth*(l-1))}`,airfilter:l=>`Paint quality +${pc(RTUNE.airfilter*(l-1))}`,
+ mixing:l=>`Blending costs ${pc(RTUNE.mixing*(l-1))} less`,respirator:l=>`+${RTUNE.respirator*(l-1)} seconds on every paint spray`,
+ paintgun:l=>`Spray ${pc(.85-RTUNE.paintgun*(l-1))} of the panel to finish (85% at level 1)`,baydoor:l=>`Hand cars back within ${10+RTUNE.baydoor*(l-1)} seconds to keep a combo`,
+ wash:l=>`${l-1} fewer grime patches on detail jobs`,detailcart:l=>`+${pc(RTUNE.cartTip*(l-1))} tips on every car`,
+ neonsign:()=>`Customers lose patience ${pc(RTUNE.satDrain)} slower and tip ${pc(RTUNE.satTip)} more`,gaspump:()=>`Customers lose patience ${pc(RTUNE.satDrain)} slower and tip ${pc(RTUNE.satTip)} more`,
+ grille:()=>`Customers lose patience ${pc(RTUNE.satDrain)} slower and tip ${pc(RTUNE.satTip)} more`,poster:()=>`Jobs can take ${pc(RTUNE.poster-1)} longer before they count as slow`,
+ sander:()=>`Sanding takes one less pass and always comes out at least ${pc(RTUNE.sanderFloor)}`,vacuum:()=>`One less grime patch on every detail job`};
 const satN=()=>isRusty()?['neonsign','gaspump','grille'].filter(k=>rLv(k)).length:decorN();
 const upTools=()=>isRusty()?rLv('toolchest')-1:S.up.tools;
 const upBooth=()=>isRusty()?rLv('lights')-1:S.up.booth;
@@ -514,22 +543,53 @@ function rustyShopHTML(){
  <div class="rpano" tabindex="0">${RROOMS.map(([id,src])=>`<div class="rroom" data-room="${id}" style="background-image:url('${src}')">${RNAME[id]?`<span class="rtag">${RNAME[id]}</span>`:''}${RITEMS.filter(i=>i.room===id).map(rItemHTML).join('')}</div>`).join('')}</div>
  <div class="rhud"><button class="rchip rback" data-act="rclose" aria-label="Leave the shop">&#8249; Back</button><span class="rchip">${COIN}<b>${money(S.cash)}</b></span><span class="rchip">${GEM}<b>${S.gems}</b></span></div>
  <button class="rchip rbay ${can?'on':''}" data-act="buy" data-k="bays" ${can?'':'disabled'}>${bc?`Extra bay ${bl+1}: ${money(bc.cash)}`:'Extra bay: maxed'}</button>
- ${rX==null?'<p class="rhint">Swipe to look around. Tap anything to upgrade it, or a + to buy something new.</p>':''}
  </div>`}
+// Rusty's tips inside the shop: once per item on its first purchase, once when a one-time buy unlocks, and a suggestion when you walk in.
+const RSAY={door:"New doors! Folks can find us now. More customers will walk in.",desk:"A proper counter. Check-ins go quicker, so nobody stews in the lot.",
+ chairs:"Comfy seats keep folks patient. Patient customers tip better too.",tv:"Put the game on and they forget they're waiting.",
+ neonsign:"Look at that glow! Happy customers tip big.",gaspump:"Found that old pump at a swap meet. Customers love it.",
+ lift:"A smoother lift means nobody frets while their car's up.",toolchest:"Better tools: fewer pulls and fewer rubs on every job.",
+ welder:"With a real welder, frame pulls line up quicker.",creeper:"Rolling under cars is faster now. Wiring jobs go quicker.",
+ lights:"Good light shows the true color. Shade matching gets easier.",poster:"Every time I look at that hot rod, I work a little faster.",
+ sander:"No more dust clouds. Sanding goes quick and comes out clean.",booth:"A better booth, a better finish.",
+ mixing:"Mixing our own tints saves money on every blend.",airfilter:"Clean air, clean paint. Dust specks are history.",
+ respirator:"Breathe easy and you can spray longer.",paintgun:"A good gun lays paint down fast. Fewer passes per panel.",
+ baydoor:"That door rolls up quick. Hand cars back fast and keep your combo going.",wash:"Better wash gear, less grime to scrub.",
+ detailcart:"A stocked cart means every car leaves shining. Shiny cars get tips.",vacuum:"This vacuum eats crumbs for breakfast.",
+ grille:"That chrome grille is the prettiest thing in the shop. Customers agree."};
+let rTipT=null,rTipDone=false;
+function rSay(msg){
+ const f=$('.rfull');if(!f)return;let b=f.querySelector('.rsay');if(b)b.remove();
+ b=document.createElement('button');b.className='rsay';b.setAttribute('aria-live','polite');
+ b.innerHTML=`${RUSTY}<span><b>Rusty</b>${esc(msg)}</span>`;b.addEventListener('click',()=>b.remove());f.appendChild(b);
+ clearTimeout(rTipT);rTipT=setTimeout(()=>b.remove(),7000);
+}
+function rSeen(k){if(S.seen['r:'+k])return true;S.seen['r:'+k]=1;save();return false}
+function rWalkInTip(){
+ if(!rSeen('intro'))return rSay("This is the whole shop, kid. Swipe around, tap anything that looks tired and fix it up. Every upgrade makes the work easier or the customers happier.");
+ const fresh=RITEMS.find(i=>i.oneTime&&!rLv(i.id)&&rOpen(i.id)&&!S.seen['r:new-'+i.id]);
+ if(fresh){rSeen('new-'+fresh.id);return rSay(`Something new for sale: the ${fresh.name.toLowerCase()}. Look for the + in the ${RNAME[fresh.room].toLowerCase()}.`)}
+ const opts=RITEMS.filter(i=>rOpen(i.id)&&rCost(i.id)!=null&&rCost(i.id)<=S.cash).sort((a,b)=>rCost(a.id)-rCost(b.id));
+ if(opts.length&&Math.random()<.6){const i=opts[0],f=REFF[i.id],l=rLv(i.id);
+  rSay(`If I were you, I'd ${i.oneTime?'buy':'fix up'} the ${i.name.toLowerCase()} next. ${f?(i.oneTime?f():f(l+1))+'.':''}`)}
+}
 function rItemOpen(id){
  const it=RIT[id],l=rLv(id),c=rCost(id),open=rOpen(id),src=it.art[Math.min(Math.max(0,l-1),it.art.length-1)];
  const dots=it.oneTime?'':`<div class="lv rlv">${[1,2,3].map(i=>`<i class="${i<=l?'on':''}"></i>`).join('')}</div>`;
  const status=!open?`Unlocks at Rusty's level ${it.unlockShopLevel}.`:it.oneTime?(l?'Owned.':'One-time buy.'):(c==null?'Fully upgraded.':`Level ${l} of 3.`);
+ const f=REFF[id],eff=!f?esc(it.effect):it.oneTime?esc(f()):l<=1?`<b>Next level:</b> ${esc(f(2))}`:c==null?`<b>Now:</b> ${esc(f(l))}`:`<b>Now:</b> ${esc(f(l))}<br><b>Next level:</b> ${esc(f(l+1))}`;
  const btns=[];
  if(open&&c!=null)btns.push({t:`${it.oneTime?'Buy':'Upgrade'} for ${money(c)}`,cls:S.cash>=c?'pri':'',f:()=>rBuy(id)});
  btns.push({t:'Close'});
- modal(`<h2>${esc(it.name)}</h2><div class="rprev ${it.oneTime&&!l?'ghost':''}"><img src="${src}" alt=""></div>${dots}<p>${esc(it.effect)}</p><p class="note">${status}</p>`,btns)}
+ modal(`<h2>${esc(it.name)}</h2><div class="rprev ${it.oneTime&&!l?'ghost':''}"><img src="${src}" alt=""></div>${dots}<p>${eff}</p><p class="note">${status}</p>`,btns)}
 function rBuy(id){
  const c=rCost(id);if(c==null||!rOpen(id))return;if(S.cash<c)return toast('Not enough cash','bad');
  S.cash-=c;S.shops.rusty.items[id]=RIT[id].oneTime?1:rLv(id)+1;save();
  const top=$('#hub').scrollTop;renderHub();$('#hub').scrollTop=top;
  const el=document.querySelector(`[data-rid="${id}"]`);if(el){el.classList.add('pop');setTimeout(()=>el.classList.remove('pop'),900)}
- toast(RIT[id].oneTime?`${RIT[id].name}: bought`:`${RIT[id].name}: level ${rLv(id)}`,'cash')}
+ toast(RIT[id].oneTime?`${RIT[id].name}: bought`:`${RIT[id].name}: level ${rLv(id)}`,'cash');
+ if(!rSeen('buy-'+id))setTimeout(()=>rSay(RSAY[id]),500);
+ else if(rLv(id)===3&&!rSeen('max-'+id))setTimeout(()=>rSay(`The ${RIT[id].name.toLowerCase()} is top of the line now. Nice work.`),500)}
 const TIPS={
  '0-1':'Tap a car in the lot to pull it onto the lift, then tap the bay to work it. Fast work earns tips.',
  '0-3':'Paint time. Compare each swatch with the factory side. If none is dead-on, pay for the blend.',
@@ -605,7 +665,7 @@ const isDone=c=>c.jobs.every(j=>j.done);
 const nextJob=c=>c.jobs.find(j=>!j.done);
 const blocked=(c,j)=>j.k==='parts'&&c.bo&&S.day<c.bo;
 const sortJobs=c=>c.jobs.sort((a,b)=>(b.done-a.done)||ORDER.indexOf(a.k)-ORDER.indexOf(b.k));
-const tl=()=>upTools()+(D&&D.turboUntil>D.t?2:0);
+const tl=()=>upTools()+(D&&D.mg?jobBonus(D.mg.job.k):0)+(D&&D.turboUntil>D.t?2:0);
 const decorN=(i=S.cur)=>Object.keys(shop(i).decor).length;
 const starCount=i=>shop(i).stars.reduce((s,v)=>s+(v||0),0);
 const auctionOpen=()=>S.shops.two.owned||S.lvl>=8;
@@ -798,13 +858,13 @@ function startShift(n,bo={}){
 }
 function tick(dt){
  D.t+=dt;const L=D.L;
- if(D.t<D.len-10){D.spawnIn-=dt;if(D.spawnIn<=0){if(D.lot.length<4){D.lot.push(spawnCustomer());D.dirty=true}D.spawnIn=L.spawn+R(0,2.5)}}
+ if(D.t<D.len-10){D.spawnIn-=dt;if(D.spawnIn<=0){if(D.lot.length<4){D.lot.push(spawnCustomer());D.dirty=true}D.spawnIn=L.spawn*spawnMul()+R(0,2.5)}}
  if(!D.vipSpawned&&D.t>12){D.vipSpawned=true;D.vipDue=true;D.lot.push(spawnCustomer());D.dirty=true;toast('A VIP just pulled in','cash')}
  const drain=waitMul()*(D.coffee?.7:1)*(1-RTUNE.satDrain*satN())*L.drain;
  for(const c of [...D.lot]){c.pat-=dt/32*drain*TYPES[c.type].drain;if(c.pat<=0)walkout(c)}
  for(const c of [...D.bays]){
   if(!c)continue;
-  if(c.cust&&!isDone(c)&&!c.mg){c.pat-=dt/95*drain*TYPES[c.type].drain;if(c.pat<=0){walkout(c);continue}}
+  if(c.cust&&!isDone(c)&&!c.mg){c.pat-=dt/95*drain*bayMul()*TYPES[c.type].drain;if(c.pat<=0){walkout(c);continue}}
   for(const j of c.jobs)if(j.eta>0){j.eta-=dt;if(j.eta<=0){j.eta=0;j.done=true;j.q=j.amq||.82;D.dirty=true;toast('The parts truck is here');afterJob(c,j)}}
  }
  const tt=Math.max(3,7-upTools()*.8);
@@ -845,7 +905,7 @@ function supplement(c){
 function deliver(i,auto){
  const c=D.bays[i];let q=avg(c.jobs.map(j=>j.q));if(c.ignored)q*=.85;
  const tip=auto?0:c.est*.18*c.pat*(1+RTUNE.satTip*satN()+cartTip());
- if(!auto){D.combo=D.t-D.lastDel<10?D.combo+1:0;D.lastDel=D.t;D.maxCombo=Math.max(D.maxCombo,D.combo+1);if(D.combo+1>=4&&!D.comboCh){D.comboCh=true;chal('combo')}}
+ if(!auto){D.combo=D.t-D.lastDel<comboWin()?D.combo+1:0;D.lastDel=D.t;D.maxCombo=Math.max(D.maxCombo,D.combo+1);if(D.combo+1>=4&&!D.comboCh){D.comboCh=true;chal('combo')}}
  const bonus=auto?0:Math.min(.25,D.combo*.05),pay=Math.round((c.est*q+tip)*(1+bonus));
  S.cash+=pay;D.earned+=pay;D.done++;S.stats.cars++;book(c.model,'fixed');chal('cars');
  if(c.type==='vip'&&q>=.8)D.vipOk=true;
@@ -860,7 +920,7 @@ function finishJob(c,j,q){
 function tapLot(id){
  const c=D.lot.find(x=>x.id===id);if(!c)return;
  const i=D.bays.indexOf(null);if(i<0)return toast('Every bay is full','bad');
- D.lot.splice(D.lot.indexOf(c),1);D.bays[i]=c;c.enter=true;c.pat=Math.min(1,c.pat+.15);D.dirty=true;
+ D.lot.splice(D.lot.indexOf(c),1);D.bays[i]=c;c.enter=true;c.pat=Math.min(1,c.pat+checkIn());D.dirty=true;
 }
 function tapBay(i){
  const c=D.bays[i];if(!c)return D.lot.length?tapLot(D.lot[0].id):toast('This bay is free');
@@ -945,7 +1005,7 @@ function live(){
 
 /* ---------- mini-games ---------- */
 const G={};
-const tq=(el,par)=>clamp(1-Math.max(0,el-par)/14,.7,1);
+const tq=(el,par)=>clamp(1-Math.max(0,el-par*parMul())/14,.7,1);
 function svgPt(svg,e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
 function drag(svg,h){svg.addEventListener('pointerdown',e=>{e.preventDefault();try{svg.setPointerCapture(e.pointerId)}catch(_){}h.down&&h.down(svgPt(svg,e));const mv=ev=>h.move&&h.move(svgPt(svg,ev));const up=ev=>{svg.removeEventListener('pointermove',mv);svg.removeEventListener('pointerup',up);svg.removeEventListener('pointercancel',up);h.up&&h.up(svgPt(svg,ev))};svg.addEventListener('pointermove',mv);svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up)})}
 const stageSVG=(x,inner,defs='')=>{x.stage.innerHTML=`<svg viewBox="0 0 300 220" class="mgsvg"><defs>${defs}</defs>${inner}</svg>`;return x.stage.firstChild};
@@ -980,7 +1040,7 @@ G.sand=x=>{
  x.tip(`Rub back and forth across the scratches. ${need} passes.`);
  const svg=stageSVG(x,PANEL+`<rect id="pr" x="70" y="84" width="160" height="66" rx="14" fill="#a3a9b0" opacity="0"/><g id="sc" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M80 100 l30 10 l24 -8 l34 12 l30 -9"/><path d="M92 124 l40 8 l28 -6 l40 6"/><path d="M110 140 l50 6"/></g><rect id="pad" x="-26" y="-14" width="52" height="28" rx="8" fill="#ffc21a" stroke="#15171b" stroke-width="3" opacity="0"/>`,pgrad(x.car.color));
  const sc=svg.querySelector('#sc'),pr=svg.querySelector('#pr'),pad=svg.querySelector('#pad');
- const upd=()=>{x.prog(n/need);at(sc,{opacity:Math.max(0,1-n/need)});at(pr,{opacity:Math.min(.95,n/need)});if(n>=need)x.done(tq(x.el(),3))};
+ const upd=()=>{x.prog(n/need);at(sc,{opacity:Math.max(0,1-n/need)});at(pr,{opacity:Math.min(.95,n/need)});if(n>=need)x.done(Math.max(tq(x.el(),3),sandFloor()))};
  drag(svg,{down:p=>{last=p;at(pad,{opacity:1,transform:`translate(${p.x} ${p.y})`})},
   move:p=>{if(!last)return;at(pad,{transform:`translate(${p.x} ${p.y})`});const dx=p.x-last.x;last=p;const sg=Math.sign(dx);if(!sg)return;if(sg===dir)acc+=Math.abs(dx);else{if(acc>22){n++;upd()}dir=sg;acc=Math.abs(dx)}},
   up:()=>{if(acc>22){n++;upd()}acc=0;dir=0;last=null;at(pad,{opacity:0})}});
@@ -995,7 +1055,7 @@ function shadeVariant(col,err,used){
 G.paint=x=>{
  const col=x.car.color,used=new Set(),errs=shuffle(Math.random()<.65?[0,1,1,2,3]:[1,1,2,2,3]);
  const sw=errs.map(e=>({e,c:e?shadeVariant(col,e,used):col,code:paintCode()}));
- const cost=r5(70*clsM(x.car)),QT={0:[1,1],1:[.72,.95],2:[.55,.8],3:[.45,.62]};
+ const cost=r5(70*clsM(x.car)*blendMul()),QT={0:[1,1],1:[.72,.95],2:[.55,.8],3:[.45,.62]};
  let ph='pick',sel=null,blend=false;x.noLimit();
  x.tip('Match the factory paint. Tap a swatch to preview it on the new panel, then pick the closest one.');
  const B='M60 170 L60 132 Q62 114 80 108 L98 72 Q103 62 116 62 L184 62 Q197 62 202 72 L220 108 Q238 114 240 132 L240 170 Q240 178 232 178 L68 178 Q60 178 60 170Z';
@@ -1016,7 +1076,7 @@ G.paint=x=>{
  const svg=x.stage.querySelector('svg'),rp=svg.querySelector('#rp'),gun=svg.querySelector('#gun'),rs=[...svg.querySelectorAll('#cl rect')],painted=new Set(),pa=x.stage.querySelector('#pacts');
  if(D&&D.spray>0){D.spray--;const gi=sw.findIndex(q=>q.e===0);x.stage.querySelector(`.swb[data-i="${gi}"]`).classList.add('glow');x.tip('Spray Pro: the glowing swatch is the factory match.')}
  x.stage.querySelectorAll('.swb').forEach(b=>b.addEventListener('click',()=>{if(ph!=='pick')return;sel=sw[+b.dataset.i];rp.setAttribute('fill',sel.c);x.stage.querySelectorAll('.swb').forEach(o=>o.setAttribute('aria-pressed',o===b));const u=x.stage.querySelector('#puse');u.disabled=false;u.textContent=`Mix ${sel.code}`}));
- const startSpray=()=>{ph='spray';x.timeLimit(10);rp.setAttribute('fill','#9aa0a6');svg.querySelector('#bg2').setAttribute('stop-color',sel.c);at(gun,{fill:sel.c});pa.innerHTML='';x.stage.querySelector('#sw').hidden=true;
+ const startSpray=()=>{ph='spray';x.timeLimit(10+sprayExtra());rp.setAttribute('fill','#9aa0a6');svg.querySelector('#bg2').setAttribute('stop-color',sel.c);at(gun,{fill:sel.c});pa.innerHTML='';x.stage.querySelector('#sw').hidden=true;
   x.tip(blend?'Hold and sweep over the new panel. The blend will feather it into the old paint.':'Hold and sweep over the new panel.')};
  x.stage.querySelector('#puse').addEventListener('click',()=>{if(!sel)return;ph='blend';
   x.tip('Blend it? Blending feathers the new paint into the next panels so small differences disappear. A perfect match does not need it.');
@@ -1026,8 +1086,8 @@ G.paint=x=>{
  const spray=p=>{at(gun,{cx:p.x,cy:p.y,opacity:.4});
   cells.forEach((c,i)=>{if(!painted.has(i)&&Math.hypot(p.x-(c.x+15),p.y-(c.y+14.5))<26){painted.add(i);rs[i].setAttribute('fill',sel.c)}});
   x.prog(painted.size/cells.length);
-  if(painted.size>=cells.length*.85){ph='done';rp.setAttribute('fill',sel.c);if(blend){at(svg.querySelector('#bl'),{opacity:1});at(svg.querySelector('#tape'),{opacity:0})}
-   const m=QT[sel.e][blend?1:0];if(sel.e===0){if(D)D.perfect++;S.stats.perfect++;chal('perfect')}
+  if(painted.size>=cells.length*coverNeed()){ph='done';rp.setAttribute('fill',sel.c);if(blend){at(svg.querySelector('#bl'),{opacity:1});at(svg.querySelector('#tape'),{opacity:0})}
+   const m=Math.min(1,QT[sel.e][blend?1:0]+paintQ());if(sel.e===0){if(D)D.perfect++;S.stats.perfect++;chal('perfect')}
    toast(sel.e===0?(blend?'Perfect match. The blend was not needed':'Dead-on match'):blend?'The blend hid the difference':sel.e>=2?'The new panel is plainly the wrong shade':'You can see a line where new meets old',m>=.9?'cash':'bad');
    setTimeout(()=>x.done(m*tq(x.el(),9)),700)}};
  drag(svg,{down:p=>{if(ph==='spray')spray(p)},move:p=>{if(ph==='spray')spray(p)},up:()=>at(gun,{opacity:0})});
@@ -1181,7 +1241,7 @@ function dailyCheck(){
   [{t:`Claim ${DAILY[idx].t}`,cls:'pri',f:()=>{DAILY[idx].f();S.daily={last:today(),streak:cont?S.daily.streak+1:1};save();renderHub();toast(`Daily reward: ${DAILY[idx].t}`,'cash');introCheck()}}]);
  return true;
 }
-const RUSTY=`<svg class="av big" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="23" r="15" fill="#f2bb8c" stroke="${INK}" stroke-width="2.5"/><path d="M6 17 Q7 5 20 5 Q33 5 34 17Z" fill="#ff4b5c" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/><path d="M4 17 H36" stroke="${INK}" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="22" r="2.2" fill="${INK}"/><circle cx="25" cy="22" r="2.2" fill="${INK}"/><path d="M11 28 Q20 24 29 28 Q27 35 20 35 Q13 35 11 28Z" fill="#e8e3d6" stroke="${INK}" stroke-width="2"/><path d="M15 30 Q20 32 25 30" stroke="${INK}" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
+const RUSTY=`<img class="av big rface" src="art/rusty/items/char-rusty-head.webp" alt="Rusty">`;
 function topBar(){
  fuelTick();const pct=S.xp/xpNeed(S.lvl)*100;
  return `<div class="top"><div class="pill lvl" title="Player level"><span class="badge pop">${S.lvl}</span><span class="xp"><small>Level ${S.lvl}</small><span class="meter"><i style="width:${pct}%"></i></span></span></div>
@@ -1251,7 +1311,8 @@ function renderHub(){
 }
 function rPano(){const p=$('.rpano');if(!p)return;const lb=p.querySelector('[data-room="lobby"]');
  p.scrollLeft=rX!=null?rX:lb.offsetLeft-(p.clientWidth-lb.offsetWidth)/2;
- p.addEventListener('scroll',()=>{rX=p.scrollLeft},{passive:true})}
+ p.addEventListener('scroll',()=>{rX=p.scrollLeft},{passive:true});
+ if(!rTipDone){rTipDone=true;setTimeout(rWalkInTip,600)}}
 const footHTML=()=>`<div class="foot"><span>Level ${S.lvl}, ${S.stats.cars} cars fixed, ${S.stats.flips} flips sold. Saved on this device.</span><button class="btn ghost" data-act="reset">Start over</button></div>`;
 function openLevel(n){
  const st=shop().stars,open=n===1||st[n-2]>0||st[n-1]>0;
@@ -1297,7 +1358,7 @@ const ACT={
   if(c.cash!=null){if(S.cash<c.cash)return;S.cash-=c.cash}else{if(S.gems<c.gems)return;S.gems-=c.gems}
   S.up[u.k]++;save();renderHub();toast(`${u.n} installed`,'cash')},
  ritem:el=>rItemOpen(el.dataset.k),
- rclose:()=>{tab='lv';rX=null;renderHub()},
+ rclose:()=>{tab='lv';rX=null;rTipDone=false;clearTimeout(rTipT);renderHub()},
  decor:el=>{const d=DECOR.find(x=>x.k===el.dataset.k),c=decorCost(d);if(shop().decor[d.k]||S.cash<c)return;S.cash-=c;shop().decor[d.k]=1;applyScene();save();renderHub();toast(`${d.n}: done`,'cash')},
  claim:el=>{const c=S.ch.list[+el.dataset.i];if(!c||c.claimed||c.p<CH[c.id].goal)return;c.claimed=true;S.gems+=3;save();renderHub();toast('+3 gems','cash')},
  hire:el=>{const c=TECH[el.dataset.id];if(S.cash<c.hire)return;S.cash-=c.hire;S.crew.push(c.id);save();renderHub();toast(`${c.n} starts next shift`,'cash')},

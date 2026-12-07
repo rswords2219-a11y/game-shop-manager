@@ -35,9 +35,8 @@ Items may slightly overlap the bottom edge (`y` > 1 is allowed). `rotate`, `turn
    `prefers-reduced-motion`.
 5. **Save**: store levels and owned one-time items in the existing save (`S`), per shop, with a migration for
    old saves (everything starts at level 1, nothing owned).
-6. **Effects**: wire each item's effect to existing systems where an obvious hook exists (patience drain, tips,
-   swipe counts, shade-test swatches, spray speed). Keep every number in one tuning table near `UPS` with the
-   comment `first guess, tune in beta`. Where no hook exists yet, leave a TODO; do not invent new mechanics.
+6. **Effects** (done): every item is wired. Numbers live in `RTUNE` and `RCOST`, and `REFF` describes each level
+   in the upgrade panel. Rusty's in-shop tips are in `RSAY` and `rWalkInTip`.
 7. **Replace old upgrades at Rusty's only**: the new items replace `UPS` and `DECOR` for the `rusty` shop. Other
    shops keep the current system until their art exists. The Extra bay upgrade stays (it opens bay 2).
 
