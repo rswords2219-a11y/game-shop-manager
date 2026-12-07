@@ -530,6 +530,14 @@ img.av{border-radius:50%;object-fit:cover;object-position:center 18%;background:
 .rulechips{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 6px}.rulechips span{background:#2a3466;border:2px solid var(--line);border-radius:999px;padding:1px 9px;font-size:12px;font-weight:900;color:#dfe5ff}
 .shimg.soon{filter:grayscale(1) brightness(.45)!important}
 .soonl{display:inline-block;margin:4px 0 0;padding:4px 12px;border-radius:999px;background:#141a33;border:2px dashed #6b77b0;color:#b9c3ee;font-weight:900}
+
+.hback img{width:clamp(50px,11vw,76px);height:clamp(50px,11vw,76px)}
+.hback span{font-size:clamp(15px,3.6vw,24px);padding:5px 14px;border-width:3px}
+.hbadge{width:34%;container-type:inline-size}
+.hbadge>span{top:22%!important;flex-direction:row!important;justify-content:center;gap:3cqw!important}
+.hbadge>span .ico{width:19cqw!important;height:19cqw!important;filter:drop-shadow(0 2px 0 #0008)}
+.hbadge b{font-size:26cqw!important;line-height:1;-webkit-text-stroke:.8cqw var(--line);text-shadow:0 1.2cqw 0 var(--line),0 0 3cqw #000a!important}
+.hblv{position:absolute;left:50%;top:60%;transform:translateX(-50%);font:400 11cqw/1 'Lilita One',Impact,sans-serif;font-style:normal;color:#141a33;background:linear-gradient(#ffe27a,#ffb627);border:.9cqw solid #141a33;border-radius:999px;padding:1.6cqw 5cqw;white-space:nowrap;box-shadow:0 1cqw 0 #141a33}
 </style>
 </head>
 <body>
@@ -1550,7 +1558,7 @@ function renderHub(){
  if(tab==='gar')body=!ao?'':!S.garage.length?`<div class="lotc"><h3>No projects yet</h3><p>Win a car at the auction, fix it in a bay between customers, then sell it here.</p></div>`:`<p class="note">Projects in bays: ${S.garage.filter(c=>c.inBay).length} of ${Math.max(0,bayCount()-1)}. A project in a bay is one bay fewer for paying customers.</p>`+S.garage.map(c=>{const m=mdl(c.model),left=c.jobs.filter(j=>!j.done).length,st=!c.torn?'Teardown happens the first shift it is in a bay.':c.bo>S.day?`Parts backordered for ${c.bo-S.day} more shift${c.bo-S.day>1?'s':''}.`:left?`${left} job${left>1?'s':''} left.`:'Ready to sell.';
   return `<article class="lotc"><div class="lotpic">${carSVG(c,{k:'G'})}</div><h3 class="pop">${esc(m.name)}<small>${CLS[m.cls].n}</small></h3><dl class="figs"><div><dt>Paid</dt><dd class="money">${money(c.paid)}</dd></div><div><dt>Parts spent</dt><dd class="money">${money(c.spend||0)}</dd></div><div><dt>Worth now, about</dt><dd class="money">${money(saleValue(c,true))}</dd></div></dl><div class="chips">${chipsHTML(c)}</div><div>${knownTags(c.catches)}</div><p class="note">${st}</p><div class="acts"><button class="btn" data-act="inbay" data-id="${c.id}">${c.inBay?'Pull from bay':'Put in a bay'}</button><button class="btn pri" data-act="sell" data-id="${c.id}">Get offers</button></div></article>`}).join('');
  const signBroken=si===0&&!shop().decor.sign;
- $('#hub').innerHTML=`${top}<div class="front home"><img class="hbg" src="art/ui/home.webp" alt=""><span class="hsign pop ${signBroken?'broken':''}">${esc(sh.sign)}</span><button class="hback" data-act="map"><img src="art/ui/btn-back.webp" alt=""><span>All shops</span></button><div class="hbadge"><img src="art/ui/logo.webp" alt=""><span>${STARI(1,18)}<b>${starCount(si)}</b></span></div><div class="hero">${carSVG(hero,{k:'H',lift:true})}</div></div><p class="hname">${esc(sh.n)} &middot; ${starCount(si)} / ${shopNLV(si)*3} stars</p>
+ $('#hub').innerHTML=`${top}<div class="front home"><img class="hbg" src="art/ui/home.webp" alt=""><span class="hsign pop ${signBroken?'broken':''}">${esc(sh.sign)}</span><button class="hback" data-act="map"><img src="art/ui/btn-back.webp" alt=""><span>All shops</span></button><div class="hbadge"><img src="art/ui/logo.webp" alt=""><span>${STARI(1,40)}<b>${starCount(si)}</b></span><i class="hblv">Level ${nextLevel(si)}</i></div><div class="hero">${carSVG(hero,{k:'H',lift:true})}</div></div><p class="hname">${esc(sh.n)} &middot; ${starCount(si)} / ${shopNLV(si)*3} stars</p>
  ${weekend()?'<div class="event pop">Hail weekend: more hail jobs and +50% XP</div>':''}
  <button class="go" data-act="next"><img class="goic" src="art/ui/btn-play.webp" alt=""><span><span class="pop">${L.boss?esc(BOSS[L.boss].n):`Play level ${nx}`}</span><small>${esc(GOALS[L.g].n(L.t[0]))} &middot; ${free?'free replay':'1 fuel'}</small></span></button>
  <nav class="tabs t6">${tabs.map(([k,n,lk])=>`<button data-act="tab" data-t="${k}" aria-pressed="${tab===k}">${n}${lk?' <span class="lock">(locked)</span>':''}</button>`).join('')}</nav>
