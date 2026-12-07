@@ -769,7 +769,7 @@ function audioInit(){if(AC)return;try{AC=new (window.AudioContext||window.webkit
  SFXN.forEach(n=>fetch(`sfx/${n}.mp3`).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>AC.decodeAudioData(b,ok,no))).then(buf=>SB[n]=buf).catch(()=>{}))}
 function sfx(n,vol=1,delay=0){if(!S||S.mute||!AC||!SB[n])return;const now=AC.currentTime;if(SLAST[n]&&now-SLAST[n]<.06)return;SLAST[n]=now;
  if(AC.state==='suspended')AC.resume();const src=AC.createBufferSource(),g=AC.createGain();src.buffer=SB[n];g.gain.value=vol;src.connect(g);g.connect(AC.destination);src.start(now+delay)}
-const TRACKS=['latin-1','rock-1','reggae-1','latin-2'];let MUS=null,MG=null,MT=null;
+const TRACKS=['latin-1','rock-1','dance-1','reggae-1','funk-1','latin-2'];let MUS=null,MG=null,MT=null;
 function musicPlay(n){if(!S||S.nomusic)return;audioInit();if(!AC)return;
  if(!MUS){MUS=new Audio();MUS.loop=true;MUS.preload='auto';MUS.setAttribute('playsinline','');try{const src=AC.createMediaElementSource(MUS);MG=AC.createGain();src.connect(MG);MG.connect(AC.destination)}catch(e){MG=null}}
  const t=TRACKS[((n||1)-1+S.cur)%TRACKS.length];clearTimeout(MT);
