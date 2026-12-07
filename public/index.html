@@ -579,6 +579,18 @@ img.av{border-radius:50%;object-fit:cover;object-position:center 18%;background:
 .note.c3{display:flex;align-items:center;gap:2px;flex-wrap:wrap}.note.c3 b{margin:0 3px}
 .vrow{padding:8px 0;border-bottom:1px solid #ffffff14}.vrow label{display:flex;justify-content:space-between;margin-bottom:6px}.vrow label span{font-weight:900;color:var(--yel)}
 .vrow input{width:100%;height:32px;accent-color:#ffd23d}
+
+/* half-width blank walls between areas, swiped past without stopping */
+.rroom[data-room^="gap"]{aspect-ratio:2/3!important;scroll-snap-align:none!important;background-size:cover;background-position:center}
+/* divider wall between the repair area and the paint shop */
+.rroom[data-room="paint"]::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5.5%;z-index:6;pointer-events:none;
+ background:repeating-linear-gradient(-45deg,#ffc21a 0 14px,#141a33 14px 28px) left bottom/100% 13% no-repeat,
+  linear-gradient(90deg,#6b7383,#c3c9d4 35%,#9aa2b1 65%,#5b6373);
+ border-right:4px solid #141a33;border-left:3px solid #141a33;box-shadow:6px 0 14px #0007}
+.rroom[data-room="paint"]::after{content:'';position:absolute;left:5.5%;top:0;width:9%;height:86%;z-index:5;pointer-events:none;
+ background:repeating-linear-gradient(90deg,#d9f1ff59 0 10px,#ffffff2a 10px 12px,#bfe6ff40 12px 22px,#0000 22px 24px);
+ border-top:6px solid #3b4252;mask:linear-gradient(#000 85%,#0000);-webkit-mask:linear-gradient(#000 85%,#0000)}
+.rroom[data-room="paint"] .rtag{z-index:7}
 </style>
 </head>
 <body>
