@@ -769,15 +769,16 @@ function audioInit(){if(AC)return;try{AC=new (window.AudioContext||window.webkit
  SFXN.forEach(n=>fetch(`sfx/${n}.mp3`).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>AC.decodeAudioData(b,ok,no))).then(buf=>SB[n]=buf).catch(()=>{}))}
 function sfx(n,vol=1,delay=0){if(!S||S.mute||!AC||!SB[n])return;const now=AC.currentTime;if(SLAST[n]&&now-SLAST[n]<.06)return;SLAST[n]=now;
  if(AC.state==='suspended')AC.resume();const src=AC.createBufferSource(),g=AC.createGain();src.buffer=SB[n];g.gain.value=vol;src.connect(g);g.connect(AC.destination);src.start(now+delay)}
-const TRACKS=['latin-1','rock-1','dance-1','reggae-1','funk-1','latin-2'];let MUS=null,MG=null,MT=null;
-function musicPlay(n){if(!S||S.nomusic)return;audioInit();if(!AC)return;
+const TRACKS=['latin-1','rock-1','dance-1','reggae-1','latin-2'];let MUS=null,MG=null,MT=null;
+function musicPlay(n){musicTrack(TRACKS[((n||1)-1+S.cur)%TRACKS.length])}
+function musicTrack(t,v=.42){if(!S||S.nomusic)return;audioInit();if(!AC)return;
  if(!MUS){MUS=new Audio();MUS.loop=true;MUS.preload='auto';MUS.setAttribute('playsinline','');try{const src=AC.createMediaElementSource(MUS);MG=AC.createGain();src.connect(MG);MG.connect(AC.destination)}catch(e){MG=null}}
- const t=TRACKS[((n||1)-1+S.cur)%TRACKS.length];clearTimeout(MT);
- if(!MUS.src.endsWith(`music/${t}.mp3`)){MUS.src=`music/${t}.mp3`;MUS.currentTime=0}
- if(AC.state==='suspended')AC.resume();const v=.42,now=AC.currentTime;
+ clearTimeout(MT);const same=MUS.src.endsWith(`music/${t}.mp3`);if(same&&!MUS.paused&&!MUS._stopping)return;MUS._stopping=false;
+ if(!same){MUS.src=`music/${t}.mp3`;MUS.currentTime=0}
+ if(AC.state==='suspended')AC.resume();const now=AC.currentTime;
  if(MG){MG.gain.cancelScheduledValues(now);MG.gain.setValueAtTime(0,now);MG.gain.linearRampToValueAtTime(v,now+1.5)}else MUS.volume=v;
  const pr=MUS.play();if(pr&&pr.catch)pr.catch(()=>{})}
-function musicStop(f=.8){if(!MUS||MUS.paused)return;if(MG&&AC){const now=AC.currentTime;MG.gain.cancelScheduledValues(now);MG.gain.setValueAtTime(MG.gain.value,now);MG.gain.linearRampToValueAtTime(0,now+f)}clearTimeout(MT);MT=setTimeout(()=>MUS.pause(),f*1000+50)}
+function musicStop(f=.8){if(!MUS||MUS.paused)return;MUS._stopping=true;if(MG&&AC){const now=AC.currentTime;MG.gain.cancelScheduledValues(now);MG.gain.setValueAtTime(MG.gain.value,now);MG.gain.linearRampToValueAtTime(0,now+f)}clearTimeout(MT);MT=setTimeout(()=>{MUS.pause();MUS._stopping=false},f*1000+50)}
 ['pointerdown','touchstart','keydown'].forEach(ev=>document.addEventListener(ev,()=>{audioInit();if(AC&&AC.state==='suspended')AC.resume()},{passive:true}));
 const FMAX=10,FMS=12*60000;
 const dstr=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -1454,7 +1455,7 @@ function extrasTab(){
  const bk=MODELS.map(m=>{const b=S.book[m.id];return `<div class="bk ${b?'on':''}">${carSVG({id:900+MODELS.indexOf(m),model:m.id,color:b?'#2f7bff':'#30365a',jobs:[]},{k:'B'})}<b>${b?esc(m.name):'???'}</b><small>${b?`${b.fixed} fixed${b.flipped?`, ${b.flipped} flipped`:''}`:CLS[m.cls].n}</small></div>`}).join('');
  return `<div class="panelc"><h3 class="sub pop">Today's challenges</h3>${ch}<p class="note">New challenges every day.</p></div>
  <div class="panelc"><h3 class="sub pop">Car book</h3><p class="note">Fix or flip a model to stamp it. ${Object.keys(S.book).length} of ${MODELS.length}.</p><div class="book">${bk}</div></div>
- <div class="panelc"><h3 class="sub pop">Settings</h3><div class="row"><div><b>Sound effects</b><p>${S.mute?'Off':'On'}</p></div><button class="btn" data-act="mute">${S.mute?'Turn on':'Turn off'}</button></div><div class="row"><div><b>Music</b><p>${S.nomusic?'Off':'On during shifts'}</p></div><button class="btn" data-act="music">${S.nomusic?'Turn on':'Turn off'}</button></div><div class="row"><div><b>Your name</b><p>${esc(pName())}. Your own shop will be ${esc(ownName())}.</p></div><button class="btn" data-act="rename">Change</button></div></div>
+ <div class="panelc"><h3 class="sub pop">Settings</h3><div class="row"><div><b>Sound effects</b><p>${S.mute?'Off':'On'}</p></div><button class="btn" data-act="mute">${S.mute?'Turn on':'Turn off'}</button></div><div class="row"><div><b>Music</b><p>${S.nomusic?'Off':'On during shifts and inside Rusty\'s'}</p></div><button class="btn" data-act="music">${S.nomusic?'Turn on':'Turn off'}</button></div><div class="row"><div><b>Your name</b><p>${esc(pName())}. Your own shop will be ${esc(ownName())}.</p></div><button class="btn" data-act="rename">Change</button></div></div>
  <div class="panelc"><h3 class="sub pop">Trophies</h3><div class="achs">${ach}</div></div>`;
 }
 function renderHub(){
@@ -1479,6 +1480,7 @@ function renderHub(){
  ${body}${footHTML()}`;
  rPano();
  document.documentElement.classList.toggle('rin',!!$('.rfull'));
+ if($('.rfull'))musicTrack('funk-1',.36);else musicStop(.6);
 }
 function rPano(){const p=$('.rpano');if(!p)return;const lb=p.querySelector('[data-room="lobby"]');
  p.scrollLeft=rX!=null?rX:lb.offsetLeft-(p.clientWidth-lb.offsetWidth)/2;
