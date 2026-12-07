@@ -106,7 +106,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .ribbon,.card h2{display:block;margin:0 0 10px;padding:7px 14px 9px;background:linear-gradient(90deg,var(--yel),var(--org) 45%,var(--red));border:3px solid var(--line);border-radius:14px;transform:rotate(-1.2deg);font-size:26px;line-height:1.05;color:#fff;box-shadow:0 5px 0 var(--line)}
 .mghead{color:var(--mute);font-size:14px;text-align:right;margin-top:-4px}
 .mgtip{min-height:2.8em;margin:4px 0 10px}
-.stage{touch-action:none;border:3px solid var(--line);border-radius:18px;overflow:hidden;background:linear-gradient(#2f4aa0b3,#1c2756cc),#2f4aa0 var(--scene) center bottom/cover;position:relative}
+.stage{touch-action:pan-y;border:3px solid var(--line);border-radius:18px;overflow:hidden;background:linear-gradient(#2f4aa0b3,#1c2756cc),#2f4aa0 var(--scene) center bottom/cover;position:relative}
 .mgsvg{display:block;width:100%;height:auto;touch-action:none}
 .mgbar{height:14px;background:#0e1430;border:3px solid var(--line);border-radius:8px;margin-top:10px;overflow:hidden}
 .mgbar i{display:block;height:100%;width:0;background:var(--grn);transition:width .15s}
@@ -1283,12 +1283,12 @@ G.paint=x=>{
  <circle id="gun" r="20" opacity="0"/></svg><div class="sw" id="sw">${sw.map((s,i)=>`<button class="swb" data-i="${i}" aria-pressed="false" style="--c:${s.c}"><i></i><span>${s.code}</span></button>`).join('')}</div><div class="pacts" id="pacts"><button class="btn pri" id="puse" disabled>Pick a swatch</button></div>`;
  const svg=x.stage.querySelector('svg'),rp=svg.querySelector('#rp'),gun=svg.querySelector('#gun'),rs=[...svg.querySelectorAll('#cl rect')],painted=new Set(),pa=x.stage.querySelector('#pacts');
  if(D&&D.spray>0){D.spray--;const gi=sw.findIndex(q=>q.e===0);x.stage.querySelector(`.swb[data-i="${gi}"]`).classList.add('glow');x.tip('Spray Pro: the glowing swatch is the factory match.')}
- x.stage.querySelectorAll('.swb').forEach(b=>b.addEventListener('click',()=>{if(ph!=='pick')return;sel=sw[+b.dataset.i];rp.setAttribute('fill',sel.c);x.stage.querySelectorAll('.swb').forEach(o=>o.setAttribute('aria-pressed',o===b));const u=x.stage.querySelector('#puse');u.disabled=false;u.textContent=`Mix ${sel.code}`}));
- const startSpray=()=>{ph='spray';x.timeLimit(10+sprayExtra());rp.setAttribute('fill','#9aa0a6');svg.querySelector('#bg2').setAttribute('stop-color',sel.c);at(gun,{fill:sel.c});pa.innerHTML='';x.stage.querySelector('#sw').hidden=true;
+ x.stage.querySelectorAll('.swb').forEach(b=>b.addEventListener('click',()=>{if(ph!=='pick')return;sel=sw[+b.dataset.i];rp.setAttribute('fill',sel.c);x.stage.querySelectorAll('.swb').forEach(o=>o.setAttribute('aria-pressed',o===b));const u=x.stage.querySelector('#puse');u.disabled=false;u.textContent=`Mix ${sel.code}`;u.scrollIntoView({block:'nearest',behavior:'smooth'})}));
+ const startSpray=()=>{ph='spray';x.timeLimit(10+sprayExtra());rp.setAttribute('fill','#9aa0a6');svg.querySelector('#bg2').setAttribute('stop-color',sel.c);at(gun,{fill:sel.c});pa.innerHTML='';x.stage.querySelector('#sw').hidden=true;svg.scrollIntoView({block:'nearest',behavior:'smooth'});
   x.tip(blend?'Hold and sweep over the new panel. The blend will feather it into the old paint.':'Hold and sweep over the new panel.')};
  x.stage.querySelector('#puse').addEventListener('click',()=>{if(!sel)return;ph='blend';
   x.tip('Blend it? Blending feathers the new paint into the next panels so small differences disappear. A perfect match does not need it.');
-  pa.innerHTML=`<button class="btn pri" id="pb1">Blend into the next panels (${money(cost)})</button><button class="btn" id="pb0">No blend</button>`;
+  x.stage.querySelector('#sw').hidden=true;pa.innerHTML=`<button class="btn pri" id="pb1">Blend into the next panels (${money(cost)})</button><button class="btn" id="pb0">No blend</button>`;pa.scrollIntoView({block:'nearest',behavior:'smooth'});
   pa.querySelector('#pb1').addEventListener('click',()=>{blend=true;spend(x.car,cost,'Blend materials');startSpray()});
   pa.querySelector('#pb0').addEventListener('click',()=>{blend=false;startSpray()})});
  const spray=p=>{at(gun,{cx:p.x,cy:p.y,opacity:.4});
