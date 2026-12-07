@@ -1008,6 +1008,10 @@ function startShift(n,bo={}){
 function tick(dt){
  D.t+=dt;const L=D.L;
  if(D.t<D.len-10){D.spawnIn-=dt;if(D.spawnIn<=0){if(D.lot.length<4){D.lot.push(spawnCustomer());D.dirty=true;sfx('cust-arrive',.6)}D.spawnIn=L.spawn*spawnMul()+R(0,2.5)}}
+ {const clear=D.t>3&&!D.lot.length&&!D.bays.some(c=>c&&c.cust)&&!D.queue.length&&!D.mg&&!modalOpen()&&!(D.vipDue||(!D.vipSpawned&&D.t<=12));
+  if(clear){const st=starsNow(L),closing=D.t>=D.len-10;
+   if(st>=3||closing){D.early=Math.max(0,Math.round(D.len-D.t));toast(st?'All cars done. Closing up early!':'No more customers today.','cash');D.t=D.len;endShift();return}
+   D.spawnIn=Math.min(D.spawnIn,.8)}}
  if(!D.vipSpawned&&D.t>12){D.vipSpawned=true;D.vipDue=true;D.lot.push(spawnCustomer());D.dirty=true;toast('A VIP just pulled in','cash')}
  const drain=waitMul()*(D.coffee?.7:1)*(1-RTUNE.satDrain*satN())*L.drain;
  for(const c of [...D.lot]){c.pat-=dt/32*drain*TYPES[c.type].drain;if(c.pat<=0)walkout(c)}
@@ -1101,6 +1105,7 @@ function endShift(){
  if(st===3)chal('three');if(st&&!D.walk)chal('noWalk');
  checkAch();save();
  const nx=L.t[st],near=st<3&&nx&&v<nx?nx-v:0,nearOk=near&&near<=nx*.25;
+ const early=D.early&&st?`<div class="catch ok"><b>Closed ${D.early} s early.</b> Every car out the door.</div>`:'';
  const msg=st===3?'Perfect shift. The whole block is talking about you.':st===2?'Strong shift. One more push for the third star.':st===1?'Level passed. The next one is open.':L.g==='vip'&&!D.vipOk?'The VIP left unhappy. Try again.':L.g==='noWalk'&&D.walk>=3?'Too many walkouts. Try again.':'Not this time. Try again.';
  const canNext=(st||prev)&&L.n<NLV;
  const btns=[];
@@ -1108,7 +1113,7 @@ function endShift(){
  btns.push({t:st===3?'Replay (free)':'Replay',cls:canNext?'':'pri',f:()=>{showHub();openLevel(L.n)}});
  btns.push({t:'Back to the shop',cls:'ghost',f:showHub});
  modal(`<h2>${L.boss?esc(BOSS[L.boss].n):`Level ${L.n}`}</h2>${(()=>{for(let k=0;k<st;k++)sfx('pip-fill',1,.25+k*.3);if(st===3)sfx('shop-max',.9,1.2);if(gems)sfx('gem',.9,1.5);if(ups)sfx('fuel-fill',.9,1.8);return ''})()}<div class="rburst">${st?'<img class="bst" src="art/ui/burst.webp" alt="">':''}<div class="stars">${[0,1,2].map(k=>`<span class="rsw" style="animation-delay:${.25+k*.3}s">${STARI(k<st,56)}</span>`).join('')}</div></div>${st===3?`<div class="rusty"><img class="av big rface" src="art/people/rusty-wow.webp" alt="Rusty"><p>Three stars! Now that's how you run a shop.</p></div>`:''}
- <p>${msg}</p>${nearOk?`<div class="catch near"><b>So close.</b> Only ${G0.f(near)} short of ${st+1} star${st?'s':''}.</div>`:''}
+ <p>${msg}</p>${early}${nearOk?`<div class="catch near"><b>So close.</b> Only ${G0.f(near)} short of ${st+1} star${st?'s':''}.</div>`:''}
  <table class="tbl"><tr><td>Goal</td><td>${esc(G0.n(L.t[0]))}</td></tr><tr><td>Result</td><td>${G0.f(v)}</td></tr><tr><td>Cars handed back</td><td>${D.done}</td></tr><tr><td>Walkouts</td><td>${D.walk}</td></tr>${unfinished?`<tr><td>Left unfinished</td><td>${unfinished}</td></tr>`:''}<tr><td>Earned, after parts</td><td>${money(D.earned)}</td></tr>${wages?`<tr><td>Crew wages</td><td>${money(-wages)}</td></tr>`:''}<tr><td>XP</td><td>+${xp}${weekend()?' (weekend bonus)':''}</td></tr>${gems?`<tr><td>Gems</td><td>+${gems}</td></tr>`:''}</table>
  ${ups?`<div class="catch ok lvup"><b>Level up! You are level ${S.lvl}.</b><br>+${5*ups} gems and a full tank of fuel.${S.lvl>=8&&lv0<8?' The auction yard will sell to you now.':''}</div>`:''}`,btns);
 }
