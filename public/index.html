@@ -487,6 +487,44 @@ img.av{border-radius:50%;object-fit:cover;object-position:center 18%;background:
 
 .nin{width:100%;font:900 22px Nunito,sans-serif;padding:10px 14px;border:3px solid var(--line);border-radius:14px;background:#fff;color:var(--line);margin:6px 0 2px;box-sizing:border-box}
 .ownsign{position:absolute;left:50%;top:39%;transform:translateX(-50%);z-index:2;font:400 15px 'Lilita One',Impact,sans-serif;color:#1d2b4a;background:#dfe6ee;padding:1px 8px;border-radius:4px;white-space:nowrap;max-width:40%;overflow:hidden;text-overflow:ellipsis}
+
+/* phone landscape: short and wide */
+@media (orientation:landscape) and (max-height:540px){
+ #app{max-width:none;height:100%;top:0;border-radius:0;border:0;box-shadow:none}
+ #day:not([hidden]){display:grid;grid-template-columns:minmax(220px,34%) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:8px}
+ #day .hud{grid-column:1/-1;margin:max(env(safe-area-inset-top),6px) max(env(safe-area-inset-right),10px) 0 max(env(safe-area-inset-left),10px);padding:3px 10px;gap:8px}
+ #day .hd b{font-size:20px}#day .hd small,#day .clockw small{font-size:11px}#day .clock{height:12px}#day .pause{width:38px;min-height:38px}
+ #day .lotwrap{grid-column:1;grid-row:2;margin:6px 0 max(env(safe-area-inset-bottom),8px) max(env(safe-area-inset-left),10px);overflow-y:auto;min-height:0;padding:4px 6px 6px}
+ #day .lbl span{display:none}
+ #day .lot{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;min-height:0}
+ #day .cust{padding:3px 4px 5px}
+ #day .bays{grid-column:2;grid-row:2;padding:6px max(env(safe-area-inset-right),10px) max(env(safe-area-inset-bottom),8px) 0;grid-auto-rows:minmax(0,1fr);gap:8px;min-height:0}
+ #day .bays.n1{grid-template-columns:minmax(0,1fr)}
+ #day .bays.n2,#day .bays.n3,#day .bays.n4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #day .bay{margin-bottom:3px;padding:6px 8px}
+ #day .hint{display:none}
+ .ov{padding:max(env(safe-area-inset-top),8px) max(env(safe-area-inset-right),12px) max(env(safe-area-inset-bottom),8px) max(env(safe-area-inset-left),12px)}
+ .mgbox{max-width:min(100%,920px);height:100%;display:grid;grid-template-columns:minmax(190px,1fr) auto;grid-template-rows:auto auto minmax(0,1fr) auto auto;column-gap:14px;padding:10px 12px;overflow:hidden}
+ .mgbox>.ribbon{grid-column:1;font-size:20px;margin-bottom:6px}
+ .mgbox>.mghead{grid-column:1;text-align:left;margin:0}
+ .mgbox>.mgtip{grid-column:1;margin:6px 0;font-size:15px;align-self:start}
+ .mgbox>.stage{grid-column:2;grid-row:1/-1;height:100%;aspect-ratio:300/220;max-width:62vw;overflow-y:auto;align-self:center}
+ .mgbox>.mgbar{grid-column:1;grid-row:4;margin-top:0}
+ .mgbox>.mgfoot{grid-column:1;grid-row:5}
+ .mgbox>.stage .mgsvg{height:auto;width:100%}
+ .card{max-height:100%}
+}
+@media (orientation:landscape) and (max-height:540px){
+ .mgbox>.stage:has(.sw){aspect-ratio:auto;width:min(64vw,620px);max-width:none;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:1fr auto;align-items:center}
+ .mgbox>.stage:has(.sw) .mgsvg{grid-row:1/-1}
+ .mgbox>.stage:has(.sw) .mgsvg{width:100%;height:100%;max-height:100%;align-self:stretch}
+ .mgbox>.stage:has(.sw) .swb i{aspect-ratio:1.6/1}
+ .mgbox>.stage:has(.sw) .swb{min-height:0;padding:3px 2px;margin-bottom:2px}
+ .mgbox>.stage:has(.sw) .sw{grid-column:2;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:6px;border-top:0;border-left:3px solid var(--line);align-self:stretch;align-content:center}
+ .mgbox>.stage:has(.sw) .pacts{grid-column:2;border-left:3px solid var(--line)}
+}
+.rname{animation:rnfade 2.2s ease-in forwards}
+@keyframes rnfade{0%,70%{opacity:1}100%{opacity:0}}
 </style>
 </head>
 <body>
@@ -647,9 +685,9 @@ const cartTip=()=>isRusty()?RTUNE.cartTip*(rLv('detailcart')-1):0;
 function rItemHTML(it){
  const l=rLv(it.id),n=Math.max(0,l-1),w=it.w[Math.min(n,it.w.length-1)],sy=(it.sy[Math.min(n,it.sy.length-1)]||100)/100,a=t=>(t&&t[Math.min(n,t.length-1)])||0;
  if(it.oneTime&&!l){const open=rOpen(it.id);
-  return `<button class="ri buy ${open?'':'lock'} ${rSel===it.id?'sel':''}" data-act="ritem" data-k="${it.id}" style="left:${(it.x*100).toFixed(2)}%;bottom:${((1-it.y)*100+3).toFixed(2)}%;z-index:${it.z+10}" aria-label="${esc(it.name)}: ${open?'for sale':'locked'}">${open?'<img src="art/ui/pip-plus.webp" alt="">':'<span>&#128274;</span>'}${rSel===it.id?`<span class="rname">${esc(it.name)}</span>`:''}</button>`}
+  return `<button class="ri buy ${open?'':'lock'} ${rSel===it.id?'sel':''}" data-act="ritem" data-k="${it.id}" style="left:${(it.x*100).toFixed(2)}%;bottom:${((1-it.y)*100+3).toFixed(2)}%;z-index:${it.z+10}" aria-label="${esc(it.name)}: ${open?'for sale':'locked'}">${open?'<img src="art/ui/pip-plus.webp" alt="">':'<span>&#128274;</span>'}</button>`}
  const src=it.art[Math.min(n,it.art.length-1)],tf=`perspective(900px) rotateY(${a(it.turn)}deg) rotateX(${a(it.tilt)}deg) rotate(${a(it.rotate)}deg) scaleY(${sy})${it.mirror?' scaleX(-1)':''}`;
- return `<button class="ri" data-act="ritem" data-k="${it.id}" data-rid="${it.id}" style="left:${((it.x-w/2)*100).toFixed(2)}%;bottom:${((1-it.y)*100).toFixed(2)}%;width:${(w*100).toFixed(2)}%;z-index:${it.z}" aria-label="${esc(it.name)}${it.oneTime?'':', level '+l}"><img src="${src}" alt="" style="transform:${tf}" draggable="false">${rPips(it)}${rSel===it.id?`<span class="rname">${esc(it.name)}</span>`:''}</button>`}
+ return `<button class="ri" data-act="ritem" data-k="${it.id}" data-rid="${it.id}" style="left:${((it.x-w/2)*100).toFixed(2)}%;bottom:${((1-it.y)*100).toFixed(2)}%;width:${(w*100).toFixed(2)}%;z-index:${it.z}" aria-label="${esc(it.name)}${it.oneTime?'':', level '+l}"><img src="${src}" alt="" style="transform:${tf}" draggable="false">${rPips(it)}</button>`}
 function rPips(it){const l=rLv(it.id),c=rCost(it.id),can=c!=null&&rOpen(it.id)&&S.cash>=c,low=it.y<.34;
  if(it.oneTime)return `<span class="rpips one ${low?'lo':''}"><img src="art/ui/pip-check.webp" alt=""></span>`;
  return `<span class="rpips ${l>=3?'max':''} ${low?'lo':''}">${[1,2,3].map(i=>`<img src="art/ui/pip-${i<=l?'on':'off'}.webp" class="${i===l+1&&can?'can':''}" alt="">`).join('')}</span>`}
@@ -710,7 +748,7 @@ function rBuy(id){
  const c=rCost(id);if(c==null||!rOpen(id))return;if(S.cash<c)return toast('Not enough cash','bad');
  S.cash-=c;S.shops.rusty.items[id]=RIT[id].oneTime?1:rLv(id)+1;save();sfx(RIT[id].oneTime?'shop-buy-once':rLv(id)===3?'shop-max':'shop-upgrade');sfx('pip-fill',.9,.35);
  const top=$('#hub').scrollTop;renderHub();$('#hub').scrollTop=top;
- const el=document.querySelector(`[data-rid="${id}"]`);if(el){el.classList.add('pop');const pp=el.querySelectorAll('.rpips img')[rLv(id)-1];if(pp)pp.classList.add('popin');setTimeout(()=>el.classList.remove('pop'),900)}
+ document.querySelectorAll('.rname').forEach(n=>n.remove());const el=document.querySelector(`[data-rid="${id}"]`);if(el){el.classList.add('pop');const pp=el.querySelectorAll('.rpips img')[rLv(id)-1];if(pp)pp.classList.add('popin');setTimeout(()=>el.classList.remove('pop'),900)}
  toast(RIT[id].oneTime?`${RIT[id].name}: bought`:`${RIT[id].name}: level ${rLv(id)}`,'cash');
  if(!rSeen('buy-'+id))setTimeout(()=>rSay(RSAY[id],'happy'),500);
  else if(rLv(id)===3&&!rSeen('max-'+id))setTimeout(()=>rSay(`The ${RIT[id].name.toLowerCase()} is top of the line now. Nice work.`,'wow'),500)}
