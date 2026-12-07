@@ -577,6 +577,8 @@ img.av{border-radius:50%;object-fit:cover;object-position:center 18%;background:
 .ctag.sp{background:#d6336c;color:#fff}
 .carimg.bike{width:58%!important;margin-left:auto;margin-right:auto}
 .note.c3{display:flex;align-items:center;gap:2px;flex-wrap:wrap}.note.c3 b{margin:0 3px}
+.vrow{padding:8px 0;border-bottom:1px solid #ffffff14}.vrow label{display:flex;justify-content:space-between;margin-bottom:6px}.vrow label span{font-weight:900;color:var(--yel)}
+.vrow input{width:100%;height:32px;accent-color:#ffd23d}
 </style>
 </head>
 <body>
@@ -897,10 +899,11 @@ let AC=null;const SB={},SLAST={};
 function audioInit(){if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}
  SFXN.forEach(n=>fetch(`sfx/${n}.mp3`).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>AC.decodeAudioData(b,ok,no))).then(buf=>SB[n]=buf).catch(()=>{}))}
 function sfx(n,vol=1,delay=0){if(!S||S.mute||!AC||!SB[n])return;const now=AC.currentTime;if(SLAST[n]&&now-SLAST[n]<.06)return;SLAST[n]=now;
- if(AC.state==='suspended')AC.resume();const src=AC.createBufferSource(),g=AC.createGain();src.buffer=SB[n];g.gain.value=vol;src.connect(g);g.connect(AC.destination);src.start(now+delay)}
+ if(AC.state==='suspended')AC.resume();const src=AC.createBufferSource(),g=AC.createGain();src.buffer=SB[n];g.gain.value=vol*sfxV();src.connect(g);g.connect(AC.destination);src.start(now+delay)}
 const TRACKS=['latin-1','rock-1','dance-1','reggae-1','latin-2'];let MUS=null,MG=null,MT=null;
+const sfxV=()=>!S?0:S.sfxVol!=null?S.sfxVol:S.mute?0:.45,musV=()=>!S?0:S.musVol!=null?S.musVol:S.nomusic?0:.8;let MBASE=.6;
 function musicPlay(n){musicTrack(TRACKS[((n||1)-1+S.cur)%TRACKS.length])}
-function musicTrack(t,v=.42){if(!S||S.nomusic)return;audioInit();if(!AC)return;
+function musicTrack(t,b=.6){if(!S||S.nomusic||!musV())return;MBASE=b;const v=b*musV();audioInit();if(!AC)return;
  if(!MUS){MUS=new Audio();MUS.loop=true;MUS.preload='auto';MUS.setAttribute('playsinline','');try{const src=AC.createMediaElementSource(MUS);MG=AC.createGain();src.connect(MG);MG.connect(AC.destination)}catch(e){MG=null}}
  clearTimeout(MT);const same=MUS.src.endsWith(`music/${t}.mp3`);if(same&&!MUS.paused&&!MUS._stopping)return;MUS._stopping=false;
  if(!same){MUS.src=`music/${t}.mp3`;MUS.currentTime=0}
@@ -908,6 +911,11 @@ function musicTrack(t,v=.42){if(!S||S.nomusic)return;audioInit();if(!AC)return;
  if(MG){MG.gain.cancelScheduledValues(now);MG.gain.setValueAtTime(0,now);MG.gain.linearRampToValueAtTime(v,now+1.5)}else MUS.volume=v;
  const pr=MUS.play();if(pr&&pr.catch)pr.catch(()=>{})}
 function musicStop(f=.8){if(!MUS||MUS.paused)return;MUS._stopping=true;if(MG&&AC){const now=AC.currentTime;MG.gain.cancelScheduledValues(now);MG.gain.setValueAtTime(MG.gain.value,now);MG.gain.linearRampToValueAtTime(0,now+f)}clearTimeout(MT);MT=setTimeout(()=>{MUS.pause();MUS._stopping=false},f*1000+50)}
+document.addEventListener('input',e=>{const el=e.target.closest('[data-vol]');if(!el||!S)return;const v=+el.value/100;
+ if(el.dataset.vol==='sfx'){S.sfxVol=v;S.mute=v===0;$('#vsfxn').textContent=el.value+'%'}
+ else{S.musVol=v;S.nomusic=false;$('#vmusn').textContent=el.value+'%';if(MG&&AC&&MUS&&!MUS.paused)MG.gain.setTargetAtTime(MBASE*v,AC.currentTime,.05);if(!v)musicStop(.2)}
+ save()});
+document.addEventListener('change',e=>{const el=e.target.closest('[data-vol]');if(el&&el.dataset.vol==='sfx'&&S.sfxVol>0)sfx('coin-single')});
 ['pointerdown','touchstart','keydown'].forEach(ev=>document.addEventListener(ev,()=>{audioInit();if(AC&&AC.state==='suspended')AC.resume()},{passive:true}));
 const FMAX=10,FMS=12*60000;
 const dstr=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -1310,8 +1318,8 @@ function endShift(){
  if(st===3)chal('three');if(st&&!D.walk)chal('noWalk');
  checkAch();save();
  const nx=L.t[st],near=st<3&&nx&&v<nx?nx-v:0,nearOk=near&&near<=nx*.25;
- const early=D.early&&st&&!shortC?`<div class="catch ok"><b>Closed ${D.early} s early.</b> Every car out the door.</div>`:'';
  const shortC=GOALS[L.g].v()>=L.t[2]&&D.done<custNeed();
+ const early=D.early&&st&&!shortC?`<div class="catch ok"><b>Closed ${D.early} s early.</b> Every car out the door.</div>`:'';
  const msg=shortC?`You hit the money for 3 stars, but served ${D.done} of ${custTot()} customers. Serve ${custNeed()} to get the third star.`:st===3?'Perfect shift. The whole block is talking about you.':st===2?'Strong shift. One more push for the third star.':st===1?'Level passed. The next one is open.':L.g==='vip'&&!D.vipOk?'The VIP left unhappy. Try again.':L.g==='noWalk'&&D.walk>=3?'Too many walkouts. Try again.':'Not this time. Try again.';
  const canNext=(st||prev)&&L.n<shopNLV();
  const btns=[];
@@ -1679,7 +1687,7 @@ function extrasTab(){
  return `<div class="panelc"><h3 class="sub pop">Today's challenges</h3>${ch}<p class="note">New challenges every day.</p></div>
  <div class="panelc"><h3 class="sub pop">Car book</h3><p class="note">Fix or flip a model to stamp it. ${Object.keys(S.book).length} of ${MODELS.length}.</p><div class="book">${bk}</div></div>
  <div class="panelc"><h3 class="sub pop">How to play</h3><p class="note">Tap a repair to see its lesson again.</p><div class="lessl">${Object.keys(LESSON).filter(k=>(S.learned||{})[k]).map(k=>`<button class="lchip" style="background:${JOBS[k].c}" data-act="lesson" data-k="${k}">${esc(LESSON[k].n)}</button>`).join('')||'<p class="note">Lessons show up here as you learn each repair.</p>'}</div><div class="row"><div><b>First-shift lesson</b><p>Rusty walks you through your first car again.</p></div><button class="btn" data-act="tutagain">Replay</button></div></div>
- <div class="panelc"><h3 class="sub pop">Settings</h3><div class="row"><div><b>Sound effects</b><p>${S.mute?'Off':'On'}</p></div><button class="btn" data-act="mute">${S.mute?'Turn on':'Turn off'}</button></div><div class="row"><div><b>Music</b><p>${S.nomusic?'Off':'On during shifts and inside Rusty\'s'}</p></div><button class="btn" data-act="music">${S.nomusic?'Turn on':'Turn off'}</button></div><div class="row"><div><b>Your name</b><p>${esc(pName())}. Your own shop will be ${esc(ownName())}.</p></div><button class="btn" data-act="rename">Change</button></div></div>
+ <div class="panelc"><h3 class="sub pop">Settings</h3><div class="vrow"><label for="vsfx"><b>Sound effects</b><span id="vsfxn">${Math.round(sfxV()*100)}%</span></label><input id="vsfx" type="range" min="0" max="100" step="5" value="${Math.round(sfxV()*100)}" data-vol="sfx"></div><div class="vrow"><label for="vmus"><b>Music</b><span id="vmusn">${Math.round(musV()*100)}%</span></label><input id="vmus" type="range" min="0" max="100" step="5" value="${Math.round(musV()*100)}" data-vol="mus"></div><p class="note">Slide to 0 to turn one off.</p><div class="row"><div><b>Your name</b><p>${esc(pName())}. Your own shop will be ${esc(ownName())}.</p></div><button class="btn" data-act="rename">Change</button></div></div>
  <div class="panelc"><h3 class="sub pop">Trophies</h3><div class="achs">${ach}</div></div>`;
 }
 function renderHub(){
@@ -1704,7 +1712,7 @@ function renderHub(){
  ${body}${footHTML()}`;
  rPano();
  document.documentElement.classList.toggle('rin',!!$('.rfull'));
- if($('.rfull'))musicTrack('funk-1',.36);else musicStop(.6);
+ if($('.rfull'))musicTrack('funk-1',.52);else musicStop(.6);
 }
 function rPano(){const p=$('.rpano');if(!p)return;const lb=p.querySelector('[data-room="lobby"]');
  p.scrollLeft=rX!=null?rX:lb.offsetLeft-(p.clientWidth-lb.offsetWidth)/2;
@@ -1782,7 +1790,7 @@ const ACT={
  tutskip:()=>{if(D&&D.tut)tutEnd(true)},
  lesson:el=>{const k=el.dataset.k;modal(lessonCard(k,0,1),[{t:'Close',cls:'pri'}])},
  tutagain:()=>{S.seen.tut1=0;save();toast('The guided lesson will play next time you start Rusty\'s level 1','cash')},
- pause:()=>{if(D&&!D.over&&MUS&&!MUS.paused&&MG&&AC)MG.gain.setTargetAtTime(.12,AC.currentTime,.2);if(D&&!D.over)modal('<h2>Paused</h2><p>The clock stops while this is open.</p>',[{t:'Back to work',cls:'pri',f:()=>{if(MG&&AC)MG.gain.setTargetAtTime(.42,AC.currentTime,.2)}},{t:'Close up early',f:()=>{D.t=D.len;endShift()}}])},
+ pause:()=>{if(D&&!D.over&&MUS&&!MUS.paused&&MG&&AC)MG.gain.setTargetAtTime(MBASE*musV()*.3,AC.currentTime,.2);if(D&&!D.over)modal('<h2>Paused</h2><p>The clock stops while this is open.</p>',[{t:'Back to work',cls:'pri',f:()=>{if(MG&&AC)MG.gain.setTargetAtTime(MBASE*musV(),AC.currentTime,.2)}},{t:'Close up early',f:()=>{D.t=D.len;endShift()}}])},
  m:el=>{const b=MB[+el.dataset.m];if(!b)return;if(!b.keep)closeModal();b.f&&b.f();if(D&&!D.over)flushPending()}
 };
 const SFXACT={tab:'ui-tab',rclose:'ui-back',map:'ui-back',ritem:'',rup:'',lot:'',bay:'',claim:'',m:'ui-tap'};
