@@ -591,6 +591,48 @@ img.av{border-radius:50%;object-fit:cover;object-position:center 18%;background:
  background:repeating-linear-gradient(90deg,#d9f1ff59 0 10px,#ffffff2a 10px 12px,#bfe6ff40 12px 22px,#0000 22px 24px);
  border-top:6px solid #3b4252;mask:linear-gradient(#000 85%,#0000);-webkit-mask:linear-gradient(#000 85%,#0000)}
 .rroom[data-room="paint"] .rtag{z-index:7}
+
+/* ---- home: title logo, ribbon, tiles, gift, bigger top bar ---- */
+.htitle{position:relative;width:min(100%,560px);margin:-4px auto -18px;z-index:2;overflow:hidden}
+.tlogo{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 0 #0006);animation:tbob 4s ease-in-out infinite;transform-origin:50% 80%}
+@keyframes tbob{0%,100%{transform:rotate(-1.5deg) scale(1)}50%{transform:rotate(1.5deg) scale(1.03)}}
+.tshine{position:absolute;inset:0;pointer-events:none;-webkit-mask:url(art/ui/title.webp) center/100% 100% no-repeat;mask:url(art/ui/title.webp) center/100% 100% no-repeat;background:linear-gradient(105deg,#fff0 40%,#ffffffb0 50%,#fff0 60%) -150% 0/250% 100% no-repeat;animation:tshine 4.5s ease-in-out infinite}
+@keyframes tshine{0%,55%{background-position:-150% 0}100%{background-position:250% 0}}
+.hribbon{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-22px 8px 12px;padding:8px 14px;background:linear-gradient(#ffe27a,#ffb627);border:3px solid var(--line);border-radius:16px;box-shadow:0 5px 0 var(--line);color:var(--line);flex-wrap:wrap}
+.hrn{font:400 clamp(16px,4.4vw,26px)/1 'Lilita One',Impact,sans-serif}
+.hrs{display:flex;align-items:center;gap:4px}.hrs b{font:400 clamp(20px,5.6vw,32px)/1 'Lilita One',Impact,sans-serif}.hrs small{font-weight:900;opacity:.7}
+.hrl{font-weight:900;font-size:clamp(13px,3.4vw,18px);background:#141a33;color:#ffd23d;border-radius:999px;padding:4px 12px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 14px}
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:96px;border:3px solid var(--line);border-radius:20px;background:linear-gradient(#4a58a0,#2a3263);box-shadow:0 6px 0 var(--line),inset 0 3px 0 #ffffff33;color:#fff;font-weight:900;transition:transform .08s}
+.tile:active{transform:translateY(3px) scale(.97)}
+.tile .tic{font-size:clamp(30px,8vw,46px);line-height:1;filter:drop-shadow(0 3px 0 #0006)}
+.tile .tn{font:400 clamp(16px,4.4vw,24px)/1 'Lilita One',Impact,sans-serif;text-shadow:0 2px 0 var(--line)}
+.tile[aria-pressed=true]{background:linear-gradient(#ffe27a,#ffb627);color:var(--line)}.tile[aria-pressed=true] .tn{text-shadow:none}
+.t-lv{background:linear-gradient(#5fe86f,#22a83e)}.t-up{background:linear-gradient(#57a6ff,#2a62d6)}.t-crew{background:linear-gradient(#ff9b5c,#e0612a)}
+.t-auc{background:linear-gradient(#c38bff,#7a3cff)}.t-gar{background:linear-gradient(#4fd9cf,#0f9b93)}.t-ex{background:linear-gradient(#ff7aa8,#d6336c)}
+.tile.lk{filter:saturate(.25) brightness(.8)}.tlock{position:absolute;top:6px;right:8px;font-size:16px}
+.tbadge{position:absolute;top:-8px;right:-6px;min-width:28px;height:28px;padding:0 7px;border-radius:999px;background:#ff3b3b;border:3px solid var(--line);color:#fff;font:400 16px/22px 'Lilita One',Impact,sans-serif;animation:tbadge 1.6s ease-in-out infinite}
+@keyframes tbadge{50%{transform:scale(1.15)}}
+.gift{position:fixed;right:max(10px,env(safe-area-inset-right));top:42%;z-index:20;width:76px;height:86px;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;animation:gbob 1.4s ease-in-out infinite}
+.gift .gbox{font-size:54px;line-height:1;filter:drop-shadow(0 4px 0 #0007) drop-shadow(0 0 10px #ffd23d)}
+.gift b{position:absolute;top:-4px;right:2px;min-width:26px;height:26px;border-radius:999px;background:#ff3b3b;border:3px solid var(--line);color:#fff;font:400 15px/20px 'Lilita One',Impact,sans-serif}
+.gift small{margin-top:-2px;background:#141a33;color:#ffd23d;border:2px solid var(--line);border-radius:999px;padding:1px 10px;font-weight:900;font-size:13px}
+@keyframes gbob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(4deg)}}
+.rin .gift,.scr[hidden] .gift{display:none}
+.gpay{display:flex;align-items:center;gap:4px;font-weight:900}
+.flyc{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;z-index:80;pointer-events:none}
+.pill.bump{animation:pbump .3s}@keyframes pbump{50%{transform:scale(1.15)}}
+@media(min-width:700px){
+ .top{gap:12px;margin-bottom:16px}
+ .pill{min-height:66px;border-radius:22px;padding:6px 16px 6px 8px;gap:8px}
+ .pill b{font-size:28px}.pill .ico{width:46px;height:46px}
+ .pill .badge{width:50px;height:50px;font-size:26px}.xp{width:120px}.xp small{font-size:15px}
+ .pill.fuel small{font-size:15px}
+ .tiles{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}.tile{min-height:120px}
+ .gift{width:96px;height:106px}.gift .gbox{font-size:70px}
+ .htitle{width:min(70%,620px);margin-bottom:-26px}
+}
+@media (prefers-reduced-motion:reduce){.tlogo,.tshine,.tbadge,.gift{animation:none}}
 </style>
 </head>
 <body>
@@ -1654,7 +1696,7 @@ function dailyCheck(){
  if(S.daily.last===today())return false;
  const y=new Date();y.setDate(y.getDate()-1);const cont=S.daily.last===dstr(y),idx=cont?S.daily.streak%7:0;
  modal(`<h2>Daily reward</h2><p>Come back every day. Miss one and the streak starts over.</p><div class="cal">${DAILY.map((d,i)=>`<div class="dd ${i<idx?'got':i===idx?'now':''}"><small>Day ${i+1}</small><b>${d.t}</b></div>`).join('')}</div>`,
-  [{t:`Claim ${DAILY[idx].t}`,cls:'pri',f:()=>{DAILY[idx].f();sfx('coin-single');S.daily={last:today(),streak:cont?S.daily.streak+1:1};save();renderHub();toast(`Daily reward: ${DAILY[idx].t}`,'cash');introCheck()}}]);
+  [{t:`Claim ${DAILY[idx].t}`,cls:'pri',f:()=>{DAILY[idx].f();S.daily={last:today(),streak:cont?S.daily.streak+1:1};save();renderHub();toast(`Daily reward: ${DAILY[idx].t}`,'cash');flyReward(/gem/i.test(DAILY[idx].t)?'gem':'coin',10);introCheck()}}]);
  return true;
 }
 const RUSTY=`<img class="av big rface" src="art/rusty/items/char-rusty-head.webp" alt="Rusty">`;
@@ -1704,6 +1746,33 @@ function extrasTab(){
  <div class="panelc"><h3 class="sub pop">Settings</h3><div class="vrow"><label for="vsfx"><b>Sound effects</b><span id="vsfxn">${Math.round(sfxV()*100)}%</span></label><input id="vsfx" type="range" min="0" max="100" step="5" value="${Math.round(sfxV()*100)}" data-vol="sfx"></div><div class="vrow"><label for="vmus"><b>Music</b><span id="vmusn">${Math.round(musV()*100)}%</span></label><input id="vmus" type="range" min="0" max="100" step="5" value="${Math.round(musV()*100)}" data-vol="mus"></div><p class="note">Slide to 0 to turn one off.</p><div class="row"><div><b>Your name</b><p>${esc(pName())}. Your own shop will be ${esc(ownName())}.</p></div><button class="btn" data-act="rename">Change</button></div></div>
  <div class="panelc"><h3 class="sub pop">Trophies</h3><div class="achs">${ach}</div></div>`;
 }
+const TICON={lv:'&#128506;&#65039;',up:'&#128295;',crew:'&#128119;',auc:'&#128296;',gar:'&#128663;',ex:'&#127873;'};
+function chReady(){ensureChallenges();return S.ch.list.filter(c=>!c.claimed&&c.p>=CH[c.id].goal).length}
+const dailyReady=()=>S.daily.last!==today();
+const giftCount=()=>chReady()+(dailyReady()?1:0);
+function tileBadge(k){
+ if(k==='ex')return chReady()||'';
+ if(k==='up'&&isRusty())return RITEMS.filter(it=>{const c=rCost(it.id);return c!=null&&rOpen(it.id)&&S.cash>=c}).length||'';
+ if(k==='gar')return S.garage.filter(c=>c.jobs.every(j=>j.done)).length||'';
+ if(k==='auc'&&auctionOpen()){ensureLots();return S.lotsSeen===S.lotsDay?'':'!'}
+ return ''}
+function flyReward(kind,n,from){
+ const tgt=[...document.querySelectorAll('.top .pill')].find(p=>p.querySelector(`img[src*="${kind}"]`));
+ const f=from||{x:innerWidth/2,y:innerHeight/2},t=tgt?tgt.getBoundingClientRect():{left:innerWidth/2,top:10,width:0,height:0};
+ const k=Math.min(10,Math.max(4,Math.round(n/2)));
+ for(let i=0;i<k;i++){const e=document.createElement('img');e.src=`art/ui/${kind}.webp`;e.className='flyc';document.body.appendChild(e);
+  const sx=f.x+(Math.random()-.5)*120,sy=f.y+(Math.random()-.5)*80;
+  e.animate([{transform:`translate(${f.x}px,${f.y}px) scale(.4)`,opacity:0},{transform:`translate(${sx}px,${sy}px) scale(1.1)`,opacity:1,offset:.35},{transform:`translate(${t.left+t.width/4}px,${t.top+t.height/2}px) scale(.6)`,opacity:.9}],{duration:900+i*70,easing:'cubic-bezier(.3,.7,.4,1)'}).onfinish=()=>{e.remove();if(tgt){tgt.classList.remove('bump');void tgt.offsetWidth;tgt.classList.add('bump')}}}
+ sfx(kind==='gem'?'gem':'coin-payday');sfx('tip-big',.9,.15);setTimeout(()=>sfx('pip-fill',.8),850)}
+function giftModal(){
+ ensureChallenges();const rows=[];
+ if(dailyReady())rows.push(`<div class="row"><div><b>Daily reward</b><p>Keep your streak going.</p></div><button class="btn gemb" data-act="m" data-m="0">Open</button></div>`);
+ const ready=S.ch.list.map((c,i)=>({c,i})).filter(o=>!o.c.claimed&&o.c.p>=CH[o.c.id].goal);
+ ready.forEach(o=>rows.push(`<div class="row"><div><b>${esc(CH[o.c.id].n)}</b><p>Challenge complete</p></div><span class="gpay">${GEM}<b>+3</b></span></div>`));
+ const btns=[];if(dailyReady())btns.push({t:'Daily reward',keep:true,inline:true,f:()=>{closeModal();dailyCheck()}});
+ if(ready.length)btns.push({t:`Claim all (+${ready.length*3} gems)`,cls:'gemb',f:()=>{ready.forEach(o=>o.c.claimed=true);S.gems+=ready.length*3;save();renderHub();flyReward('gem',ready.length*3);toast(`+${ready.length*3} gems`,'cash')}});
+ btns.push({t:'Later',cls:'ghost'});
+ modal(`<h2>Rewards waiting</h2><div class="rusty"><img class="av big rface" src="art/people/rusty-happy.webp" alt="Rusty"><p>Free stuff, kid. Grab it!</p></div>${rows.join('')}`,btns)}
 function renderHub(){
  const top=topBar();
  if(view==='map'){$('#hub').innerHTML=top+mapHTML()+footHTML();return}
@@ -1715,14 +1784,19 @@ function renderHub(){
  if(tab==='up')body=shopTab();
  if(tab==='ex')body=extrasTab();
  if(tab==='crew')body=!crewOk?`<div class="lotc"><h3>No room for a crew yet</h3><p>Rusty's Garage is a one-person shop. Buy <b>Main Street Collision</b> to start hiring techs. Your crew follows you to every shop.</p></div>`:`<div class="panelc"><p class="note" style="margin:10px 0">Techs work their station on their own, a little slower and a little rougher than you. Wages come out at the end of every shift.</p>`+CREW.map(c=>{const h=S.crew.includes(c.id);return `<div class="row"><div><b>${c.n}</b>, ${c.role}<p>Handles ${c.jobs.map(k=>JOBS[k].s.toLowerCase()).join(' and ')} jobs. ${money(c.wage)} a shift.${c.jobs.includes('parts')?' Always buys OEM.':''}</p></div>${h?`<button class="btn ghost" data-act="fire" data-id="${c.id}">Let go</button>`:`<button class="btn pri" data-act="hire" data-id="${c.id}" ${S.cash<c.hire?'disabled':''}>Hire ${money(c.hire)}</button>`}</div>`}).join('')+'</div>';
+ if(tab==='auc'&&ao)S.lotsSeen=S.lotsDay;
  if(tab==='auc')body=!ao?`<div class="lotc"><h3>Auction yard</h3><p>Insurance write-offs, repos and mystery wrecks go for pennies on the dollar. The yard only sells to real shops: reach <b>player level 8</b> or buy the <b>Main Street Collision</b> to get a buyer's card.</p><p class="note">Every car with a price that looks too good has a reason. Inspections and history reports help you find it first.</p></div>`:(ensureLots(),`<p class="note">New lots every real day; on Fridays, a barn find. Retail is what it would fetch clean, with no surprises.</p><div class="lots">${S.lots.map(lotHTML).join('')}</div>`);
  if(tab==='gar')body=!ao?'':!S.garage.length?`<div class="lotc"><h3>No projects yet</h3><p>Win a car at the auction, fix it in a bay between customers, then sell it here.</p></div>`:`<p class="note">Projects in bays: ${S.garage.filter(c=>c.inBay).length} of ${Math.max(0,bayCount()-1)}. A project in a bay is one bay fewer for paying customers.</p>`+S.garage.map(c=>{const m=mdl(c.model),left=c.jobs.filter(j=>!j.done).length,st=!c.torn?'Teardown happens the first shift it is in a bay.':c.bo>S.day?`Parts backordered for ${c.bo-S.day} more shift${c.bo-S.day>1?'s':''}.`:left?`${left} job${left>1?'s':''} left.`:'Ready to sell.';
   return `<article class="lotc"><div class="lotpic">${carSVG(c,{k:'G'})}</div><h3 class="pop">${esc(m.name)}<small>${CLS[m.cls].n}</small></h3><dl class="figs"><div><dt>Paid</dt><dd class="money">${money(c.paid)}</dd></div><div><dt>Parts spent</dt><dd class="money">${money(c.spend||0)}</dd></div><div><dt>Worth now, about</dt><dd class="money">${money(saleValue(c,true))}</dd></div></dl><div class="chips">${chipsHTML(c)}</div><div>${knownTags(c.catches)}</div><p class="note">${st}</p><div class="acts"><button class="btn" data-act="inbay" data-id="${c.id}">${c.inBay?'Pull from bay':'Put in a bay'}</button><button class="btn pri" data-act="sell" data-id="${c.id}">Get offers</button></div></article>`}).join('');
  const signBroken=si===0&&!shop().decor.sign;
- $('#hub').innerHTML=`${top}<div class="front home"><img class="hbg" src="art/ui/home.webp" alt=""><span class="hsign pop ${signBroken?'broken':''}">${esc(sh.sign)}</span><button class="hback" data-act="map"><img src="art/ui/btn-back.webp" alt=""><span>All shops</span></button><div class="hbadge"><img src="art/ui/logo.webp" alt=""><span>${STARI(1,40)}<b>${starCount(si)}</b></span><i class="hblv">Level ${nextLevel(si)}</i></div><div class="hero">${carSVG(hero,{k:'H',lift:true})}</div></div><p class="hname">${esc(sh.n)} &middot; ${starCount(si)} / ${shopNLV(si)*3} stars</p>
+ const gc=giftCount();
+ $('#hub').innerHTML=`${top}<div class="htitle"><img class="tlogo" src="art/ui/title.webp" alt="Body Shop Manager"><i class="tshine"></i></div>
+ <div class="front home"><img class="hbg" src="art/ui/home.webp" alt=""><span class="hsign pop ${signBroken?'broken':''}">${esc(sh.sign)}</span><button class="hback" data-act="map"><img src="art/ui/btn-back.webp" alt=""><span>All shops</span></button><div class="hero">${carSVG(hero,{k:'H',lift:true})}</div></div>
+ <div class="hribbon"><span class="hrn">${esc(sh.n)}</span><span class="hrs">${STARI(1,28)}<b>${starCount(si)}</b><small>/ ${shopNLV(si)*3}</small></span><span class="hrl">Next: Level ${nx}</span></div>
+ ${gc?`<button class="gift" data-act="gift" aria-label="${gc} reward${gc>1?'s':''} to claim"><span class="gbox">&#127873;</span><b>${gc}</b><small>Claim</small></button>`:''}
  ${weekend()?'<div class="event pop">Hail weekend: more hail jobs and +50% XP</div>':''}
  <button class="go" data-act="next"><img class="goic" src="art/ui/btn-play.webp" alt=""><span><span class="pop">${L.boss?esc(BOSS[L.boss].n):`Play level ${nx}`}</span><small>${esc(GOALS[L.g].n(L.t[0]))} &middot; ${free?'free replay':'1 fuel'}</small></span></button>
- <nav class="tabs t6">${tabs.map(([k,n,lk])=>`<button data-act="tab" data-t="${k}" aria-pressed="${tab===k}">${n}${lk?' <span class="lock">(locked)</span>':''}</button>`).join('')}</nav>
+ <nav class="tiles">${tabs.map(([k,n,lk])=>{const bd=tileBadge(k);return `<button class="tile t-${k} ${lk?'lk':''}" data-act="tab" data-t="${k}" aria-pressed="${tab===k}"><span class="tic">${TICON[k]}</span><span class="tn">${n.replace(/ \(\d+\)$/,'')}</span>${lk?'<span class="tlock">&#128274;</span>':bd?`<span class="tbadge">${bd}</span>`:''}</button>`}).join('')}</nav>
  ${body}${footHTML()}`;
  rPano();
  document.documentElement.classList.toggle('rin',!!$('.rfull'));
@@ -1789,7 +1863,8 @@ const ACT={
  rinfo:()=>{if(rSel)rItemOpen(rSel)},
  rclose:()=>{rSel=null;tab='lv';rX=null;rTipDone=false;clearTimeout(rTipT);renderHub()},
  decor:el=>{const d=DECOR.find(x=>x.k===el.dataset.k),c=decorCost(d);if(shop().decor[d.k]||S.cash<c)return;S.cash-=c;shop().decor[d.k]=1;applyScene();save();renderHub();toast(`${d.n}: done`,'cash')},
- claim:el=>{const c=S.ch.list[+el.dataset.i];if(!c||c.claimed||c.p<CH[c.id].goal)return;c.claimed=true;S.gems+=3;sfx('gem');save();renderHub();toast('+3 gems','cash')},
+ claim:el=>{const c=S.ch.list[+el.dataset.i];if(!c||c.claimed||c.p<CH[c.id].goal)return;c.claimed=true;S.gems+=3;const r=el.getBoundingClientRect();save();renderHub();flyReward('gem',6,{x:r.left+r.width/2,y:r.top+r.height/2});toast('+3 gems','cash')},
+ gift:()=>giftModal(),
  hire:el=>{const c=TECH[el.dataset.id];if(S.cash<c.hire)return;S.cash-=c.hire;S.crew.push(c.id);save();renderHub();toast(`${c.n} starts next shift`,'cash')},
  fire:el=>{S.crew=S.crew.filter(x=>x!==el.dataset.id);save();renderHub()},
  insp:el=>{const l=lotById(el.dataset.id);if(!l||l.insp)return;if(S.cash<150)return toast('Not enough cash','bad');S.cash-=150;l.insp=true;const hid=l.catches.filter(x=>!x.known&&CATCH[x.k].kind==='mech');if(hid.length){const x=pick(hid);x.known=true;l.notes.push(`Inspector found: ${CATCH[x.k].n.toLowerCase()}.`)}else l.notes.push('Inspector: no mechanical surprises.');save();renderHub()},
