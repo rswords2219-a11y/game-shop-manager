@@ -1112,15 +1112,17 @@ function carSVG0(c,o={}){
  ${d}<path d="${h.b}" fill="none" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>${wheels}</g></svg>`;
 }
 const CARIMG={hauler:'truck-pickup',thunder:'moto-cruiser',blade:'moto-sport',shuttle:'van-mini',cargo:'van-work',taco:'van-food',boxer:'truck-box',interceptor:'cruiser',kanji:'tuner',pip:'eco-1',breeze:'eco-2',ridge:'suv-1',summit:'suv-2',aurelia:'lux-1',monarch:'lux-2',vespera:'exo-1',strada:'exo-2',roadstar:'cls-1',duchess:'cls-2'};
-const CARAR={"cruiser":2.896,"tuner":3.351,"moto-cruiser":2.096,"moto-sport":1.802,"truck-box":2.336,"truck-pickup":2.55,"van-food":2.207,"van-mini":2.302,"van-work":2.058,"cls-1":3.232,"cls-2":2.832,"eco-1":2.051,"eco-2":2.591,"exo-1":3.765,"exo-2":3.516,"lux-1":3.2,"lux-2":3.122,"suv-1":2.336,"suv-2":2.013};
+const CARAR={"cls-1":3.316,"cls-2":3.168,"cruiser":3.062,"eco-1":2.112,"eco-2":3.005,"exo-1":3.765,"exo-2":3.855,"lux-1":3.386,"lux-2":3.497,"moto-cruiser":2.0,"moto-sport":1.839,"suv-1":2.55,"suv-2":2.032,"truck-box":2.112,"truck-pickup":3.005,"tuner":3.333,"van-food":1.793,"van-mini":2.54,"van-work":2.199};
+const FRONTOF={"eco-1":"hatch","eco-2":"sedan","lux-1":"sedan","cruiser":"sedan","lux-2":"super","exo-1":"super","exo-2":"super","tuner":"super","suv-1":"suv","suv-2":"suv","cls-1":"classic","cls-2":"classic","truck-pickup":"pickup","van-mini":"van","van-work":"van","truck-box":"truck","van-food":"truck"};
+const FRONTBOX={"classic":[1.486,0.013,0.006,0.987,0.886],"hatch":[1.166,0.004,0.058,0.996,0.917],"pickup":[1.19,0.012,0.005,0.988,0.773],"sedan":[1.354,0.004,0.005,0.996,0.909],"super":[1.716,0.023,0.007,0.977,0.921],"suv":[1.229,0.004,0.017,0.996,0.842],"truck":[0.872,0.058,0.003,0.944,0.767],"van":[1.109,0.058,0.009,0.942,0.706]};
 function carSVG(c,o={}){
  const m=mdl(c.model),k=CARIMG[m.id]||'eco-1',src='art/cars/car-'+k,pend=j=>c.jobs.some(x=>x.k===j&&!x.done),has=j=>c.jobs.some(x=>x.k===j);
- const mk=`-webkit-mask-image:url(${src}-m.webp);mask-image:url(${src}-m.webp)`;
+ const mk=`-webkit-mask-image:url(${src}-m.webp?v=1211);mask-image:url(${src}-m.webp?v=1211)`;
  let dm='';
  if(pend('body'))dm+=`<i class="dg ${/hail/.test(c.issue||'')?'hail':'dent'}"></i>`;
  if(pend('sand')||(pend('paint')&&!has('body')&&!has('sand')))dm+='<i class="dg scr"></i>';
  if(pend('frame')||pend('detail'))dm+='<i class="dg rust"></i>';
- return `<span class="car carimg${o.lift?' lift':''}${pend('frame')?' tilt':''}${m.bike?' bike':''}" style="aspect-ratio:${CARAR[k]}" aria-hidden="true"><img src="${src}.webp" alt="" draggable="false"><span class="ctint" style="background:${c.color};${mk}"></span>${dm?`<span class="cdmg" style="${mk}">${dm}</span>`:''}${pend('engine')?'<span class="smoke"><i></i><i></i><i></i></span>':''}</span>`;
+ return `<span class="car carimg${o.lift?' lift':''}${pend('frame')?' tilt':''}${m.bike?' bike':''}" style="aspect-ratio:${CARAR[k]}" aria-hidden="true"><img src="${src}.webp?v=1211" alt="" draggable="false"><span class="ctint" style="background:${c.color};${mk}"></span>${dm?`<span class="cdmg" style="${mk}">${dm}</span>`:''}${pend('engine')?'<span class="smoke"><i></i><i></i><i></i></span>':''}</span>`;
 }
 const SKIN=['#ffdcbc','#f2bb8c','#cf9064','#8f5b3b','#5e3a24'],HAIR=['#2b1d16','#6b3e1f','#e8b84a','#d04a2e','#1f2238','#b8bfd0'];
 const mouthD=p=>p>.5?'M14 28 Q20 34 26 28':p>.25?'M14 29.5 H26':'M14 32 Q20 26 26 32';
@@ -1524,11 +1526,17 @@ G.paint=x=>{
  const cost=r5(70*clsM(x.car)*blendMul()),QT={0:[1,1],1:[.72,.95],2:[.55,.8],3:[.45,.62]};
  const bike=isBike(x.car);let ph=bike?'tape':'pick',sel=null,blend=false;x.noLimit();
  x.tip(bike?'Mask it first: drag along the dotted line to lay fineline tape around the tank.':'Match the factory paint. Tap a swatch to preview it on the new panel, then pick the closest one.');
+ const FK=bike?null:FRONTOF[CARIMG[mdl(x.car.model).id]||'eco-1']||'sedan',FB=FK&&FRONTBOX[FK];
+ let FI=null;const fmId='fm'+RI(1e5,9e5);if(FB){let w=230,h=w/FB[0];if(h>178){h=178;w=h*FB[0]}FI={x:150-w/2,y:202-h,w,h,src:'art/cars/front-'+FK+'.webp?v=1211',m:'art/cars/front-'+FK+'-m.webp?v=1211'}}
  const B=bike?'M38 150 C30 112 58 66 120 56 C168 48 222 56 250 74 C272 88 276 120 266 148 C258 172 228 186 186 188 L92 190 C62 190 44 176 38 150Z':'M60 170 L60 132 Q62 114 80 108 L98 72 Q103 62 116 62 L184 62 Q197 62 202 72 L220 108 Q238 114 240 132 L240 170 Q240 178 232 178 L68 178 Q60 178 60 170Z';
- const cells=[];for(let r=0;r<4;r++)for(let c=0;c<(bike?4:3);c++)cells.push({x:150+c*30,y:(bike?60:62)+r*(bike?32:29)});
+ const cells=[];if(FI){const x1=FI.x+FB[3]*FI.w,y0=FI.y+FB[2]*FI.h,y1=FI.y+FB[4]*FI.h,cw=(x1-150)/3,ch=(y1-y0)/4;for(let r=0;r<4;r++)for(let c=0;c<3;c++)cells.push({x:150+c*cw,y:y0+r*ch,w:cw,h:ch})}
+ else for(let r=0;r<4;r++)for(let c=0;c<(bike?4:3);c++)cells.push({x:150+c*30,y:(bike?60:62)+r*(bike?32:29),w:30,h:29});
  x.stage.innerHTML=`<svg viewBox="0 0 300 220" class="mgsvg"><defs><pattern id="prim" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#f3ead2"/><rect width="5" height="14" fill="#d8c9a3"/></pattern><linearGradient id="wl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d5294"/><stop offset="1" stop-color="#1f2647"/></linearGradient><linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient><linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd4ff"/><stop offset="1" stop-color="#2c3f63"/></linearGradient><linearGradient id="bg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${col}"/><stop id="bg2" offset="1" stop-color="${col}"/></linearGradient><clipPath id="bc"><path d="${B}"/></clipPath></defs>
  
- ${bike?'<ellipse cx="152" cy="200" rx="120" ry="8" fill="#0a0f28" opacity=".5"/>':`<ellipse cx="150" cy="194" rx="118" ry="9" fill="#0a0f28" opacity=".5"/><rect x="66" y="164" width="28" height="30" rx="7" fill="#2a2e3d" stroke="#141a33" stroke-width="3"/><rect x="206" y="164" width="28" height="30" rx="7" fill="#2a2e3d" stroke="#141a33" stroke-width="3"/>
+${FI?`<mask id="${fmId}" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="220"><image href="${FI.m}" x="${FI.x}" y="${FI.y}" width="${FI.w}" height="${FI.h}" preserveAspectRatio="none"/></mask>
+ <ellipse cx="150" cy="${FI.y+FI.h-3}" rx="${FI.w*.48}" ry="7" fill="#0a0f28" opacity=".5"/><image href="${FI.src}" x="${FI.x}" y="${FI.y}" width="${FI.w}" height="${FI.h}" preserveAspectRatio="none"/>
+ <g mask="url(#${fmId})" style="mix-blend-mode:multiply"><rect width="150" height="220" fill="${col}"/><rect id="rp" x="150" width="150" height="220" fill="url(#prim)"/><g id="cl">${cells.map(c=>`<rect x="${c.x}" y="${c.y}" width="${c.w+.6}" height="${c.h+.6}" fill="none"/>`).join('')}</g><rect id="bl" x="132" y="0" width="36" height="220" fill="url(#bg)" opacity="0"/></g>
+ `:` ${bike?'<ellipse cx="152" cy="200" rx="120" ry="8" fill="#0a0f28" opacity=".5"/>':`<ellipse cx="150" cy="194" rx="118" ry="9" fill="#0a0f28" opacity=".5"/><rect x="66" y="164" width="28" height="30" rx="7" fill="#2a2e3d" stroke="#141a33" stroke-width="3"/><rect x="206" y="164" width="28" height="30" rx="7" fill="#2a2e3d" stroke="#141a33" stroke-width="3"/>
  `}<g clip-path="url(#bc)"><rect width="150" height="220" fill="${col}"/><rect id="rp" x="150" width="150" height="220" fill="url(#prim)"/><g id="cl">${cells.map(c=>`<rect x="${c.x}" y="${c.y}" width="30.6" height="29.6" fill="none"/>`).join('')}</g><rect id="bl" x="132" y="0" width="36" height="220" fill="url(#bg)" opacity="0"/><rect width="300" height="220" fill="url(#sh)"/></g>
  <path d="${B}" fill="none" stroke="#141a33" stroke-width="4" stroke-linejoin="round"/>${bike?'<path d="M70 98 C100 72 160 64 220 72" stroke="#fff" stroke-opacity=".55" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="196" cy="66" rx="20" ry="7" fill="#c9ced8" stroke="#141a33" stroke-width="3"/><g id="ftl"></g>':`<path d="M88 113 Q150 105 212 113" stroke="#fff" stroke-opacity=".55" stroke-width="4" fill="none" stroke-linecap="round"/>
  <path d="M92 98 L74 93 Q67 93 69 102 L90 105Z" fill="${col}" stroke="#141a33" stroke-width="3" stroke-linejoin="round"/><path d="M208 98 L226 93 Q233 93 231 102 L210 105Z" fill="${col}" stroke="#141a33" stroke-width="3" stroke-linejoin="round"/>
@@ -1536,8 +1544,8 @@ G.paint=x=>{
  <rect x="110" y="136" width="80" height="24" rx="9" fill="#1a1f36" stroke="#141a33" stroke-width="3"/><path d="M118 144 H182 M118 152 H182" stroke="#4a5378" stroke-width="2.5"/>
  <path d="M70 120 Q84 113 101 122 L97 133 Q80 135 70 128Z" fill="#fff6b8" stroke="#141a33" stroke-width="3" stroke-linejoin="round"/><path d="M230 120 Q216 113 199 122 L203 133 Q220 135 230 128Z" fill="#fff6b8" stroke="#141a33" stroke-width="3" stroke-linejoin="round"/><circle cx="80" cy="122" r="2.5" fill="#fff"/><circle cx="220" cy="122" r="2.5" fill="#fff"/>
  <rect x="68" y="162" width="164" height="12" rx="6" fill="#dfe5f0" stroke="#141a33" stroke-width="3"/><rect x="132" y="163" width="36" height="10" rx="2" fill="#ffc93c" stroke="#141a33" stroke-width="2"/>
- `}<line id="tape" x1="150" y1="58" x2="150" y2="182" stroke="#ffc21a" stroke-width="3" stroke-dasharray="6 4"/>
- <g font-family="Barlow,sans-serif" font-weight="700" font-size="11" fill="#fff" text-anchor="middle" paint-order="stroke" stroke="#141a33" stroke-width="3.5"><text x="105" y="${bike?40:52}">Factory</text><text x="195" y="${bike?40:52}">${bike?'Repaint':'New panel'}</text></g>
+ `}`}<line id="tape" x1="150" y1="${FI?FI.y+FI.h*FB[2]:58}" x2="150" y2="${FI?FI.y+FI.h*FB[4]:182}" stroke="#ffc21a" stroke-width="3" stroke-dasharray="6 4"/>
+ <g font-family="Barlow,sans-serif" font-weight="700" font-size="11" fill="#fff" text-anchor="middle" paint-order="stroke" stroke="#141a33" stroke-width="3.5"><text x="105" y="${bike?40:FI?13:52}">Factory</text><text x="195" y="${bike?40:FI?13:52}">${bike?'Repaint':'New panel'}</text></g>
  <circle id="gun" r="20" opacity="0"/></svg><div class="sw" id="sw">${sw.map((s,i)=>`<button class="swb" data-i="${i}" aria-pressed="false" style="--c:${s.c}"><i></i><span>${s.code}</span></button>`).join('')}</div><div class="pacts" id="pacts"><button class="btn pri" id="puse" disabled>Pick a swatch</button></div>`;
  const svg=x.stage.querySelector('svg'),rp=svg.querySelector('#rp'),gun=svg.querySelector('#gun'),rs=[...svg.querySelectorAll('#cl rect')],painted=new Set(),pa=x.stage.querySelector('#pacts');
  if(bike){x.stage.querySelector('#sw').hidden=true;pa.style.display='none';
@@ -1557,7 +1565,7 @@ G.paint=x=>{
   pa.querySelector('#pb1').addEventListener('click',()=>{blend=true;spend(x.car,cost,'Blend materials');startSpray()});
   pa.querySelector('#pb0').addEventListener('click',()=>{blend=false;startSpray()})});
  const spray=p=>{at(gun,{cx:p.x,cy:p.y,opacity:.4});
-  cells.forEach((c,i)=>{if(!painted.has(i)&&Math.hypot(p.x-(c.x+15),p.y-(c.y+14.5))<26){painted.add(i);rs[i].setAttribute('fill',sel.c)}});
+  cells.forEach((c,i)=>{if(!painted.has(i)&&Math.hypot(p.x-(c.x+c.w/2),p.y-(c.y+c.h/2))<Math.max(26,c.w*.8)){painted.add(i);rs[i].setAttribute('fill',sel.c)}});
   x.prog(painted.size/cells.length);
   if(painted.size>=cells.length*coverNeed()){ph='done';rp.setAttribute('fill',sel.c);if(blend){at(svg.querySelector('#bl'),{opacity:1});at(svg.querySelector('#tape'),{opacity:0})}
    const m=Math.min(1,QT[sel.e][blend?1:0]+paintQ());if(sel.e===0){if(D)D.perfect++;S.stats.perfect++;chal('perfect')}
