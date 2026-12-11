@@ -583,11 +583,20 @@ img.av{border-radius:50%;object-fit:cover;object-position:center 18%;background:
 /* half-width blank walls between areas, swiped past without stopping */
 .rroom[data-room^="gap"]{aspect-ratio:2/3!important;scroll-snap-align:none!important;background-size:cover;background-position:center}
 /* divider wall between the repair area and the paint shop */
-.rroom[data-room="gapP"]::after{content:'';position:absolute;right:0;top:0;bottom:0;width:11%;z-index:6;pointer-events:none;
+.rroom[data-room="gapP"]::after,.rroom[data-room="gapR"]::after{content:'';position:absolute;right:0;top:0;bottom:0;width:11%;z-index:6;pointer-events:none;
  background:repeating-linear-gradient(-45deg,#ffc21a 0 14px,#141a33 14px 28px) left bottom/100% 13% no-repeat,
   linear-gradient(90deg,#6b7383,#c3c9d4 35%,#9aa2b1 65%,#5b6373);
  border-right:4px solid #141a33;border-left:3px solid #141a33;box-shadow:-6px 0 14px #0007}
-.rroom[data-room="gapP"]::before{content:'';position:absolute;right:11%;top:0;width:22%;height:86%;z-index:5;pointer-events:none;
+.rroom[data-room="gapP"]::before,.rroom[data-room="gapR"]::before{content:'';position:absolute;right:11%;top:0;width:22%;height:86%;z-index:5;pointer-events:none;
+ background:repeating-linear-gradient(90deg,#d9f1ff59 0 10px,#ffffff2a 10px 12px,#bfe6ff40 12px 22px,#0000 22px 24px);
+ border-top:6px solid #3b4252;mask:linear-gradient(#000 85%,#0000);-webkit-mask:linear-gradient(#000 85%,#0000)}
+
+/* mirrored divider between the detail bay and the hallway */
+.rroom[data-room="gapL"]::after{content:'';position:absolute;left:0;top:0;bottom:0;width:11%;z-index:6;pointer-events:none;
+ background:repeating-linear-gradient(45deg,#ffc21a 0 14px,#141a33 14px 28px) left bottom/100% 13% no-repeat,
+  linear-gradient(270deg,#6b7383,#c3c9d4 35%,#9aa2b1 65%,#5b6373);
+ border-left:4px solid #141a33;border-right:3px solid #141a33;box-shadow:6px 0 14px #0007}
+.rroom[data-room="gapL"]::before{content:'';position:absolute;left:11%;top:0;width:22%;height:86%;z-index:5;pointer-events:none;
  background:repeating-linear-gradient(90deg,#d9f1ff59 0 10px,#ffffff2a 10px 12px,#bfe6ff40 12px 22px,#0000 22px 24px);
  border-top:6px solid #3b4252;mask:linear-gradient(#000 85%,#0000);-webkit-mask:linear-gradient(#000 85%,#0000)}
 
