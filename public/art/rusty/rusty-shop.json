@@ -1,6 +1,6 @@
 {
  "shop": "rusty",
- "note": "Generated from the production board. Placement: x = item center, y = item bottom edge, w = item width, all as fractions of its room image (1152x864); per level index 0-2. sy = extra vertical scale in percent. z = layer (higher draws in front). Rooms sit side by side in this order (blank = empty wall between areas); the screen opens centered on the lobby. Placements come from the board's Separate rooms layout. rotate, turn (rotateY) and tilt (rotateX) are degrees per level (all 0 for now); mirror flips the image left to right.",
+ "note": "Generated from the production board. Placement: x = item center, y = item bottom edge, w = item width, all as fractions of its room image (1152x864); per level index 0-2. sy = extra vertical scale in percent. z = layer (higher draws in front). Rooms sit side by side in this order (blank = empty wall between areas); the screen opens centered on the lobby. Placements come from the board's open-floor mockup layout. rotate, turn (rotateY) and tilt (rotateX) are degrees per level (all 0 for now); mirror flips the image left to right.",
  "rooms": [
   {
    "id": "detail",
@@ -39,37 +39,37 @@
    "unlockShopLevel": 1,
    "effect": "Customers arrive a little more often",
    "art": [
-    "art/rusty/items/door-1.webp",
-    "art/rusty/items/door-2.webp",
-    "art/rusty/items/door-3.webp"
+    "art/rusty/items/door-1.webp?v=1210",
+    "art/rusty/items/door-2.webp?v=1210",
+    "art/rusty/items/door-3.webp?v=1210"
    ],
-   "x": 0.5069,
-   "y": 0.7051,
+   "x": 0.4635,
+   "y": 0.7009,
    "z": 1,
    "w": [
-    0.2518,
-    0.252,
-    0.252
+    0.35,
+    0.35,
+    0.35
    ],
    "sy": [
-    136,
-    136,
-    136
+    100.0,
+    100.0,
+    100.0
    ],
    "rotate": [
-    0,
-    0,
-    0
+    0.0,
+    0.0,
+    0.0
    ],
    "turn": [
-    0,
-    0,
-    0
+    0.0,
+    0.0,
+    0.0
    ],
    "tilt": [
-    0,
-    0,
-    0
+    0.0,
+    0.0,
+    0.0
    ],
    "mirror": false
   },
@@ -81,37 +81,37 @@
    "unlockShopLevel": 1,
    "effect": "Customers check in faster",
    "art": [
-    "art/rusty/items/desk-1.webp",
-    "art/rusty/items/desk-2.webp",
-    "art/rusty/items/desk-3.webp"
+    "art/rusty/items/desk-1.webp?v=1210",
+    "art/rusty/items/desk-2.webp?v=1210",
+    "art/rusty/items/desk-3.webp?v=1210"
    ],
-   "x": 0.1958,
-   "y": 0.9704,
+   "x": 0.6804,
+   "y": 0.9902,
    "z": 3,
    "w": [
-    0.33,
-    0.36,
-    0.36
+    0.32,
+    0.35,
+    0.35
    ],
    "sy": [
-    100,
-    100,
-    100
+    100.0,
+    100.0,
+    100.0
    ],
    "rotate": [
-    0,
-    0,
-    0
+    0.0,
+    0.0,
+    0.0
    ],
    "turn": [
-    0,
-    0,
-    0
+    0.0,
+    0.0,
+    0.0
    ],
    "tilt": [
-    0,
-    0,
-    0
+    0.0,
+    0.0,
+    0.0
    ],
    "mirror": false
   },
@@ -123,37 +123,37 @@
    "unlockShopLevel": 1,
    "effect": "Customers wait longer before walking out",
    "art": [
-    "art/rusty/items/chair-1.webp",
-    "art/rusty/items/chair-2.webp",
-    "art/rusty/items/chair-3.webp"
+    "art/rusty/items/chair-1.webp?v=1210",
+    "art/rusty/items/chair-2.webp?v=1210",
+    "art/rusty/items/chair-3.webp?v=1210"
    ],
-   "x": 0.7792,
-   "y": 0.9536,
+   "x": 0.2093,
+   "y": 0.9687,
    "z": 2,
    "w": [
-    0.4407,
-    0.441,
-    0.4547
+    0.3703,
+    0.3844,
+    0.4108
    ],
    "sy": [
-    100,
-    100,
-    100
+    100.0,
+    100.0,
+    100.0
    ],
    "rotate": [
-    0,
-    0,
-    0
+    0.0,
+    0.0,
+    0.0
    ],
    "turn": [
-    0,
-    0,
-    0
+    0.0,
+    0.0,
+    0.0
    ],
    "tilt": [
-    0,
-    0,
-    0
+    0.0,
+    0.0,
+    0.0
    ],
    "mirror": false
   },
@@ -165,37 +165,37 @@
    "unlockShopLevel": 1,
    "effect": "Customers lose patience more slowly",
    "art": [
-    "art/rusty/items/tv-1.webp",
-    "art/rusty/items/tv-2.webp",
-    "art/rusty/items/tv-3.webp"
+    "art/rusty/items/tv-1.webp?v=1210",
+    "art/rusty/items/tv-2.webp?v=1210",
+    "art/rusty/items/tv-3.webp?v=1210"
    ],
-   "x": 0.8027,
-   "y": 0.5268,
+   "x": 0.1516,
+   "y": 0.4339,
    "z": 1,
    "w": [
-    0.165,
-    0.2284,
-    0.2899
+    0.13,
+    0.2137,
+    0.263
    ],
    "sy": [
-    100,
-    100,
-    100
+    100.0,
+    100.0,
+    100.0
    ],
    "rotate": [
-    0,
-    0,
-    0
+    0.0,
+    0.0,
+    0.0
    ],
    "turn": [
-    0,
-    0,
-    0
+    0.0,
+    0.0,
+    0.0
    ],
    "tilt": [
-    0,
-    0,
-    0
+    0.0,
+    0.0,
+    0.0
    ],
    "mirror": false
   },
@@ -207,25 +207,25 @@
    "unlockShopLevel": 10,
    "effect": "Customer satisfaction up: bigger tips",
    "art": [
-    "art/rusty/items/neonsign.webp"
+    "art/rusty/items/neonsign.webp?v=1210"
    ],
-   "x": 0.198,
-   "y": 0.4294,
+   "x": 0.8,
+   "y": 0.4,
    "z": 1,
    "w": [
     0.16
    ],
    "sy": [
-    100
+    100.0
    ],
    "rotate": [
-    0
+    0.0
    ],
    "turn": [
-    0
+    0.0
    ],
    "tilt": [
-    0
+    0.0
    ],
    "mirror": false
   },
@@ -237,25 +237,25 @@
    "unlockShopLevel": 15,
    "effect": "Customer satisfaction up: bigger tips",
    "art": [
-    "art/rusty/items/gaspump.webp"
+    "art/rusty/items/gaspump.webp?v=1210"
    ],
-   "x": 0.9528,
-   "y": 0.7296,
-   "z": 4,
+   "x": 0.9212,
+   "y": 0.7389,
+   "z": 3,
    "w": [
-    0.1322
+    0.1408
    ],
    "sy": [
-    100
+    100.0
    ],
    "rotate": [
-    0
+    0.0
    ],
    "turn": [
-    0
+    0.0
    ],
    "tilt": [
-    0
+    0.0
    ],
    "mirror": false
   },
@@ -267,37 +267,37 @@
    "unlockShopLevel": 1,
    "effect": "Cars go up and down faster",
    "art": [
-    "art/rusty/items/lift-1.webp",
-    "art/rusty/items/lift-2.webp",
-    "art/rusty/items/lift-3.webp"
+    "art/rusty/items/lift-1.webp?v=1210",
+    "art/rusty/items/lift-2.webp?v=1210",
+    "art/rusty/items/lift-3.webp?v=1210"
    ],
-   "x": 0.5827,
-   "y": 0.8271,
-   "z": 3,
+   "x": 0.5363,
+   "y": 0.8246,
+   "z": 2,
    "w": [
-    0.52,
-    0.52,
+    0.5,
+    0.5,
     0.52
    ],
    "sy": [
-    80,
-    80,
-    80
+    100.0,
+    100.0,
+    100.0
    ],
    "rotate": [
-    0,
-    0,
-    0
+    0.0,
+    0.0,
+    0.0
    ],
    "turn": [
-    0,
-    0,
-    0
+    0.0,
+    0.0,
+    0.0
    ],
    "tilt": [
-    0,
-    0,
-    0
+    0.0,
+    0.0,
+    0.0
    ],
    "mirror": false
   },
@@ -309,37 +309,37 @@
    "unlockShopLevel": 1,
    "effect": "Dent and sanding jobs take fewer swipes",
    "art": [
-    "art/rusty/items/toolchest-1.webp",
-    "art/rusty/items/toolchest-2.webp",
-    "art/rusty/items/toolchest-3.webp"
+    "art/rusty/items/toolchest-1.webp?v=1210",
+    "art/rusty/items/toolchest-2.webp?v=1210",
+    "art/rusty/items/toolchest-3.webp?v=1210"
    ],
-   "x": 0.172,
-   "y": 0.771,
-   "z": 2,
+   "x": 0.1446,
+   "y": 0.7024,
+   "z": 3,
    "w": [
-    0.2251,
-    0.2427,
-    0.3342
+    0.2022,
+    0.196,
+    0.2664
    ],
    "sy": [
-    100,
-    100,
-    131.5
+    100.0,
+    100.0,
+    100.0
    ],
    "rotate": [
-    0,
-    0,
-    0
+    0.0,
+    0.0,
+    0.0
    ],
    "turn": [
-    0,
-    0,
-    0
+    0.0,
+    0.0,
+    0.0
    ],
    "tilt": [
-    0,
-    0,
-    0
+    0.0,
+    0.0,
+    0.0
    ],
    "mirror": false
   },
@@ -351,39 +351,39 @@
    "unlockShopLevel": 1,
    "effect": "Wider green zone on frame jobs",
    "art": [
-    "art/rusty/items/welder-1.webp",
-    "art/rusty/items/welder-2.webp",
-    "art/rusty/items/welder-3.webp"
+    "art/rusty/items/welder-1.webp?v=1210",
+    "art/rusty/items/welder-2.webp?v=1210",
+    "art/rusty/items/welder-3.webp?v=1210"
    ],
-   "x": 0.9,
-   "y": 0.7499,
+   "x": 0.868,
+   "y": 0.9575,
    "z": 3,
    "w": [
-    0.2,
-    0.165,
-    0.16
+    0.2178,
+    0.2415,
+    0.2178
    ],
    "sy": [
-    100,
-    100,
-    140.5
+    100.0,
+    100.0,
+    100.0
    ],
    "rotate": [
-    0,
-    0,
-    0
+    0.0,
+    0.0,
+    0.0
    ],
    "turn": [
-    0,
-    0,
-    0
+    0.0,
+    0.0,
+    0.0
    ],
    "tilt": [
-    0,
-    0,
-    0
+    0.0,
+    0.0,
+    0.0
    ],
-   "mirror": false
+   "mirror": true
   },
   {
    "id": "creeper",
@@ -393,81 +393,39 @@
    "unlockShopLevel": 1,
    "effect": "Jobs under the car take fewer taps",
    "art": [
-    "art/rusty/items/creeper-1.webp",
-    "art/rusty/items/creeper-2.webp",
-    "art/rusty/items/creeper-3.webp"
+    "art/rusty/items/creeper-1.webp?v=1210",
+    "art/rusty/items/creeper-2.webp?v=1210",
+    "art/rusty/items/creeper-3.webp?v=1210"
    ],
-   "x": 0.1762,
-   "y": 0.9746,
+   "x": 0.1878,
+   "y": 0.994,
    "z": 4,
    "w": [
-    0.28,
-    0.28,
-    0.315
+    0.26,
+    0.26,
+    0.26
    ],
    "sy": [
-    100,
-    100,
-    100
+    100.0,
+    100.0,
+    100.0
    ],
    "rotate": [
-    0,
-    0,
-    0
+    0.0,
+    0.0,
+    0.0
    ],
    "turn": [
-    0,
-    0,
-    0
+    0.0,
+    0.0,
+    0.0
    ],
    "tilt": [
-    0,
-    0,
-    0
+    0.0,
+    0.0,
+    0.0
    ],
-   "mirror": false
-  },
-  {
-   "id": "lights",
-   "room": "repair",
-   "name": "Shop lights",
-   "oneTime": false,
-   "unlockShopLevel": 1,
-   "effect": "Paint shade test shows fewer wrong swatches",
-   "art": [
-    "art/rusty/items/lights-1.webp",
-    "art/rusty/items/lights-2.webp",
-    "art/rusty/items/lights-3.webp"
-   ],
-   "x": 0.4727,
-   "y": 0.2469,
-   "z": 5,
-   "w": [
-    0.34,
-    0.34,
-    0.34
-   ],
-   "sy": [
-    100,
-    100,
-    100
-   ],
-   "rotate": [
-    0,
-    0,
-    0
-   ],
-   "turn": [
-    0,
-    0,
-    0
-   ],
-   "tilt": [
-    0,
-    0,
-    0
-   ],
-   "mirror": false
+   "mirror": true
   },
   {
    "id": "poster",
@@ -477,55 +435,25 @@
    "unlockShopLevel": 12,
    "effect": "Rusty works a little faster on every job",
    "art": [
-    "art/rusty/items/poster.webp"
+    "art/rusty/items/poster.webp?v=1210"
    ],
-   "x": 0.8802,
-   "y": 0.391,
+   "x": 0.529,
+   "y": 0.3966,
    "z": 1,
    "w": [
-    0.1524
+    0.1008
    ],
    "sy": [
-    100
+    100.0
    ],
    "rotate": [
-    0
+    0.0
    ],
    "turn": [
-    0
+    0.0
    ],
    "tilt": [
-    0
-   ],
-   "mirror": false
-  },
-  {
-   "id": "sander",
-   "room": "repair",
-   "name": "Vacuum sander",
-   "oneTime": true,
-   "unlockShopLevel": 18,
-   "effect": "Sanding takes fewer rubs, never needs a redo",
-   "art": [
-    "art/rusty/items/sander.webp"
-   ],
-   "x": 0.8961,
-   "y": 0.9863,
-   "z": 4,
-   "w": [
-    0.1557
-   ],
-   "sy": [
-    100
-   ],
-   "rotate": [
-    0
-   ],
-   "turn": [
-    0
-   ],
-   "tilt": [
-    0
+    0.0
    ],
    "mirror": false
   },
@@ -537,37 +465,37 @@
    "unlockShopLevel": 3,
    "effect": "Spraying is faster and less likely to need a redo",
    "art": [
-    "art/rusty/items/booth-1.webp",
-    "art/rusty/items/booth-2.webp",
-    "art/rusty/items/booth-3.webp"
+    "art/rusty/items/booth-1.webp?v=1210",
+    "art/rusty/items/booth-2.webp?v=1210",
+    "art/rusty/items/booth-3.webp?v=1210"
    ],
-   "x": 0.6987,
-   "y": 0.8807,
+   "x": 0.5092,
+   "y": 0.7837,
    "z": 1,
    "w": [
-    0.6,
-    0.68,
-    0.68
+    0.59,
+    0.59,
+    0.59
    ],
    "sy": [
-    100,
-    100,
-    100
+    100.0,
+    100.0,
+    100.0
    ],
    "rotate": [
-    0,
-    0,
-    0
+    0.0,
+    0.0,
+    0.0
    ],
    "turn": [
-    0,
-    0,
-    0
+    0.0,
+    0.0,
+    0.0
    ],
    "tilt": [
-    0,
-    0,
-    0
+    0.0,
+    0.0,
+    0.0
    ],
    "mirror": false
   },
@@ -579,37 +507,37 @@
    "unlockShopLevel": 3,
    "effect": "Paint jobs cost less",
    "art": [
-    "art/rusty/items/mixing-1.webp",
-    "art/rusty/items/mixing-2.webp",
-    "art/rusty/items/mixing-3.webp"
+    "art/rusty/items/mixing-1.webp?v=1210",
+    "art/rusty/items/mixing-2.webp?v=1210",
+    "art/rusty/items/mixing-3.webp?v=1210"
    ],
-   "x": 0.2207,
-   "y": 0.737,
+   "x": 0.1549,
+   "y": 0.9767,
    "z": 2,
    "w": [
-    0.184,
-    0.1858,
-    0.3142
+    0.2468,
+    0.2713,
+    0.2682
    ],
    "sy": [
-    100,
-    100,
-    100
+    100.0,
+    100.0,
+    100.0
    ],
    "rotate": [
-    0,
-    0,
-    0
+    0.0,
+    0.0,
+    0.0
    ],
    "turn": [
-    0,
-    0,
-    0
+    0.0,
+    0.0,
+    0.0
    ],
    "tilt": [
-    0,
-    0,
-    0
+    0.0,
+    0.0,
+    0.0
    ],
    "mirror": false
   },
@@ -621,37 +549,37 @@
    "unlockShopLevel": 3,
    "effect": "Fewer flaws on paint jobs",
    "art": [
-    "art/rusty/items/airfilter-1.webp",
-    "art/rusty/items/airfilter-2.webp",
-    "art/rusty/items/airfilter-3.webp"
+    "art/rusty/items/airfilter-1.webp?v=1210",
+    "art/rusty/items/airfilter-2.webp?v=1210",
+    "art/rusty/items/airfilter-3.webp?v=1210"
    ],
-   "x": 0.1033,
-   "y": 0.4083,
+   "x": 0.1235,
+   "y": 0.3973,
    "z": 1,
    "w": [
-    0.14,
-    0.16,
+    0.1109,
+    0.1568,
     0.18
    ],
    "sy": [
-    100,
-    100,
-    100
+    100.0,
+    100.0,
+    100.0
    ],
    "rotate": [
-    0,
-    0,
-    0
+    0.0,
+    0.0,
+    0.0
    ],
    "turn": [
-    0,
-    0,
-    0
+    0.0,
+    0.0,
+    0.0
    ],
    "tilt": [
-    0,
-    0,
-    0
+    0.0,
+    0.0,
+    0.0
    ],
    "mirror": false
   },
@@ -663,37 +591,37 @@
    "unlockShopLevel": 3,
    "effect": "Painter sprays faster",
    "art": [
-    "art/rusty/items/respirator-1.webp",
-    "art/rusty/items/respirator-2.webp",
-    "art/rusty/items/respirator-3.webp"
+    "art/rusty/items/respirator-1.webp?v=1210",
+    "art/rusty/items/respirator-2.webp?v=1210",
+    "art/rusty/items/respirator-3.webp?v=1210"
    ],
-   "x": 0.4185,
-   "y": 0.5965,
+   "x": 0.9504,
+   "y": 0.5499,
    "z": 2,
    "w": [
     0.07,
-    0.0961,
-    0.1612
+    0.08,
+    0.08
    ],
    "sy": [
-    100,
-    100,
-    100
+    100.0,
+    100.0,
+    100.0
    ],
    "rotate": [
-    0,
-    0,
-    0
+    0.0,
+    0.0,
+    0.0
    ],
    "turn": [
-    0,
-    0,
-    0
+    0.0,
+    0.0,
+    0.0
    ],
    "tilt": [
-    0,
-    0,
-    0
+    0.0,
+    0.0,
+    0.0
    ],
    "mirror": false
   },
@@ -705,12 +633,12 @@
    "unlockShopLevel": 3,
    "effect": "Fewer swipes, smoother finish",
    "art": [
-    "art/rusty/items/paintgun-1.webp",
-    "art/rusty/items/paintgun-2.webp",
-    "art/rusty/items/paintgun-3.webp"
+    "art/rusty/items/paintgun-1.webp?v=1210",
+    "art/rusty/items/paintgun-2.webp?v=1210",
+    "art/rusty/items/paintgun-3.webp?v=1210"
    ],
-   "x": 0.5408,
-   "y": 0.6823,
+   "x": 0.8531,
+   "y": 0.5336,
    "z": 2,
    "w": [
     0.06,
@@ -718,24 +646,24 @@
     0.07
    ],
    "sy": [
-    100,
-    100,
-    100
+    100.0,
+    100.0,
+    100.0
    ],
    "rotate": [
-    0,
-    0,
-    0
+    0.0,
+    0.0,
+    0.0
    ],
    "turn": [
-    0,
-    0,
-    0
+    0.0,
+    0.0,
+    0.0
    ],
    "tilt": [
-    0,
-    0,
-    0
+    0.0,
+    0.0,
+    0.0
    ],
    "mirror": false
   },
@@ -747,37 +675,37 @@
    "unlockShopLevel": 1,
    "effect": "Cars roll in and out of detailing faster",
    "art": [
-    "art/rusty/items/baydoor-1.webp",
-    "art/rusty/items/baydoor-2.webp",
-    "art/rusty/items/baydoor-3.webp"
+    "art/rusty/items/baydoor-1.webp?v=1210",
+    "art/rusty/items/baydoor-2.webp?v=1210",
+    "art/rusty/items/baydoor-3.webp?v=1210"
    ],
-   "x": 0.5044,
-   "y": 0.7071,
+   "x": 0.2034,
+   "y": 0.6578,
    "z": 0,
    "w": [
-    0.44,
-    0.4678,
-    0.44
+    0.38,
+    0.38,
+    0.38
    ],
    "sy": [
-    68,
-    68,
-    68
+    100.0,
+    100.0,
+    100.0
    ],
    "rotate": [
-    0,
-    0,
-    0
+    0.0,
+    0.0,
+    0.0
    ],
    "turn": [
-    0,
-    0,
-    0
+    0.0,
+    0.0,
+    0.0
    ],
    "tilt": [
-    0,
-    0,
-    0
+    0.0,
+    0.0,
+    0.0
    ],
    "mirror": false
   },
@@ -789,44 +717,39 @@
    "unlockShopLevel": 1,
    "effect": "Washing and scrubbing go faster",
    "art": [
-    "art/rusty/items/wash-1.webp",
-    "art/rusty/items/wash-2.webp",
-    "art/rusty/items/wash-3.webp"
+    "art/rusty/items/wash-1.webp?v=1210",
+    "art/rusty/items/wash-2.webp?v=1210",
+    "art/rusty/items/wash-3.webp?v=1210"
    ],
-   "x": 0.905,
-   "y": 0.8847,
+   "x": 0.5801,
+   "y": 0.8785,
    "z": 2,
    "w": [
-    0.16,
-    0.2,
-    0.39
+    0.18,
+    0.22,
+    0.3202
    ],
    "sy": [
-    100,
-    100,
-    156
+    100.0,
+    100.0,
+    113.0
    ],
    "rotate": [
-    0,
-    0,
-    0
+    0.0,
+    0.0,
+    0.0
    ],
    "turn": [
-    0,
-    0,
-    0
+    0.0,
+    0.0,
+    0.0
    ],
    "tilt": [
-    0,
-    0,
-    0
+    0.0,
+    0.0,
+    0.0
    ],
-   "mirror": false,
-   "xl": [
-    0.905,
-    0.885,
-    0.79
-   ]
+   "mirror": false
   },
   {
    "id": "detailcart",
@@ -836,37 +759,37 @@
    "unlockShopLevel": 1,
    "effect": "Shine bonus on every handoff: bigger tips",
    "art": [
-    "art/rusty/items/detailcart-1.webp",
-    "art/rusty/items/detailcart-2.webp",
-    "art/rusty/items/detailcart-3.webp"
+    "art/rusty/items/detailcart-1.webp?v=1210",
+    "art/rusty/items/detailcart-2.webp?v=1210",
+    "art/rusty/items/detailcart-3.webp?v=1210"
    ],
-   "x": 0.1517,
-   "y": 0.7381,
+   "x": 0.8583,
+   "y": 0.9644,
    "z": 2,
    "w": [
-    0.2077,
-    0.2183,
-    0.1708
+    0.1929,
+    0.2357,
+    0.2479
    ],
    "sy": [
-    100,
-    100,
-    100
+    100.0,
+    100.0,
+    100.0
    ],
    "rotate": [
-    0,
-    0,
-    0
+    0.0,
+    0.0,
+    0.0
    ],
    "turn": [
-    0,
-    0,
-    0
+    0.0,
+    0.0,
+    0.0
    ],
    "tilt": [
-    0,
-    0,
-    0
+    0.0,
+    0.0,
+    0.0
    ],
    "mirror": false
   },
@@ -878,25 +801,25 @@
    "unlockShopLevel": 21,
    "effect": "Interior cleaning jobs go much faster",
    "art": [
-    "art/rusty/items/vacuum.webp"
+    "art/rusty/items/vacuum.webp?v=1210"
    ],
-   "x": 0.2202,
-   "y": 0.8901,
+   "x": 0.1328,
+   "y": 0.9743,
    "z": 3,
    "w": [
-    0.1322
+    0.1656
    ],
    "sy": [
-    100
+    100.0
    ],
    "rotate": [
-    0
+    0.0
    ],
    "turn": [
-    0
+    0.0
    ],
    "tilt": [
-    0
+    0.0
    ],
    "mirror": false
   },
@@ -908,25 +831,25 @@
    "unlockShopLevel": 24,
    "effect": "Customer satisfaction up: bigger tips",
    "art": [
-    "art/rusty/items/grille.webp"
+    "art/rusty/items/grille.webp?v=1210"
    ],
-   "x": 0.1685,
-   "y": 0.4376,
+   "x": 0.843,
+   "y": 0.3339,
    "z": 1,
    "w": [
-    0.1847
+    0.1866
    ],
    "sy": [
-    100
+    100.0
    ],
    "rotate": [
-    0
+    0.0
    ],
    "turn": [
-    0
+    0.0
    ],
    "tilt": [
-    0
+    0.0
    ],
    "mirror": false
   }
