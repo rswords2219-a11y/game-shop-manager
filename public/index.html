@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#2f4aa0">
-<title>Shop Manager</title>
+<title>Shop Manager (mechanics demo)</title>
 <meta name="apple-mobile-web-app-title" content="Shop Manager">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -642,6 +642,10 @@ img.av{border-radius:50%;object-fit:cover;object-position:center 18%;background:
 }
 @media (prefers-reduced-motion:reduce){.tlogo,.tshine,.tbadge,.gift{animation:none}}
 .ri>.rpips:not(.lo){bottom:calc(100% * var(--sy,1) + 4px)}
+
+.gstamp{transform-box:fill-box;transform-origin:center;animation:gst .75s forwards;pointer-events:none;font-family:inherit}
+@keyframes gst{0%{transform:scale(.3);opacity:0}22%{transform:scale(1.2);opacity:1}70%{transform:scale(1);opacity:1}100%{transform:translateY(-12px);opacity:0}}
+body::after{content:'MECHANICS DEMO';position:fixed;left:8px;bottom:calc(env(safe-area-inset-bottom) + 6px);z-index:99;pointer-events:none;font:900 10px/1 system-ui,sans-serif;letter-spacing:.08em;color:#fff;background:#e2412fcc;padding:4px 7px;border-radius:6px}
 </style>
 </head>
 <body>
@@ -1137,10 +1141,10 @@ const moodOf=p=>p>.55?'happy':p>.28?'wait':'angry';
 function avatarSVG(c){return `<span class="avw"><img class="av" src="art/people/cust-${custPic(c)}.webp?v=1215" alt="">${c.cust!==false?`<img class="mood" data-mood="${c.id}" src="art/ui/mood-${moodOf(c.pat??1)}.webp" alt="">`:''}${c.type==='vip'?'<b class="vipc">&#9733;</b>':''}</span>`}
 /* special customers, released over time: at=[shop index, level] */
 const LESSON={
- body:{n:'Pull the dent',g:'pull',s:['Press your finger on the dent.','Drag outward, away from the dent, and let go.','Repeat until the panel pops flat. Fewer pulls with better tools.']},
+ body:{n:'Pull the dent',g:'pull',s:['Press your finger on the dent.','Drag outward and let go right on the green ring.','On the ring is Perfect. Short or long is Rough, and it pays less.']},
  detail:{n:'Scrub and detail',g:'rub',s:['Look for the brown patches of grime.','Rub your finger over each patch until it is gone.','Clear every patch for a spotless car and a better tip.']},
  paint:{n:'Match and spray',g:'tap',s:['Tap a color chip to preview it on the new panel.','Compare it to the car and pick the closest match.','Choose to blend or not, then the panel gets sprayed.']},
- sand:{n:'Sand and feather',g:'rub',s:['Put your finger on the scratches.','Rub back and forth across them.','Keep going until the scratches fade into a smooth gray patch.']},
+ sand:{n:'Sand and feather',g:'rub',s:['Put your finger on the scratches and rub back and forth.','Watch the needle climb toward the green.','Lift your finger in the green. Go too far and you burn through.']},
  parts:{n:'Replace the part',g:'tap',s:['Pick OEM (perfect fit, costs more) or aftermarket (cheaper).','Tap each of the four bolts to fit the part.','Faster bolting means better quality.']},
  airbag:{n:'Replace the airbags',g:'tap',s:['Pick the part to order.','Tap each bolt to fit it.','Airbags must be OEM: safety first.']},
  engine:{n:'Swap the engine',g:'tap',s:['Pick the crate engine to order.','Tap each mount bolt to fit it.','Big job, big pay.']},
@@ -1338,7 +1342,7 @@ function deliver(i,auto){
  if(c.sp==='chef'&&!auto){D.lot.forEach(o=>o.pat=Math.min(1,o.pat+.25));setTimeout(()=>toast('Free tacos! Everyone waiting cheers up','cash'),700)}
  if(R0.econ==='retainer'&&!auto&&q<.8){D.sub=(D.sub||0)+1;setTimeout(()=>toast(`The service writer marks it down (${D.sub}/3)`,'bad'),900)}
  if(!auto){D.combo=D.t-D.lastDel<comboWin()?D.combo+1:0;D.lastDel=D.t;D.maxCombo=Math.max(D.maxCombo,D.combo+1);if(D.combo+1>=4&&!D.comboCh){D.comboCh=true;chal('combo')}}
- const bonus=auto?0:Math.min(.25,D.combo*.05),pay=Math.round((c.est*q+tip)*(1+bonus));
+ const bonus=auto?0:Math.min(.25,D.combo*.05)+Math.min(.3,(D.pstreak||0)*.05),pay=Math.round((c.est*q+tip)*(1+bonus));
  S.cash+=pay;D.earned+=pay;D.done++;S.stats.cars++;book(c.model,'fixed');chal('cars');
  if(c.type==='vip'&&q>=.8)D.vipOk=true;
  D.bays[i]=null;D.dirty=true;
@@ -1348,6 +1352,9 @@ function deliver(i,auto){
 function finishJob(c,j,q){
  j.done=true;j.q=Math.round(q*100)/100;D.dirty=true;
  toast(q>=.95?'Perfect':q>=.85?'Clean work':q>=.7?'It will buff out':'Rough job',q>=.7?'cash':'bad');
+ if(c.cust&&q<.7){c.pat=Math.max(.05,c.pat-.12);sfx('mood-angry',.7,.25);setTimeout(()=>toast(`${c.name} saw that. Patience drops`,'bad'),500)}
+ else if(c.cust&&q>=.95)c.pat=Math.min(1,c.pat+.04);
+ D.pstreak=q>=.95?(D.pstreak||0)+1:0;if(D.pstreak>=2){sfx('combo',.7,.2);setTimeout(()=>toast(`Perfect streak x${D.pstreak}: +${Math.min(30,D.pstreak*5)}% pay on the next car out`,'cash'),350)}
  afterJob(c,j);
 }
 function tapLot(id){
@@ -1490,28 +1497,81 @@ function startMG(c,j){
  if(wait){const st=$('#stage'),gh=document.createElement('div');gh.className='mghost g-'+LESSON[j.k].g;gh.innerHTML='<i class="hand">&#128070;</i>';st.appendChild(gh);
   const go=()=>{if(!wait)return;wait=false;t0=performance.now();gh.remove();st.removeEventListener('pointerdown',go,true)};st.addEventListener('pointerdown',go,true);cl.push(()=>st.removeEventListener('pointerdown',go,true))}
 }
+/* ===== DEMO: graded moves. Every repair has a sweet spot; dents come in types; sanding has a stop point ===== */
+const GR={p:{q:1,t:'PERFECT',c:'#3ddc84',s:'pip-fill'},g:{q:.85,t:'GOOD',c:'#ffc21a',s:'coin-single'},r:{q:.6,t:'ROUGH',c:'#ff5a6a',s:'mood-angry'}};
+const SVGNS='http://www.w3.org/2000/svg';
+function stamp(svg,k,px,py){const g=GR[k],t=document.createElementNS(SVGNS,'text');at(t,{x:clamp(px,62,238),y:clamp(py,56,188),'text-anchor':'middle','font-size':28,'font-weight':900,fill:g.c,stroke:'#15171b','stroke-width':5,'paint-order':'stroke','stroke-linejoin':'round',class:'gstamp'});t.textContent=g.t;svg.appendChild(t);sfx(g.s,.8);setTimeout(()=>t.remove(),750)}
+const band=(err,gw,ext=10)=>err<=gw?'p':err<=gw+ext?'g':'r';
+function gradeEnd(x,ks,floor=0){x.prog(1);const q=Math.max(floor,avg(ks.map(k=>GR[k].q)));setTimeout(()=>x.done(q),560)}
+function firstMove(x,k){if(!S.seen)S.seen={};if(S.seen['mv:'+k])return false;S.seen['mv:'+k]=1;save();x.timeLimit(40);return true}
+const DG=`<radialGradient id="dg"><stop offset="0" stop-color="#000" stop-opacity=".62"/><stop offset=".7" stop-color="#000" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>`;
 G.body=x=>{
- const need=Math.max(2,4-tl());let n=0,s=null;
- x.tip(`Press on the dent and drag outward to pull it. ${need} pulls.`);
- const hl0=/hail/.test(x.car.issue||''),dk=hl0?'hail':'dent',dsrc=n=>`art/dmg/dmg-${dk}-stage${n}.webp`;
- const svg=stageSVG(x,PANEL+`<g id="dn"><image id="dni" href="${dsrc(1)}" ${hl0?'x="58" y="44" width="164" height="148"':'x="64" y="64" width="152" height="108"'} preserveAspectRatio="xMidYMid meet"/></g><line id="hl" stroke="#ffc21a" stroke-width="7" stroke-linecap="round" opacity="0"/><circle id="hc" r="15" fill="#ffc21a" stroke="#15171b" stroke-width="3" opacity="0"/>`,pgrad(x.car.color)+`<radialGradient id="dg"><stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>`);
- const dn=svg.querySelector('#dn'),hl=svg.querySelector('#hl'),hc=svg.querySelector('#hc');
- drag(svg,{down:p=>{s=Math.hypot(p.x-140,p.y-118)<80?p:null;if(s)at(hl,{x1:140,y1:118,x2:p.x,y2:p.y})},
-  move:p=>{if(!s)return;at(hl,{x2:p.x,y2:p.y,opacity:1});at(hc,{cx:p.x,cy:p.y,opacity:1})},
-  up:p=>{if(!s)return;at(hl,{opacity:0});at(hc,{opacity:0});const d=Math.hypot(p.x-s.x,p.y-s.y);s=null;
-   if(d<45)return x.tip('Pull farther. Drag well away from the dent.');
-   n++;{const f=n/need,im=svg.querySelector('#dni');if(f>=1)at(dn,{opacity:0});else im.setAttribute('href',dsrc(f>=2/3?3:f>=1/3?2:Math.min(3,n+1)))}x.prog(n/need);
-   if(n>=need)x.done(tq(x.el(),2.5));else x.tip(`Good pull. ${need-n} to go.`)}});
+ const hail=/hail/.test(x.car.issue||''),n=D?D.n:1,si=D&&D.L?D.L.si:0;
+ const ok=['ding'];if(si>0||n>=2)ok.push('crease');if(si>0||n>=3)ok.push('cave');
+ const type=hail?'hail':(ok.find(t=>!(S.seen||{})['mv:'+t])||pick(ok));
+ ({ding:dentDing,hail:dentDing,crease:dentCrease,cave:dentCave})[type](x,type==='hail');
 };
+/* Ding (and hail): drag out from the dent and let go right on the green ring. */
+function dentDing(x,hail){
+ const cnt=hail?3:(D&&D.n>=5&&Math.random()<.4?2:1),gw=(hail?6:7)+tl()*2;
+ const slots=hail?[[92,98],[156,140],[214,94]]:cnt===2?[[104,R(98,138)],[198,R(98,138)]]:[[R(108,192),R(102,132)]];
+ const ds=slots.map(([cx,cy])=>({cx:cx+R(-8,8),cy:cy+R(-5,5),T:hail?R(30,38):R(42,56),r:hail?14:24}));
+ firstMove(x,hail?'hail':'ding');
+ x.tip(hail?'Hail dings. Drag out from each one and let go right on the green ring.':'Drag out from the dent and let go right on the green ring.');
+ const svg=stageSVG(x,PANEL+ds.map((d,i)=>`<g id="d${i}"><ellipse cx="${d.cx}" cy="${d.cy}" rx="${d.r}" ry="${d.r*.8}" fill="url(#dg)"/><path d="M${d.cx-d.r*.7} ${d.cy+d.r*.55} Q${d.cx} ${d.cy+d.r*.95} ${d.cx+d.r*.7} ${d.cy+d.r*.55}" stroke="#fff" stroke-opacity=".45" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>`).join('')+`<circle id="tr" fill="none" stroke="#3ddc84" opacity="0"/><circle id="tr2" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 5" opacity="0"/><line id="hl" stroke="#ffc21a" stroke-width="7" stroke-linecap="round" opacity="0"/><circle id="hc" r="13" fill="#ffc21a" stroke="#15171b" stroke-width="3" opacity="0"/>`,pgrad(x.car.color)+DG);
+ const q=id=>svg.querySelector('#'+id),tr=q('tr'),tr2=q('tr2'),hl=q('hl'),hc=q('hc');
+ let a=0,s=false,over=false;const ks=[];
+ const ring=()=>{const d=ds[a];at(tr,{cx:d.cx,cy:d.cy,r:d.T,'stroke-width':gw*2,opacity:.5});at(tr2,{cx:d.cx,cy:d.cy,r:d.T,opacity:.9})};ring();
+ drag(svg,{down:p=>{if(over)return;const d=ds[a];s=Math.hypot(p.x-d.cx,p.y-d.cy)<d.r+24;if(!s)x.tip('Start with your finger on the dent.')},
+  move:p=>{if(!s||over)return;const d=ds[a],dist=Math.hypot(p.x-d.cx,p.y-d.cy);at(hl,{x1:d.cx,y1:d.cy,x2:p.x,y2:p.y,opacity:1});at(hc,{cx:p.x,cy:p.y,opacity:1,fill:Math.abs(dist-d.T)<=gw?'#3ddc84':'#ffc21a'})},
+  up:p=>{if(!s||over)return;s=false;at(hl,{opacity:0});at(hc,{opacity:0});const d=ds[a],dist=Math.hypot(p.x-d.cx,p.y-d.cy);
+   if(dist<16)return;const k=band(Math.abs(dist-d.T),gw);ks.push(k);stamp(svg,k,d.cx,d.cy-d.r-6);at(q('d'+a),{opacity:k==='r'?.3:0});a++;x.prog(a/cnt);
+   if(a>=cnt){over=true;at(tr,{opacity:0});at(tr2,{opacity:0});return gradeEnd(x,ks)}
+   ring();x.tip(k==='p'?'Dead on. Next one.':k==='g'?'Close. Stop right on the green ring.':dist<d.T?'Too soft. Pull all the way to the ring.':'Too hard. You pulled past the ring.')}});
+}
+/* Crease: trace the line from the yellow dot to the far end. Stay on it. */
+function dentCrease(x){
+ firstMove(x,'crease');
+ const ang=R(-.45,.45),L=R(58,70),cx=R(138,162),cy=R(106,126),fl=Math.random()<.5?1:-1;
+ const sx=cx-Math.cos(ang)*L*fl,sy=cy-Math.sin(ang)*L*fl,ex=cx+Math.cos(ang)*L*fl,ey=cy+Math.sin(ang)*L*fl,dx=ex-sx,dy=ey-sy,len=Math.hypot(dx,dy),pw=6+tl()*1.5;
+ x.tip('A crease. Put your finger on the yellow dot and trace the line to the other end. Stay on it.');
+ const svg=stageSVG(x,PANEL+`<line id="cr" x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="#000" stroke-opacity=".4" stroke-width="15" stroke-linecap="round"/><line id="cr2" x1="${sx}" y1="${sy+5}" x2="${ex}" y2="${ey+5}" stroke="#fff" stroke-opacity=".4" stroke-width="2.5" stroke-linecap="round"/><circle cx="${ex}" cy="${ey}" r="9" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 4"/><circle id="kn" cx="${sx}" cy="${sy}" r="12" fill="#ffc21a" stroke="#15171b" stroke-width="3"/>`,pgrad(x.car.color));
+ const q=id=>svg.querySelector('#'+id),kn=q('kn');let on=false,t=0,sum=0,lifts=0,over=false;
+ const pt=()=>[sx+dx*t,sy+dy*t];
+ drag(svg,{down:p=>{if(over)return;const [kx,ky]=pt();on=Math.hypot(p.x-kx,p.y-ky)<=28;if(!on)x.tip('Start on the yellow dot.')},
+  move:p=>{if(!on||over)return;const u=clamp(((p.x-sx)*dx+(p.y-sy)*dy)/(len*len),0,1),dev=Math.abs((p.x-sx)*dy-(p.y-sy)*dx)/len;
+   if(u>t){sum+=dev*(u-t);t=u}const [kx,ky]=pt();at(kn,{cx:kx,cy:ky,fill:dev<=pw?'#3ddc84':dev<=pw+7?'#ffc21a':'#ff5a6a'});at(q('cr'),{x1:kx,y1:ky});at(q('cr2'),{x1:kx,y1:ky+5});x.prog(t);
+   if(t>=.97){over=true;const mean=sum/t+lifts*3,k=band(mean,pw,7);at(q('cr'),{opacity:k==='r'?.3:0});at(q('cr2'),{opacity:0});at(kn,{opacity:0});stamp(svg,k,cx,cy-22);gradeEnd(x,[k])}},
+  up:()=>{if(on&&!over){on=false;lifts++;x.tip('Keep going from the dot. Lifting off costs you.')}}});
+}
+/* Cave-in: hold on the dent, a ring closes in, let go when it lands on the green. Two pops. */
+function dentCave(x){
+ firstMove(x,'cave');
+ const cx=R(138,162),cy=R(110,120),gw=7+tl()*2,T=40;let st=0,hold=false,r=100,t0=0,raf=0,over=false;const ks=[];
+ x.tip('A big cave-in. Hold your finger on it and let go when the white ring lands on the green.');
+ const svg=stageSVG(x,PANEL+`<g id="dn"><ellipse id="de" cx="${cx}" cy="${cy}" rx="56" ry="44" fill="url(#dg)"/><path id="dh" d="M${cx-38} ${cy+26} Q${cx} ${cy+46} ${cx+38} ${cy+26}" stroke="#fff" stroke-opacity=".45" stroke-width="3" fill="none" stroke-linecap="round"/></g><circle cx="${cx}" cy="${cy}" r="${T}" fill="none" stroke="#3ddc84" stroke-width="${gw*2}" opacity=".5"/><circle cx="${cx}" cy="${cy}" r="${T}" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 5" opacity=".9"/><circle id="rg" cx="${cx}" cy="${cy}" r="100" fill="none" stroke="#fff" stroke-width="5" opacity="0"/>`,pgrad(x.car.color)+DG);
+ const q=id=>svg.querySelector('#'+id),rg=q('rg'),speed=()=>62+st*14+Math.min(20,(D?D.n:1)*.8);
+ const release=()=>{if(!hold||over)return;hold=false;at(rg,{opacity:0});if((performance.now()-t0)<180)return;
+  const k=band(Math.abs(r-T),gw);ks.push(k);stamp(svg,k,cx,cy-52);st++;
+  if(st>=2){over=true;at(q('dn'),{opacity:k==='r'?.3:0});return gradeEnd(x,ks)}
+  at(q('de'),{rx:34,ry:26});at(q('dh'),{opacity:0});x.prog(.5);x.tip(k==='r'?(r>T?'Too early. One more, wait for the green.':'Too late. One more, the ring comes in faster.'):'Good pop. One more, the ring comes in faster.')};
+ const loop=()=>{if(hold){r=100-(performance.now()-t0)/1000*speed();if(r<=T-gw-14)release();else at(rg,{r,opacity:1,stroke:Math.abs(r-T)<=gw?'#3ddc84':'#fff'})}raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop);
+ x.cleanup(()=>cancelAnimationFrame(raf));
+ drag(svg,{down:p=>{if(over)return;if(Math.hypot(p.x-cx,p.y-cy)>62)return x.tip('Press right on the dent.');hold=true;r=100;t0=performance.now()},up:()=>release()});
+}
+/* Sanding: rub until the needle is in the green, then lift. Too far burns through. */
 G.sand=x=>{
- const need=Math.max(4,10-tl()*2);let n=0,dir=0,acc=0,last=null;
- x.tip(`Rub back and forth across the scratches. ${need} passes.`);
- const svg=stageSVG(x,PANEL+`<rect id="pr" x="70" y="84" width="160" height="66" rx="14" fill="#a3a9b0" opacity="0"/><g id="sc" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M80 100 l30 10 l24 -8 l34 12 l30 -9"/><path d="M92 124 l40 8 l28 -6 l40 6"/><path d="M110 140 l50 6"/></g><rect id="pad" x="-26" y="-14" width="52" height="28" rx="8" fill="#ffc21a" stroke="#15171b" stroke-width="3" opacity="0"/>`,pgrad(x.car.color));
- const sc=svg.querySelector('#sc'),pr=svg.querySelector('#pr'),pad=svg.querySelector('#pad');
- const upd=()=>{x.prog(n/need);at(sc,{opacity:Math.max(0,1-n/need)});at(pr,{opacity:Math.min(.95,n/need)});if(n>=need)x.done(Math.max(tq(x.el(),3),sandFloor()))};
- drag(svg,{down:p=>{last=p;at(pad,{opacity:1,transform:`translate(${p.x} ${p.y})`})},
-  move:p=>{if(!last)return;at(pad,{transform:`translate(${p.x} ${p.y})`});const dx=p.x-last.x;last=p;const sg=Math.sign(dx);if(!sg)return;if(sg===dir)acc+=Math.abs(dx);else{if(acc>22){n++;upd()}dir=sg;acc=Math.abs(dx)}},
-  up:()=>{if(acc>22){n++;upd()}acc=0;dir=0;last=null;at(pad,{opacity:0})}});
+ firstMove(x,'sand2');
+ const px=R(112,188),py=R(104,132),gc=R(.6,.76),gw=.055+tl()*.02,ext=.09,FULL=560,MX=40,MW=220;let p=0,last=null,over=false;
+ x.tip('Rub across the scratches. Lift your finger when the needle is in the green. Go too far and you burn through.');
+ const zx=v=>MX+MW*clamp(v,0,1);
+ const svg=stageSVG(x,PANEL+`<g transform="translate(${px-150} ${py-117})"><rect id="pr" x="70" y="84" width="160" height="66" rx="14" fill="#a3a9b0" opacity="0"/><rect id="bn" x="104" y="98" width="92" height="38" rx="12" fill="#5b3a2a" opacity="0"/><g id="sc" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M80 100 l30 10 l24 -8 l34 12 l30 -9"/><path d="M92 124 l40 8 l28 -6 l40 6"/><path d="M110 140 l50 6"/></g></g><rect x="${MX}" y="200" width="${MW}" height="12" rx="6" fill="#0e1430" stroke="#15171b" stroke-width="2"/><rect x="${zx(gc-gw-ext)}" y="201" width="${zx(gc+gw+ext)-zx(gc-gw-ext)}" height="10" fill="#ffc21a"/><rect x="${zx(gc-gw)}" y="201" width="${zx(gc+gw)-zx(gc-gw)}" height="10" fill="#3ddc84"/><rect x="${zx(.93)}" y="201" width="${zx(1)-zx(.93)-1}" height="10" fill="#ff5a6a"/><rect id="nd" x="${MX-2}" y="196" width="5" height="20" rx="2" fill="#fff" stroke="#15171b" stroke-width="1.5"/><rect id="pad" x="-26" y="-14" width="52" height="28" rx="8" fill="#ffc21a" stroke="#15171b" stroke-width="3" opacity="0"/>`,pgrad(x.car.color));
+ const q=id=>svg.querySelector('#'+id),pad=q('pad');
+ const fin=k=>{if(over)return;over=true;at(pad,{opacity:0});stamp(svg,k,px,py-40);gradeEnd(x,[k],sandFloor())};
+ const upd=()=>{x.prog(p);at(q('sc'),{opacity:Math.max(0,1-p/gc)});at(q('pr'),{opacity:Math.min(.95,p/gc)});at(q('bn'),{opacity:p>gc+gw?Math.min(.85,(p-gc-gw)/(1-gc-gw)):0});at(q('nd'),{x:zx(p)-2});if(p>=1){x.tip('Burned through the primer.');fin('r')}};
+ drag(svg,{down:p0=>{if(over)return;last=p0;at(pad,{opacity:1,transform:`translate(${p0.x} ${p0.y})`})},
+  move:m=>{if(!last||over)return;at(pad,{transform:`translate(${m.x} ${m.y})`});const dx=Math.abs(m.x-last.x);last=m;if(Math.abs(m.x-px)<100&&Math.abs(m.y-py)<52){p+=dx/FULL;upd()}},
+  up:()=>{if(over)return;last=null;at(pad,{opacity:0});if(p<gc-gw-ext)return x.tip(p<.15?'Rub back and forth across the scratches.':'Not there yet. Keep sanding to the green.');const e=Math.abs(p-gc);fin(e<=gw?'p':e<=gw+ext?'g':'r')}});
 };
 const mixC=(a,b,t)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),A=p(a),B=p(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')};
 const paintCode=()=>`${pick(['QQ','PY','RR','KX','ZZ','G','B'])}${RI(10,99)}`;
