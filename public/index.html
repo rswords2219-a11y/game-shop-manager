@@ -406,10 +406,10 @@ img.av{border-radius:50%;object-fit:cover;object-position:center 18%;background:
 .avw .mood{position:absolute;right:-12px;top:-14px;width:24px;height:24px;object-fit:contain;filter:drop-shadow(0 1px 0 #0006);animation:mbob 2s ease-in-out infinite}
 .vipc{position:absolute;left:-4px;top:-8px;color:#ffd23d;font-size:15px;-webkit-text-stroke:1px var(--line)}
 @keyframes mbob{50%{transform:translateY(-2px)}}
-.lotwrap{background:linear-gradient(#141a33e0,#141a3380 45%,#141a3333),url(art/ui/lot.webp) center 65%/cover}
-.bay{background:linear-gradient(#141a3326,#141a33cc 88%),url(art/ui/bay.webp) center 70%/cover}
-.bay.free{background:linear-gradient(#141a3366,#141a33cc 88%),url(art/ui/bay.webp) center 70%/cover}
-.lotpic{background:url(art/ui/bay.webp) center 75%/cover}
+.lotwrap{background:linear-gradient(#141a33e0,#141a3380 45%,#141a3333),url(art/ui/lot.webp?v=1215) center 65%/cover}
+.bay{background:linear-gradient(#141a3326,#141a33cc 88%),url(art/ui/bay.webp?v=1215) center 70%/cover}
+.bay.free{background:linear-gradient(#141a3366,#141a33cc 88%),url(art/ui/bay.webp?v=1215) center 70%/cover}
+.lotpic{background:url(art/ui/bay.webp?v=1215) center 75%/cover}
 /* home */
 .front.home{height:auto;aspect-ratio:4/3;border:4px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 6px 0 var(--line);background:#8fd3ff}
 .home .hbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -438,7 +438,7 @@ img.av{border-radius:50%;object-fit:cover;object-position:center 18%;background:
 .shimg{position:absolute;left:50%;bottom:-6%;height:118%;transform:translateX(-50%)}
 .shart .sign{position:relative;z-index:1;align-self:start;margin-top:8px;font-size:20px}
 /* level map */
-.pathw{background:#3d6b2e url(art/ui/levelmap.webp) center top/100% auto repeat-y}
+.pathw{background:#3d6b2e url(art/ui/levelmap.webp?v=1215) center top/100% auto repeat-y}
 .node image{pointer-events:none}.soff{filter:grayscale(1) brightness(.35)}
 /* results */
 .rburst{position:relative;display:grid;place-items:center;min-height:110px;overflow:hidden;margin:-4px -14px 6px;border-radius:14px}
@@ -474,7 +474,7 @@ img.av{border-radius:50%;object-fit:cover;object-position:center 18%;background:
 .rbf{width:60px;height:60px;object-fit:contain;flex:none;background:#0e1430;border:2px solid var(--line);border-radius:14px;padding:3px}.rbf.ghost{opacity:.6}
 .rbt{flex:1;min-width:0}.rbt b{font:400 20px/1.05 'Lilita One',Impact,sans-serif;display:block}.rbt p{margin:2px 0 0;font-size:13px;font-weight:700;color:#cfd6f5;line-height:1.25}
 .rbp{display:inline-flex;gap:2px;margin-top:2px}.rbp img{width:18px;height:18px}
-.rup{flex:none;width:138px;aspect-ratio:2.32;background:url(art/ui/btn-upgrade.webp) center/contain no-repeat;border:0;padding:0 8px 4px 46px;display:grid;place-items:center}
+.rup{flex:none;width:138px;aspect-ratio:2.32;background:url(art/ui/btn-upgrade.webp?v=1215) center/contain no-repeat;border:0;padding:0 8px 4px 46px;display:grid;place-items:center}
 .rup span{font:400 19px 'Lilita One',Impact,sans-serif;color:#fff;text-shadow:0 2px 0 #0a3d14,0 0 3px #0a3d14;white-space:nowrap}
 .rup.no{filter:saturate(.2) brightness(.8)}
 .rdone{flex:none;font-weight:900;color:#ffd23d;padding:0 6px}
@@ -604,7 +604,7 @@ img.av{border-radius:50%;object-fit:cover;object-position:center 18%;background:
 .htitle{position:relative;width:min(100%,560px);margin:-4px auto -18px;z-index:2;overflow:hidden}
 .tlogo{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 0 #0006);animation:tbob 4s ease-in-out infinite;transform-origin:50% 80%}
 @keyframes tbob{0%,100%{transform:rotate(-1.5deg) scale(1)}50%{transform:rotate(1.5deg) scale(1.03)}}
-.tshine{position:absolute;inset:0;pointer-events:none;-webkit-mask:url(art/ui/title.webp) center/100% 100% no-repeat;mask:url(art/ui/title.webp) center/100% 100% no-repeat;background:linear-gradient(105deg,#fff0 40%,#ffffffb0 50%,#fff0 60%) -150% 0/250% 100% no-repeat;animation:tshine 4.5s ease-in-out infinite}
+.tshine{position:absolute;inset:0;pointer-events:none;-webkit-mask:url(art/ui/title.webp?v=1215) center/100% 100% no-repeat;mask:url(art/ui/title.webp?v=1215) center/100% 100% no-repeat;background:linear-gradient(105deg,#fff0 40%,#ffffffb0 50%,#fff0 60%) -150% 0/250% 100% no-repeat;animation:tshine 4.5s ease-in-out infinite}
 @keyframes tshine{0%,55%{background-position:-150% 0}100%{background-position:250% 0}}
 .hribbon{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-22px 8px 12px;padding:8px 14px;background:linear-gradient(#ffe27a,#ffb627);border:3px solid var(--line);border-radius:16px;box-shadow:0 5px 0 var(--line);color:var(--line);flex-wrap:wrap}
 .hrn{font:400 clamp(16px,4.4vw,26px)/1 'Lilita One',Impact,sans-serif}
@@ -768,7 +768,7 @@ const ownSign=()=>`${pName().toUpperCase()}'S`;
 const BADW=['fuck','shit','bitch','cunt','dick','cock','pussy','nigg','fag','slut','whore','rape','nazi','penis','vagina','asshole','bastard','damn'];
 function cleanName(v){v=String(v||'').replace(/[^A-Za-z0-9 .'\-]/g,'').replace(/\s+/g,' ').trim().slice(0,12);if(!v)return '';const l=v.toLowerCase().replace(/[^a-z]/g,'');return BADW.some(w=>l.includes(w))?null:v}
 function askName(then,again){
- modal(`<h2>${again?'Change your name':'Welcome, kid'}</h2><div class="rusty"><img class="av big rface" src="art/people/rusty-happy.webp" alt="Rusty"><p>${again?'What should the sign say?':"I'm Rusty. This old garage is yours now. What do I call you?"}</p></div><input id="pname" class="nin" maxlength="12" autocomplete="off" placeholder="Your name" value="${esc(S.pname||'')}"><p class="note" id="pnote">Someday your own shop will carry this name.</p>`,
+ modal(`<h2>${again?'Change your name':'Welcome, kid'}</h2><div class="rusty"><img class="av big rface" src="art/people/rusty-happy.webp?v=1215" alt="Rusty"><p>${again?'What should the sign say?':"I'm Rusty. This old garage is yours now. What do I call you?"}</p></div><input id="pname" class="nin" maxlength="12" autocomplete="off" placeholder="Your name" value="${esc(S.pname||'')}"><p class="note" id="pnote">Someday your own shop will carry this name.</p>`,
   [{t:again?'Save':"That's me",cls:'pri',keep:true,f:()=>{const v=cleanName($('#pname').value);if(v===null){$('#pnote').textContent='Try a different name.';sfx('not-enough');return}
    S.pname=v||'Player';save();closeModal();renderHub();then&&then()}}]);
  setTimeout(()=>{const i=$('#pname');if(i&&!again)i.focus()},150)}
@@ -838,26 +838,26 @@ const cartTip=()=>isRusty()?RTUNE.cartTip*(rLv('detailcart')-1):0;
 function rItemHTML(it){
  const l=rLv(it.id),n=Math.max(0,l-1),w=it.w[Math.min(n,it.w.length-1)],sy=(it.sy[Math.min(n,it.sy.length-1)]||100)/100,a=t=>(t&&t[Math.min(n,t.length-1)])||0;
  if(it.oneTime&&!l){const open=rOpen(it.id);
-  return `<button class="ri buy ${open?'':'lock'} ${rSel===it.id?'sel':''}" data-act="ritem" data-k="${it.id}" style="left:${((it.xl?it.xl[Math.min(Math.max(0,rLv(it.id)-1),it.xl.length-1)]:it.x)*100).toFixed(2)}%;bottom:${((1-it.y)*100+3).toFixed(2)}%;z-index:${it.z+10}" aria-label="${esc(it.name)}: ${open?'for sale':'locked'}">${open?'<img src="art/ui/pip-plus.webp" alt="">':'<span>&#128274;</span>'}</button>`}
+  return `<button class="ri buy ${open?'':'lock'} ${rSel===it.id?'sel':''}" data-act="ritem" data-k="${it.id}" style="left:${((it.xl?it.xl[Math.min(Math.max(0,rLv(it.id)-1),it.xl.length-1)]:it.x)*100).toFixed(2)}%;bottom:${((1-it.y)*100+3).toFixed(2)}%;z-index:${it.z+10}" aria-label="${esc(it.name)}: ${open?'for sale':'locked'}">${open?'<img src="art/ui/pip-plus.webp?v=1215" alt="">':'<span>&#128274;</span>'}</button>`}
  const src=it.art[Math.min(n,it.art.length-1)],tf=`perspective(900px) rotateY(${a(it.turn)}deg) rotateX(${a(it.tilt)}deg) rotate(${a(it.rotate)}deg) scaleY(${sy})${it.mirror?' scaleX(-1)':''}`;
  return `<button class="ri" data-act="ritem" data-k="${it.id}" data-rid="${it.id}" style="left:${(((it.xl?it.xl[Math.min(n,it.xl.length-1)]:it.x)-w/2)*100).toFixed(2)}%;bottom:${((1-it.y)*100).toFixed(2)}%;width:${(w*100).toFixed(2)}%;z-index:${it.z};--sy:${sy}" aria-label="${esc(it.name)}${it.oneTime?'':', level '+l}"><img src="${src}" alt="" style="transform:${tf}" draggable="false">${rPips(it)}</button>`}
 function rPips(it){const l=rLv(it.id),c=rCost(it.id),can=c!=null&&rOpen(it.id)&&S.cash>=c,low=it.y<.34;
- if(it.oneTime)return `<span class="rpips one ${low?'lo':''}"><img src="art/ui/pip-check.webp" alt=""></span>`;
+ if(it.oneTime)return `<span class="rpips one ${low?'lo':''}"><img src="art/ui/pip-check.webp?v=1215" alt=""></span>`;
  return `<span class="rpips ${l>=3?'max':''} ${low?'lo':''}">${[1,2,3].map(i=>`<img src="art/ui/pip-${i<=l?'on':'off'}.webp" class="${i===l+1&&can?'can':''}" alt="">`).join('')}</span>`}
 function rBarHTML(){
- if(!rSel||!RIT[rSel])return `<div class="rbar idle"><img class="rbf" src="art/people/rusty-thinking.webp" alt=""><p>Tap anything in the shop to see its level and upgrade it.</p></div>`;
+ if(!rSel||!RIT[rSel])return `<div class="rbar idle"><img class="rbf" src="art/people/rusty-thinking.webp?v=1215" alt=""><p>Tap anything in the shop to see its level and upgrade it.</p></div>`;
  const it=RIT[rSel],l=rLv(rSel),c=rCost(rSel),open=rOpen(rSel),f=REFF[rSel],src=it.art[Math.min(Math.max(0,l-1),it.art.length-1)];
  const line=!open?`Unlocks at Rusty's level ${it.unlockShopLevel}.`:!f?esc(it.effect||''):it.oneTime?esc(f()):c==null?`Maxed: ${esc(f(l))}`:`Next: ${esc(f(l+1))}`;
  const pips=it.oneTime?'':`<span class="rbp">${[1,2,3].map(i=>`<img src="art/ui/pip-${i<=l?'on':'off'}.webp" alt="">`).join('')}</span>`;
  const btn=open&&c!=null?`<button class="rup ${S.cash>=c?'':'no'}" data-act="rup" aria-label="${it.oneTime?'Buy':'Upgrade'} for ${money(c)}"><span>${money(c)}</span></button>`:`<span class="rdone">${!open?'Locked':it.oneTime?'Owned':'Maxed'}</span>`;
- return `<div class="rbar"><img class="rbf ${it.oneTime&&!l?'ghost':''}" src="${src}" alt=""><div class="rbt"><b>${esc(it.name)}</b>${pips}<p>${line}</p></div>${btn}<button class="rinfo" data-act="rinfo" aria-label="More about the ${esc(it.name)}"><img src="art/ui/btn-info.webp" alt=""></button></div>`}
+ return `<div class="rbar"><img class="rbf ${it.oneTime&&!l?'ghost':''}" src="${src}" alt=""><div class="rbt"><b>${esc(it.name)}</b>${pips}<p>${line}</p></div>${btn}<button class="rinfo" data-act="rinfo" aria-label="More about the ${esc(it.name)}"><img src="art/ui/btn-info.webp?v=1215" alt=""></button></div>`}
 let rSel=null;
 function rustyShopHTML(){
  const bays=UPS.find(u=>u.k==='bays'),bl=S.up.bays,bc=upCost(bays,bl),can=bc&&S.cash>=bc.cash;
  return `<div class="rfull" role="dialog" aria-label="Inside Rusty's Garage">
  <div class="rpano" tabindex="0">${RROOMS.map(([id,src])=>`<div class="rroom" data-room="${id}" style="background-image:url('${src}')">${RNAME[id]?`<span class="rtag">${RNAME[id]}</span>`:''}${RITEMS.filter(i=>i.room===id).map(rItemHTML).join('')}</div>`).join('')}</div>
  <div class="rhud"><button class="rchip rback" data-act="rclose" aria-label="Leave the shop">&#8249; Back</button><span class="rchip">${COIN}<b>${money(S.cash)}</b></span><span class="rchip">${GEM}<b>${S.gems}</b></span></div>
- <div class="rbayw"><button class="rchip rbay ${can?'on':''}" data-act="buy" data-k="bays" ${can?'':'disabled'}>${bc?`<img src="art/ui/pip-plus.webp" alt="">Extra bay ${bl+1}: ${money(bc.cash)}`:'Extra bay: maxed'}</button></div>${rBarHTML()}
+ <div class="rbayw"><button class="rchip rbay ${can?'on':''}" data-act="buy" data-k="bays" ${can?'':'disabled'}>${bc?`<img src="art/ui/pip-plus.webp?v=1215" alt="">Extra bay ${bl+1}: ${money(bc.cash)}`:'Extra bay: maxed'}</button></div>${rBarHTML()}
  </div>`}
 // Rusty's tips inside the shop: once per item on its first purchase, once when a one-time buy unlocks, and a suggestion when you walk in.
 const RSAY={door:"New doors! Folks can find us now. More customers will walk in.",desk:"A proper counter. Check-ins go quicker, so nobody stews in the lot.",
@@ -1134,7 +1134,7 @@ function avatarSVG0(c){
 }
 function custPic(c){if(c.pic)return c.pic;if(c.type==='vip')return c.id%2?8:9;if(c.type==='teen')return [7,1,9][c.id%3];const r=[2,3,4,5,6,1,10,11,12,8,7,9];return r[(c.id*7+((c.av&&c.av.h)||0))%r.length]}
 const moodOf=p=>p>.55?'happy':p>.28?'wait':'angry';
-function avatarSVG(c){return `<span class="avw"><img class="av" src="art/people/cust-${custPic(c)}.webp" alt="">${c.cust!==false?`<img class="mood" data-mood="${c.id}" src="art/ui/mood-${moodOf(c.pat??1)}.webp" alt="">`:''}${c.type==='vip'?'<b class="vipc">&#9733;</b>':''}</span>`}
+function avatarSVG(c){return `<span class="avw"><img class="av" src="art/people/cust-${custPic(c)}.webp?v=1215" alt="">${c.cust!==false?`<img class="mood" data-mood="${c.id}" src="art/ui/mood-${moodOf(c.pat??1)}.webp" alt="">`:''}${c.type==='vip'?'<b class="vipc">&#9733;</b>':''}</span>`}
 /* special customers, released over time: at=[shop index, level] */
 const LESSON={
  body:{n:'Pull the dent',g:'pull',s:['Press your finger on the dent.','Drag outward, away from the dent, and let go.','Repeat until the panel pops flat. Fewer pulls with better tools.']},
@@ -1147,7 +1147,7 @@ const LESSON={
  glass:{n:'Set the windshield',g:'drag',s:['Press on the new windshield.','Drag it up into the dashed frame.','Let go when it lines up. The closer, the better.']},
  frame:{n:'Pull the frame',g:'hold',s:['Press and hold to pull the chain.','Watch the gauge climb.','Let go when it reaches the green zone. Too far and it slips.']},
  wiring:{n:'Chase the shorts',g:'tap',s:['Look for the sparks on the wiring.','Tap each spark to fix that short.','Find them all before time runs out.']}};
-function lessonCard(k,i,tot){const L=LESSON[k];return `<h2>${tot>1?`New repair ${i+1} of ${tot}`:'New repair'}</h2><div class="lesson"><span class="lchip" style="background:${JOBS[k].c}">${esc(JOBS[k].s)}</span><b>${esc(L.n)}</b><span class="lgest g-${L.g}"><i class="hand">&#128070;</i></span></div><ol class="lsteps">${L.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><div class="rusty"><img class="av big rface" src="art/people/rusty-thinking.webp" alt="Rusty"><p>Your first one is practice: the clock waits until you touch the car.</p></div>`}
+function lessonCard(k,i,tot){const L=LESSON[k];return `<h2>${tot>1?`New repair ${i+1} of ${tot}`:'New repair'}</h2><div class="lesson"><span class="lchip" style="background:${JOBS[k].c}">${esc(JOBS[k].s)}</span><b>${esc(L.n)}</b><span class="lgest g-${L.g}"><i class="hand">&#128070;</i></span></div><ol class="lsteps">${L.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><div class="rusty"><img class="av big rface" src="art/people/rusty-thinking.webp?v=1215" alt="Rusty"><p>Your first one is practice: the clock waits until you touch the car.</p></div>`}
 function lessonsThen(keys,then){if(!keys.length)return then();const tot=keys.length;let i=0;
  const nx=()=>{if(i>=tot)return then();const k=keys[i];S.learned[k]=1;save();modal(lessonCard(k,i,tot),[{t:i<tot-1?'Next':'Got it',cls:'pri',f:()=>{i++;setTimeout(nx,0)}}]);sfx('shop-select')};nx()}
 function ensureLearn(){if(S.learned)return;S.learned={};S.practiced={};
@@ -1324,11 +1324,11 @@ function supplement(c){
   {t:'Fix it on the house (goodwill)',f:()=>{ins();c.goodwill=true}},
   {t:'Leave it (quality hit)',f:()=>{c.ignored=true}}]);
 }
-function newCustCard(k,c){if(!D||D.over)return;const z=SP[k],el=document.createElement('button');el.className='newc';el.innerHTML=`<img src="art/people/cust-${c.pic}.webp" alt=""><span><small>New customer</small><b>${esc(z.n)}</b>${esc(z.d)}</span>`;
+function newCustCard(k,c){if(!D||D.over)return;const z=SP[k],el=document.createElement('button');el.className='newc';el.innerHTML=`<img src="art/people/cust-${c.pic}.webp?v=1215" alt=""><span><small>New customer</small><b>${esc(z.n)}</b>${esc(z.d)}</span>`;
  el.onclick=()=>el.remove();$('#day').appendChild(el);sfx('shop-select');setTimeout(()=>el.remove(),6500)}
 function coinPop(v,i){const b=document.querySelectorAll('.bay')[i],r=b?b.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0,height:0};
- const e=document.createElement('div');e.className='cpop';e.innerHTML=`<img src="art/ui/coin.webp" alt=""><b>+${money(v)}</b>`;e.style.left=(r.left+r.width/2)+'px';e.style.top=(r.top+r.height/3)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),1300)}
-function lovePop(){const e=document.createElement('img');e.className='lpop';e.src='art/ui/mood-love.webp';e.alt='';document.body.appendChild(e);setTimeout(()=>e.remove(),1300)}
+ const e=document.createElement('div');e.className='cpop';e.innerHTML=`<img src="art/ui/coin.webp?v=1215" alt=""><b>+${money(v)}</b>`;e.style.left=(r.left+r.width/2)+'px';e.style.top=(r.top+r.height/3)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),1300)}
+function lovePop(){const e=document.createElement('img');e.className='lpop';e.src='art/ui/mood-love.webp?v=1215';e.alt='';document.body.appendChild(e);setTimeout(()=>e.remove(),1300)}
 function deliver(i,auto){
  const c=D.bays[i];let q=avg(c.jobs.map(j=>j.q));if(c.ignored)q*=.85;
  const R0=SHOPS[S.cur].rule||{};let tip=auto||R0.econ==='retainer'?0:c.est*.18*c.pat*(1+RTUNE.satTip*satN()+cartTip())*(R0.tipMul||1);
@@ -1365,7 +1365,7 @@ function tapBay(i){
  if(j.k==='frame'&&!S.up.rack){const cost=r5(600*clsM(c));return modal(`<h2>No frame rack</h2><p>You can sublet the frame pull to the shop down the street for <b class="money">${money(cost)}</b>. It comes back in spec.</p>`,[{t:`Sublet it (${money(cost)})`,cls:'pri',f:()=>{spend(c,cost,'Sublet');j.done=true;j.q=.9;D.dirty=true;afterJob(c,j)}},{t:'Not now'}])}
  startMG(c,j);
 }
-const STARI=(on,w=48)=>`<img class="ico${on?'':' off'}" src="art/ui/star.webp" width="${w}" height="${w}" alt="">`;
+const STARI=(on,w=48)=>`<img class="ico${on?'':' off'}" src="art/ui/star.webp?v=1215" width="${w}" height="${w}" alt="">`;
 function endShift(){
  if(D.over)return;D.over=true;musicStop(1.2);if(D.mg)D.mg.quit();closeModal();
  let unfinished=0;
@@ -1391,7 +1391,7 @@ function endShift(){
  if(canNext)btns.push({t:`Level ${L.n+1}`,cls:'pri',f:()=>{showHub();openLevel(L.n+1)}});
  btns.push({t:st===3?'Replay (free)':'Replay',cls:canNext?'':'pri',f:()=>{showHub();openLevel(L.n)}});
  btns.push({t:'Back to the shop',cls:'ghost',f:showHub});
- modal(`<h2>${L.boss?esc(BOSS[L.boss].n):`Level ${L.n}`}</h2>${(()=>{for(let k=0;k<st;k++)sfx('pip-fill',1,.25+k*.3);if(st===3)sfx('shop-max',.9,1.2);if(gems)sfx('gem',.9,1.5);if(ups)sfx('fuel-fill',.9,1.8);return ''})()}<div class="rburst">${st?'<img class="bst" src="art/ui/burst.webp" alt="">':''}<div class="stars">${[0,1,2].map(k=>`<span class="rsw" style="animation-delay:${.25+k*.3}s">${STARI(k<st,56)}</span>`).join('')}</div></div>${st===3?`<div class="rusty"><img class="av big rface" src="art/people/rusty-wow.webp" alt="Rusty"><p>Three stars! Now that's how you run a shop.</p></div>`:''}
+ modal(`<h2>${L.boss?esc(BOSS[L.boss].n):`Level ${L.n}`}</h2>${(()=>{for(let k=0;k<st;k++)sfx('pip-fill',1,.25+k*.3);if(st===3)sfx('shop-max',.9,1.2);if(gems)sfx('gem',.9,1.5);if(ups)sfx('fuel-fill',.9,1.8);return ''})()}<div class="rburst">${st?'<img class="bst" src="art/ui/burst.webp?v=1215" alt="">':''}<div class="stars">${[0,1,2].map(k=>`<span class="rsw" style="animation-delay:${.25+k*.3}s">${STARI(k<st,56)}</span>`).join('')}</div></div>${st===3?`<div class="rusty"><img class="av big rface" src="art/people/rusty-wow.webp?v=1215" alt="Rusty"><p>Three stars! Now that's how you run a shop.</p></div>`:''}
  <p>${msg}</p>${early}${retLine}${nearOk?`<div class="catch near"><b>So close.</b> Only ${G0.f(near)} short of ${st+1} star${st?'s':''}.</div>`:''}
  <table class="tbl"><tr><td>Goal</td><td>${esc(G0.n(L.t[0]))}</td></tr><tr><td>Result</td><td>${G0.f(v)}</td></tr><tr><td>Customers served</td><td>${D.done} of ${custTot()} (3 stars needs ${custNeed()})</td></tr><tr><td>Walkouts</td><td>${D.walk}</td></tr>${unfinished?`<tr><td>Left unfinished</td><td>${unfinished}</td></tr>`:''}<tr><td>Earned, after parts</td><td>${money(D.earned)}</td></tr>${wages?`<tr><td>Crew wages</td><td>${money(-wages)}</td></tr>`:''}<tr><td>XP</td><td>+${xp}${weekend()?' (weekend bonus)':''}</td></tr>${gems?`<tr><td>Gems</td><td>+${gems}</td></tr>`:''}</table>
  ${ups?`<div class="catch ok lvup"><b>Level up! You are level ${S.lvl}.</b><br>+${5*ups} gems and a full tank of fuel.${S.lvl>=8&&lv0<8?' The auction yard will sell to you now.':''}</div>`:''}`,btns);
@@ -1439,7 +1439,7 @@ function tutTick(){const T=D.tut,c=D.bays.find(Boolean);
 function tutCoach(){let el=$('#coach');const T=D&&D.tut;const st=T&&T.on&&TUT[T.step];
  if(!st||D.mg){if(el)el.hidden=true;return}
  const tg=document.querySelector(st.sel);if(!tg){if(el)el.hidden=true;return}
- if(!el){el=document.createElement('div');el.id='coach';el.innerHTML='<div class="cring"></div><div class="cbub"><img src="art/people/rusty-happy.webp" alt=""><p></p><button class="btn ghost" data-act="tutskip">Skip lesson</button></div><i class="hand">&#128070;</i>';$('#day').appendChild(el)}
+ if(!el){el=document.createElement('div');el.id='coach';el.innerHTML='<div class="cring"></div><div class="cbub"><img src="art/people/rusty-happy.webp?v=1215" alt=""><p></p><button class="btn ghost" data-act="tutskip">Skip lesson</button></div><i class="hand">&#128070;</i>';$('#day').appendChild(el)}
  el.hidden=false;const r=tg.getBoundingClientRect(),ring=el.querySelector('.cring'),hand=el.querySelector('.hand'),bub=el.querySelector('.cbub');
  Object.assign(ring.style,{left:r.left-6+'px',top:r.top-6+'px',width:r.width+12+'px',height:r.height+12+'px'});
  Object.assign(hand.style,{left:r.left+r.width/2-18+'px',top:r.top+r.height/2+'px'});
@@ -1448,7 +1448,7 @@ function tutCoach(){let el=$('#coach');const T=D&&D.tut;const st=T&&T.on&&TUT[T.
 function tutEnd(skip){const T=D.tut;if(!T||!T.on)return;S.seen.tut1=1;save();const el=$('#coach');if(el)el.remove();
  const fin=()=>{T.on=false;D.spawnIn=1.5;D.dirty=true};
  if(skip)return fin();
- modal(`<h2>That's the job!</h2><div class="rusty"><img class="av big rface" src="art/people/rusty-wow.webp" alt="Rusty"><p>Now the real shift starts.</p></div><ul class="lsteps"><li>Every customer has a <b>patience bar</b>. Wait too long and they drive off.</li><li>Hit the <b>money goal</b> for stars: top right.</li><li>The <b>third star</b> also needs your customers served: ${custNeed()} of ${custTot()} today.</li></ul>`,[{t:'Open the doors',cls:'go2',f:fin}])}
+ modal(`<h2>That's the job!</h2><div class="rusty"><img class="av big rface" src="art/people/rusty-wow.webp?v=1215" alt="Rusty"><p>Now the real shift starts.</p></div><ul class="lsteps"><li>Every customer has a <b>patience bar</b>. Wait too long and they drive off.</li><li>Hit the <b>money goal</b> for stars: top right.</li><li>The <b>third star</b> also needs your customers served: ${custNeed()} of ${custTot()} today.</li></ul>`,[{t:'Open the doors',cls:'go2',f:fin}])}
 function live(){
  const left=Math.max(0,D.len-D.t);
  $('#hclock').style.width=(left/D.len*100)+'%';$('#clk').classList.toggle('late',left<15);
@@ -1707,8 +1707,8 @@ function sellAccept(c,o){
 }
 
 /* ---------- office ---------- */
-const GEM='<img class="ico" src="art/ui/gem.webp" width="26" height="26" alt="">';
-const FUEL='<img class="ico" src="art/ui/gas.webp" width="26" height="26" alt="">';
+const GEM='<img class="ico" src="art/ui/gem.webp?v=1215" width="26" height="26" alt="">';
+const FUEL='<img class="ico" src="art/ui/gas.webp?v=1215" width="26" height="26" alt="">';
 const mmss=ms=>{const s=Math.ceil(ms/1000);return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
 const HERO=['breeze','ridge','aurelia','vespera','monarch','summit','duchess','strada','roadstar','duchess'];
 function showHub(){musicStop(.6);D=null;closeModal();fuelTick();ensureChallenges();applyScene();show('hub');renderHub();save();
@@ -1723,7 +1723,7 @@ function dailyCheck(){
   [{t:`Claim ${DAILY[idx].t}`,cls:'pri',f:()=>{DAILY[idx].f();S.daily={last:today(),streak:cont?S.daily.streak+1:1};save();renderHub();toast(`Daily reward: ${DAILY[idx].t}`,'cash');flyReward(/gem/i.test(DAILY[idx].t)?'gem':'coin',10);introCheck()}}]);
  return true;
 }
-const RUSTY=`<img class="av big rface" src="art/rusty/items/char-rusty-head.webp?v=1213" alt="Rusty">`;
+const RUSTY=`<img class="av big rface" src="art/rusty/items/char-rusty-head.webp?v=1215" alt="Rusty">`;
 function topBar(){
  fuelTick();const pct=S.xp/xpNeed(S.lvl)*100;
  return `<div class="top"><div class="pill lvl" title="Player level"><span class="badge pop">${S.lvl}</span><span class="xp"><small>Level ${S.lvl}</small><span class="meter"><i style="width:${pct}%"></i></span></span></div>
@@ -1732,7 +1732,7 @@ function topBar(){
 }
 function reqs(i){const sh=SHOPS[i],prev=i?starCount(i-1):0;return [{ok:S.lvl>=sh.lvl,t:`Player level ${sh.lvl}`},{ok:prev>=sh.stars,t:`${sh.stars} stars at ${SHOPS[i-1]?SHOPS[i-1].n:''} (${prev})`},{ok:S.cash>=sh.cost,t:`${money(sh.cost)} cash`}]}
 function mapHTML(){
- return `<div class="maphead"><img class="mlogo" src="art/ui/logo.webp" alt=""><h1 class="pop">Body Shop Manager</h1><p>Ten shops, one trade: from Rusty's old garage to The Hall</p></div>${weekend()?'<div class="event pop">Hail weekend: more hail jobs and +50% XP</div>':''}<div class="shops">${SHOPS.map((sh,i)=>{const o=S.shops[sh.id].owned,r=reqs(i),can=r.every(x=>x.ok),prevOwned=!i||S.shops[SHOPS[i-1].id].owned;
+ return `<div class="maphead"><img class="mlogo" src="art/ui/logo.webp?v=1215" alt=""><h1 class="pop">Body Shop Manager</h1><p>Ten shops, one trade: from Rusty's old garage to The Hall</p></div>${weekend()?'<div class="event pop">Hail weekend: more hail jobs and +50% XP</div>':''}<div class="shops">${SHOPS.map((sh,i)=>{const o=S.shops[sh.id].owned,r=reqs(i),can=r.every(x=>x.ok),prevOwned=!i||S.shops[SHOPS[i-1].id].owned;
   return `<article class="shopc ${o?'own':''} ${S.cur===i?'cur':''}"><div class="shart"><img class="shimg ${sh.soon?'soon':''}" src="${SHIMG(i)}" alt="" style="${sh.tint?`filter:${sh.tint}`:''}"><span class="sign pop">${esc(sh.sign)}</span>${o?'':`<span class="lockic">${LOCK}</span>`}</div>
   <div class="shtx"><h3 class="pop"><small class="shno">${i+1}</small> ${esc(sh.n)}</h3><p class="rulechips"><span>${esc(sh.rule.dom)}</span><span>${{tips:'Tips',retainer:'Retainer, no tips',fees:'Client fees',contract:'Fleet contract',judged:'Judged',none:'No pay'}[sh.rule.econ]}</span>${sh.rule.clock==='none'?'<span>No clock</span>':sh.rule.clock==='multi'?'<span>Multi-shift</span>':''}</p><p>${esc(sh.rule.twist)}</p><p class="note">${sh.bays} bay${sh.bays>1?'s':''}${sh.max>sh.bays?`, up to ${sh.max}`:''}. ${sh.cls.map(c=>CLS[c].n).join(', ')} cars.</p>
   ${sh.soon?'<p class="soonl">Coming soon</p>':o?`<p class="stline">${STARI(1,20)} ${starCount(i)} / ${shopNLV(i)*3}</p><button class="btn pri" data-act="goshop" data-i="${i}">${S.cur===i?'Open':'Go here'}</button>`:prevOwned?`<ul class="req">${r.map(x=>`<li class="${x.ok?'ok':''}">${x.ok?'&#10003;':'&#10007;'} ${esc(x.t)}</li>`).join('')}</ul><button class="btn ${can?'go2':''}" data-act="buyshop" data-i="${i}" ${can?'':'disabled'}>Buy for ${money(sh.cost)}</button>`:'<p class="note">Buy the shop before this one first.</p>'}</div></article>`}).join('')}</div>`;
@@ -1747,7 +1747,7 @@ function pathSVG(){
   return `<g class="node ${open?'':'locked'} ${cur?'cur':''}" data-act="lvl" data-n="${n}" role="button" aria-label="Level ${n}">${cur?`<circle cx="${x}" cy="${y}" r="${r+9}" class="ring"/>`:''}<ellipse cx="${x}" cy="${y+r-2}" rx="${r}" ry="${r*.35}" fill="#0a0f28" opacity=".45"/><image href="art/ui/${pip}.webp" x="${x-r-3}" y="${y-r-3}" width="${2*r+6}" height="${2*r+6}"/>
   ${boss?`<path d="M${x-14} ${y-r+2} l4 -12 l6 7 l4 -10 l4 10 l6 -7 l4 12z" fill="#ff4b5c" stroke="#141a33" stroke-width="2.5" stroke-linejoin="round"/>`:''}
   ${open?`<text x="${x}" y="${y+(boss?9:8)}" class="nt" font-size="${boss?26:22}">${n}</text>`:''}
-  ${s||open?`<g>${[0,1,2].map(k=>`<image href="art/ui/star.webp" x="${x-25+k*17}" y="${y+r-6+(k===1?3:0)}" width="17" height="17" class="${k<s?'':'soff'}"/>`).join('')}</g>`:''}</g>`}).join('');
+  ${s||open?`<g>${[0,1,2].map(k=>`<image href="art/ui/star.webp?v=1215" x="${x-25+k*17}" y="${y+r-6+(k===1?3:0)}" width="17" height="17" class="${k<s?'':'soff'}"/>`).join('')}</g>`:''}</g>`}).join('');
  return `<svg class="path" viewBox="0 0 360 ${H}" aria-label="Level map"><path d="${d}" fill="none" stroke="#1d2029" stroke-width="40" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#c9c2b0" stroke-width="36" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#4b505d" stroke-width="30" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="3" stroke-dasharray="12 12" stroke-linejoin="round"/>${nodes}</svg>`;
 }
 function shopTab(){
@@ -1796,7 +1796,7 @@ function giftModal(){
  const btns=[];if(dailyReady())btns.push({t:'Daily reward',keep:true,inline:true,f:()=>{closeModal();dailyCheck()}});
  if(ready.length)btns.push({t:`Claim all (+${ready.length*3} gems)`,cls:'gemb',f:()=>{ready.forEach(o=>o.c.claimed=true);S.gems+=ready.length*3;save();renderHub();flyReward('gem',ready.length*3);toast(`+${ready.length*3} gems`,'cash')}});
  btns.push({t:'Later',cls:'ghost'});
- modal(`<h2>Rewards waiting</h2><div class="rusty"><img class="av big rface" src="art/people/rusty-happy.webp" alt="Rusty"><p>Free stuff, kid. Grab it!</p></div>${rows.join('')}`,btns)}
+ modal(`<h2>Rewards waiting</h2><div class="rusty"><img class="av big rface" src="art/people/rusty-happy.webp?v=1215" alt="Rusty"><p>Free stuff, kid. Grab it!</p></div>${rows.join('')}`,btns)}
 function renderHub(){
  const top=topBar();
  if(view==='map'){$('#hub').innerHTML=top+mapHTML()+footHTML();return}
@@ -1814,12 +1814,12 @@ function renderHub(){
   return `<article class="lotc"><div class="lotpic">${carSVG(c,{k:'G'})}</div><h3 class="pop">${esc(m.name)}<small>${CLS[m.cls].n}</small></h3><dl class="figs"><div><dt>Paid</dt><dd class="money">${money(c.paid)}</dd></div><div><dt>Parts spent</dt><dd class="money">${money(c.spend||0)}</dd></div><div><dt>Worth now, about</dt><dd class="money">${money(saleValue(c,true))}</dd></div></dl><div class="chips">${chipsHTML(c)}</div><div>${knownTags(c.catches)}</div><p class="note">${st}</p><div class="acts"><button class="btn" data-act="inbay" data-id="${c.id}">${c.inBay?'Pull from bay':'Put in a bay'}</button><button class="btn pri" data-act="sell" data-id="${c.id}">Get offers</button></div></article>`}).join('');
  const signBroken=si===0&&!shop().decor.sign;
  const gc=giftCount();
- $('#hub').innerHTML=`${top}<div class="htitle"><img class="tlogo" src="art/ui/title.webp" alt="Body Shop Manager"><i class="tshine"></i></div>
- <div class="front home"><img class="hbg" src="art/ui/home.webp" alt=""><span class="hsign pop ${signBroken?'broken':''}">${esc(sh.sign)}</span><button class="hback" data-act="map"><img src="art/ui/btn-back.webp" alt=""><span>All shops</span></button><div class="hero">${carSVG(hero,{k:'H',lift:true})}</div></div>
+ $('#hub').innerHTML=`${top}<div class="htitle"><img class="tlogo" src="art/ui/title.webp?v=1215" alt="Body Shop Manager"><i class="tshine"></i></div>
+ <div class="front home"><img class="hbg" src="art/ui/home.webp?v=1215" alt=""><span class="hsign pop ${signBroken?'broken':''}">${esc(sh.sign)}</span><button class="hback" data-act="map"><img src="art/ui/btn-back.webp?v=1215" alt=""><span>All shops</span></button><div class="hero">${carSVG(hero,{k:'H',lift:true})}</div></div>
  <div class="hribbon"><span class="hrn">${esc(sh.n)}</span><span class="hrs">${STARI(1,28)}<b>${starCount(si)}</b><small>/ ${shopNLV(si)*3}</small></span><span class="hrl">Next: Level ${nx}</span></div>
  ${gc?`<button class="gift" data-act="gift" aria-label="${gc} reward${gc>1?'s':''} to claim"><span class="gbox">&#127873;</span><b>${gc}</b><small>Claim</small></button>`:''}
  ${weekend()?'<div class="event pop">Hail weekend: more hail jobs and +50% XP</div>':''}
- <button class="go" data-act="next"><img class="goic" src="art/ui/btn-play.webp" alt=""><span><span class="pop">${L.boss?esc(BOSS[L.boss].n):`Play level ${nx}`}</span><small>${esc(GOALS[L.g].n(L.t[0]))} &middot; ${free?'free replay':'1 fuel'}</small></span></button>
+ <button class="go" data-act="next"><img class="goic" src="art/ui/btn-play.webp?v=1215" alt=""><span><span class="pop">${L.boss?esc(BOSS[L.boss].n):`Play level ${nx}`}</span><small>${esc(GOALS[L.g].n(L.t[0]))} &middot; ${free?'free replay':'1 fuel'}</small></span></button>
  <nav class="tiles">${tabs.map(([k,n,lk])=>{const bd=tileBadge(k);return `<button class="tile t-${k} ${lk?'lk':''}" data-act="tab" data-t="${k}" aria-pressed="${tab===k}"><span class="tic">${TICON[k]}</span><span class="tn">${n.replace(/ \(\d+\)$/,'')}</span>${lk?'<span class="tlock">&#128274;</span>':bd?`<span class="tbadge">${bd}</span>`:''}</button>`}).join('')}</nav>
  ${body}${footHTML()}`;
  rPano();
@@ -1862,7 +1862,7 @@ function fuelModal(){fuelTick();
 setInterval(()=>{if(!S||$('#hub').hidden)return;fuelTick();const n=$('#fuelN'),t=$('#fuelT');if(n){const a=`${S.fuel}/${FMAX}`;if(n.textContent!==a){n.textContent=a}t.textContent=S.fuel<FMAX?mmss(fuelLeft()):'Full'}},1000);
 
 /* ---------- actions ---------- */
-const COIN='<img class="ico" src="art/ui/coin.webp" width="28" height="28" alt="">',STAR='<img class="ico" src="art/ui/star.webp" width="28" height="28" alt="">';
+const COIN='<img class="ico" src="art/ui/coin.webp?v=1215" width="28" height="28" alt="">',STAR='<img class="ico" src="art/ui/star.webp?v=1215" width="28" height="28" alt="">';
 const lotById=id=>S.lots.find(l=>l.id===+id),carById=id=>S.garage.find(c=>c.id===+id);
 const ACT={
  music:()=>{S.nomusic=!S.nomusic;save();if(S.nomusic)musicStop(.3);renderHub()},
