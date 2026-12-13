@@ -439,8 +439,19 @@ img.av{border-radius:50%;object-fit:cover;object-position:center 18%;background:
 .shimg{position:absolute;left:50%;bottom:-6%;height:118%;transform:translateX(-50%)}
 .shart .sign{position:relative;z-index:1;align-self:start;margin-top:8px;font-size:20px}
 /* level map */
-.pathw{background:#6fae2c url(art/ui/levelmap-grid.webp?v=1216) center top/120% auto repeat-y;padding:0;max-width:560px;margin:0 auto;overflow:hidden}.pathw .path{max-width:none;width:100%}
+.pathw{background:#6fae2c url(art/ui/levelmap-grid.webp?v=1216) center top/140% auto repeat-y;padding:0;max-width:560px;margin:0 auto;overflow:hidden}.pathw .path{max-width:none;width:100%}
 .node image{pointer-events:none}.soff{filter:grayscale(1) brightness(.35)}
+/* demo Dec 13: small Rusty bubble at the top left, Rusty button, upgrade bar options */
+.rhud .rback{margin-right:0}.rrusty{width:46px;min-width:46px;padding:2px;justify-content:center;margin-right:auto}.rrusty img{width:36px;height:36px;border-radius:50%;object-fit:cover}
+.rfull .rsay{left:calc(env(safe-area-inset-left) + 166px);top:calc(env(safe-area-inset-top) + 8px);bottom:auto;max-width:min(calc(100vw - 440px),340px);padding:4px 10px 4px 4px;gap:6px;font:700 12px/1.25 system-ui,sans-serif;border-radius:14px;box-shadow:0 3px 0 var(--line);transition:opacity .5s;animation:rsayin2 .3s ease-out}
+.rfull .rsay .av{width:34px;height:34px}.rfull .rsay b{display:none}.rfull .rsay.out{opacity:0}
+@keyframes rsayin2{from{opacity:0;translate:0 -8px}}
+@media (max-width:700px){.rfull .rsay{left:calc(env(safe-area-inset-left) + 10px);top:calc(env(safe-area-inset-top) + 62px);max-width:calc(100vw - 210px)}}
+.rbar{transition:opacity .2s,translate .2s}
+.rb-slim .rbar{padding:3px 8px;border-radius:16px;gap:8px;width:min(92vw,520px);bottom:calc(env(safe-area-inset-bottom) + 6px);box-shadow:0 3px 0 var(--line)}
+.rb-slim .rbf{width:34px;height:34px;border-radius:10px;padding:2px}.rb-slim .rbt{display:flex;align-items:center;gap:8px}.rb-slim .rbt b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rb-slim .rbt p{display:none}.rb-slim .rbp{margin:0;flex:none}.rb-slim .rbp img{width:14px;height:14px}
+.rb-slim .rup{width:104px}.rb-slim .rup span{font-size:15px}.rb-slim .rinfo{width:34px;height:34px}.rb-slim .rbar.idle p{font-size:12px}
+.rb-hide.swiping .rbar{opacity:0;translate:0 30px;pointer-events:none}
 /* results */
 .rburst{position:relative;display:grid;place-items:center;min-height:110px;overflow:hidden;margin:-4px -14px 6px;border-radius:14px}
 .rburst .bst{position:absolute;width:230px;max-width:90%;left:50%;top:50%;transform:translate(-50%,-50%);animation:bspin 9s linear infinite;opacity:.95;pointer-events:none}
@@ -866,9 +877,9 @@ function rBarHTML(){
 let rSel=null;
 function rustyShopHTML(){
  const bays=UPS.find(u=>u.k==='bays'),bl=S.up.bays,bc=upCost(bays,bl),can=bc&&S.cash>=bc.cash;
- return `<div class="rfull" role="dialog" aria-label="Inside Rusty's Garage">
+ return `<div class="rfull ${['','rb-slim','rb-hide'][S.seen.rbar|0]}" role="dialog" aria-label="Inside Rusty's Garage">
  <div class="rpano" tabindex="0">${RROOMS.map(([id,src])=>`<div class="rroom" data-room="${id}" style="background-image:url('${src}')">${RNAME[id]?`<span class="rtag">${RNAME[id]}</span>`:''}${RITEMS.filter(i=>i.room===id).map(rItemHTML).join('')}</div>`).join('')}</div>
- <div class="rhud"><button class="rchip rback" data-act="rclose" aria-label="Leave the shop">&#8249; Back</button><span class="rchip">${COIN}<b>${money(S.cash)}</b></span><span class="rchip">${GEM}<b>${S.gems}</b></span></div>
+ <div class="rhud"><button class="rchip rback" data-act="rclose" aria-label="Leave the shop">&#8249; Back</button><button class="rchip rrusty" data-act="rtip" aria-label="Show Rusty's last tip"><img src="art/people/rusty-happy.webp?v=1215" alt=""></button><span class="rchip">${COIN}<b>${money(S.cash)}</b></span><span class="rchip">${GEM}<b>${S.gems}</b></span></div>
  <div class="rbayw"><button class="rchip rbay ${can?'on':''}" data-act="buy" data-k="bays" ${can?'':'disabled'}>${bc?`<img src="art/ui/pip-plus.webp?v=1215" alt="">Extra bay ${bl+1}: ${money(bc.cash)}`:'Extra bay: maxed'}</button></div>${rBarHTML()}
  </div>`}
 // Rusty's tips inside the shop: once per item on its first purchase, once when a one-time buy unlocks, and a suggestion when you walk in.
@@ -884,12 +895,12 @@ const RSAY={door:"New doors! Folks can find us now. More customers will walk in.
  baydoor:"That door rolls up quick. Hand cars back fast and keep your combo going.",wash:"Better wash gear, less grime to scrub.",
  detailcart:"A stocked cart means every car leaves shining. Shiny cars get tips.",vacuum:"This vacuum eats crumbs for breakfast.",
  grille:"That chrome grille is the prettiest thing in the shop. Customers agree."};
-let rTipT=null,rTipDone=false;
+let rTipT=null,rTipDone=false,rLast=null,rSwT=null,rNoSw=0;
 function rSay(msg,face='thinking'){
  const f=$('.rfull');if(!f)return;let b=f.querySelector('.rsay');if(b)b.remove();
  b=document.createElement('button');b.className='rsay';b.setAttribute('aria-live','polite');
  b.innerHTML=`<img class="av big rface" src="art/people/rusty-${face}.webp" alt="Rusty"><span><b>Rusty</b>${esc(msg)}</span>`;b.addEventListener('click',()=>b.remove());f.appendChild(b);
- clearTimeout(rTipT);rTipT=setTimeout(()=>b.remove(),7000);
+ rLast=[msg,face];clearTimeout(rTipT);rTipT=setTimeout(()=>{b.classList.add('out');setTimeout(()=>b.remove(),500)},4000);
 }
 function rSeen(k){if(S.seen['r:'+k])return true;S.seen['r:'+k]=1;save();return false}
 function rWalkInTip(){
@@ -1809,7 +1820,7 @@ function mapHTML(){
 }
 const LOCK='<svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3" fill="#ffc93c" stroke="#141a33" stroke-width="2.2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#141a33" stroke-width="2.6"/></svg>';
 function pathSVG(){
- const st=shop().stars,nx=nextLevel(),cols=4,dx=62,x0=87,dy=94,y0=60;
+ const st=shop().stars,nx=nextLevel(),cols=5,dx=55,x0=66,dy=94,y0=60;
  const pos=i=>{const r=Math.floor(i/cols),c=i%cols;return [x0+(r%2?cols-1-c:c)*dx,y0+r*dy]};
  const NL=shopNLV(),P=Array.from({length:NL},(_,i)=>pos(i)),d='M'+P.map(p=>p.join(' ')).join(' L'),H=y0+(Math.ceil(NL/cols)-1)*dy+70;
  const nodes=P.map(([x,y],i)=>{const n=i+1,s=st[i]||0,open=n===1||st[i-1]>0||s>0,boss=n%10===0,r=boss?30:24,cur=n===nx;
@@ -1867,7 +1878,7 @@ function giftModal(){
  if(ready.length)btns.push({t:`Claim all (+${ready.length*3} gems)`,cls:'gemb',f:()=>{ready.forEach(o=>o.c.claimed=true);S.gems+=ready.length*3;save();renderHub();flyReward('gem',ready.length*3);toast(`+${ready.length*3} gems`,'cash')}});
  btns.push({t:'Later',cls:'ghost'});
  modal(`<h2>Rewards waiting</h2><div class="rusty"><img class="av big rface" src="art/people/rusty-happy.webp?v=1215" alt="Rusty"><p>Free stuff, kid. Grab it!</p></div>${rows.join('')}`,btns)}
-function renderHub(){useArt();
+function renderHub(){useArt();rNoSw=Date.now();
  const top=topBar();
  if(view==='map'){$('#hub').innerHTML=top+mapHTML()+footHTML();return}
  const si=S.cur,sh=SHOPS[si],nx=nextLevel(),L=level(si,nx),ao=auctionOpen(),crewOk=S.shops.main.owned,free=(shop().stars[nx-1]||0)>=3;
@@ -1944,7 +1955,8 @@ function devModal(){
  <h3 class="sub">Shop</h3><div class="lessl">${shops}</div>
  <h3 class="sub">Level in ${esc(SHOPS[S.cur].n)}</h3><div class="lessl">${lv}</div><p class="note">Green means you already have a star there.</p>
  <h3 class="sub">Extras</h3><div class="lessl"><button class="lchip" style="background:#fff" data-act="devcash">+ $50,000</button><button class="lchip" style="background:#fff" data-act="devgems">+ 50 gems</button><button class="lchip" style="background:#fff" data-act="devfuel">Fill fuel</button></div>
- ${hasRooms()?`<h3 class="sub">Shop items in ${esc(SHOPS[S.cur].n)}</h3><div class="lessl">${[1,2,3].map(n=>`<button class="lchip" style="background:#fff" data-act="devitems" data-n="${n}">All level ${n}</button>`).join('')}</div><p class="note">Level 1 also takes away the one-time buys; 2 and 3 own them.</p>`:''}`,[{t:'Close',cls:'ghost'}]);
+ ${hasRooms()?`<h3 class="sub">Shop items in ${esc(SHOPS[S.cur].n)}</h3><div class="lessl">${[1,2,3].map(n=>`<button class="lchip" style="background:#fff" data-act="devitems" data-n="${n}">All level ${n}</button>`).join('')}</div><p class="note">Level 1 also takes away the one-time buys; 2 and 3 own them.</p>`:''}
+ <h3 class="sub">Upgrade bar in the shop view</h3><div class="lessl">${['Normal','Slim','Hide while swiping'].map((t,n)=>`<button class="lchip" style="background:${(S.seen.rbar|0)===n?'var(--yel)':'#fff'}" data-act="devbar" data-n="${n}">${t}</button>`).join('')}</div>`,[{t:'Close',cls:'ghost'}]);
 }
 const ACT={
  dev:()=>devModal(),
@@ -1975,6 +1987,8 @@ const ACT={
  rup:()=>{if(rSel)rBuy(rSel)},
  rinfo:()=>{if(rSel)rItemOpen(rSel)},
  rwalk:()=>{RVS=S.cur;renderHub()},
+ rtip:()=>{const t=rLast||["Tap anything in the shop to see its level and upgrade it.",'happy'];rSay(t[0],t[1])},
+ devbar:el=>{S.seen.rbar=+el.dataset.n;save();renderHub();devModal()},
  rclose:()=>{rSel=null;if(RVS===S.cur&&!isRusty())RVS=-1;else tab='lv';rX=null;rTipDone=false;clearTimeout(rTipT);renderHub()},
  decor:el=>{const d=DECOR.find(x=>x.k===el.dataset.k),c=decorCost(d);if(shop().decor[d.k]||S.cash<c)return;S.cash-=c;shop().decor[d.k]=1;applyScene();save();renderHub();toast(`${d.n}: done`,'cash')},
  claim:el=>{const c=S.ch.list[+el.dataset.i];if(!c||c.claimed||c.p<CH[c.id].goal)return;c.claimed=true;S.gems+=3;const r=el.getBoundingClientRect();save();renderHub();flyReward('gem',6,{x:r.left+r.width/2,y:r.top+r.height/2});toast('+3 gems','cash')},
@@ -2000,6 +2014,7 @@ const SFXACT={tab:'ui-tab',rclose:'ui-back',map:'ui-back',ritem:'',rup:'',lot:''
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el||el.disabled)return;const a=el.dataset.act,sn=a in SFXACT?SFXACT[a]:'ui-tap';if(sn)sfx(sn,.8);const f=ACT[a];if(f)f(el,e)});
 
 /* ---------- boot ---------- */
+document.addEventListener('scroll',e=>{const t=e.target;if(!t.classList||!t.classList.contains('rpano')||Date.now()-rNoSw<450)return;const f=t.closest('.rfull');if(!f)return;f.classList.add('swiping');clearTimeout(rSwT);rSwT=setTimeout(()=>f.classList.remove('swiping'),450)},true);
 const boot=d=>{
  S=(d&&d.v?migrate(d):null)||load()||fresh();SHOPS.forEach(x=>{if(!S.shops[x.id])S.shops[x.id]=newShop(0);if(!S.shops[x.id].items)S.shops[x.id].items={}});if(!SHOPS[S.cur])S.cur=0;wire();
  S.garage.forEach(c=>{c.mg=false;c.jobs.forEach(j=>{j.tech=null;if(j.eta>0){j.eta=0;j.done=true;j.q=j.amq||.82}})});
