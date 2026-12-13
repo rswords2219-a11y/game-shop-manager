@@ -95,6 +95,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .bay.ready .st{color:var(--grn)}
 .bay.flip .who{color:var(--yel)}
 .enter{animation:roll .7s cubic-bezier(.2,.8,.2,1)}
+#mg .stage{transition:filter .25s} #mg.dim .stage{filter:brightness(.3)}
+.pacts.wtools{display:flex;flex-direction:row;gap:8px;justify-content:center;margin-top:8px} .wtools .btn{flex:1;min-height:44px} .btn.nudge{animation:nudge .45s}
 .dropin{animation:dropin .35s cubic-bezier(.2,1.4,.4,1)} @keyframes dropin{from{transform:translateY(-14px) scale(1.12)}}
 #lot .cust{touch-action:none;cursor:grab}
 .cust.nudge{animation:nudge .45s} @keyframes nudge{25%{transform:translateY(8px)}55%{transform:translateY(-3px)}}
@@ -805,7 +807,7 @@ function askName(then,again){
  setTimeout(()=>{const i=$('#pname');if(i&&!again)i.focus()},150)}
 
 
-const UNLOCK=[[[1,['body','detail']],[3,['paint']],[5,['sand']]],[[1,['parts']],[4,['glass']],[8,['frame']]],[],[]];
+const UNLOCK=[[[1,['body','detail']],[3,['paint']],[5,['sand']],[11,['parts']]],[[1,['parts']],[4,['glass']],[8,['frame']]],[],[]];
 const POOL={body:['paint','sand','detail']};
 const TYPES={reg:{drain:1,pay:1},teen:{drain:1.6,pay:1.1,tag:'In a hurry'},ins:{drain:.6,pay:.85,tag:'Insurance'},vip:{drain:1.3,pay:2.5,tag:'VIP'}};
 const BOSSX={
@@ -952,9 +954,12 @@ function rBuy(id){
  else if(rLv(id)===3&&!rSeen('max-'+id))setTimeout(()=>rSay(`The ${RIT[id].name.toLowerCase()} is top of the line now. Nice work.`,'wow'),500)}
 const TIPS={
  '0-1':'Drag a car from the lot into the bay, then tap the bay to work it. Park it square in the box for a happier customer.',
- '0-3':'Paint time. Compare each swatch with the factory side. If none is dead-on, pay for the blend.',
+ '0-3':'Paint time. Compare each swatch with the factory side and pick the closest one.',
  '0-5':'Scratches need sanding before paint. Rub them flat.',
- '0-6':'Customers in a hurry run out of patience fast. Get to them first.',
+ '0-9':'Customers in a hurry run out of patience fast. Get to them first.',
+ '0-11':'The floor jack is in. Bumper jobs start today.',
+ '0-20':'Fleet Day. The whole fleet is due back by closing. Keep the bay turning.',
+ '0-30':'Car Show. Every move you know, and the judges only care about clean work.',
  '0-10':'Hail storm! Dents on every car. Keep moving and do not let the lot fill up.',
  '1-1':'Main Street: two bays, bumpers and walk-ins. OEM fits perfectly, aftermarket saves cash. You can hire techs now.',
  '1-4':'Windshields now. Drag the glass until it lines up with the frame.',
@@ -1085,7 +1090,7 @@ function level(si,n){
  const len=boss==='show'?80:Math.round(75+Math.min(40,n*1.4));
  const spawn=Math.max(3.6,8.6-n*.1-si*.4)*(boss==='hail'||boss==='fleet'?.7:1);
  const drain=1+n*.012+si*.04;
- const types=SHOPS[si].id==='body'?['reg']:si>=1&&n>=8||si>=2?['reg','reg','reg','ins','teen']:(n>=6||si>0)?['reg','reg','reg','teen']:['reg'];
+ const types=SHOPS[si].id==='body'?['reg']:si>=1&&n>=8||si>=2?['reg','reg','reg','ins','teen']:(n>=9||si>0)?['reg','reg','reg','teen']:['reg'];
  const g=boss==='fleet'?'cars':boss?'earn':goalType(si,n,jobs);
  const cm=avg(sh.cls.map(c=>CLS[c].m))*sh.pay*(boss==='show'?1.5:1);
  const avgJ=avg(tks.map(t=>t.j.length)),avgPay=avg(tks.map(t=>t.j.reduce((s,k)=>s+JOBS[k].labor+(JOBS[k].part||0)*.4,0)))*cm;
@@ -1194,16 +1199,17 @@ const LESSON={
  frame:{n:'Pull the frame',g:'hold',s:['Press and hold to pull the chain.','Watch the gauge climb.','Let go when it reaches the green zone. Too far and it slips.']},
  wiring:{n:'Chase the shorts',g:'tap',s:['Look for the sparks on the wiring.','Tap each spark to fix that short.','Find them all before time runs out.']}};
 function lessonCard(k,i,tot){const L=LESSON[k];return `<h2>${tot>1?`New repair ${i+1} of ${tot}`:'New repair'}</h2><div class="lesson"><span class="lchip" style="background:${JOBS[k].c}">${esc(JOBS[k].s)}</span><b>${esc(L.n)}</b><span class="lgest g-${L.g}"><i class="hand">&#128070;</i></span></div><ol class="lsteps">${L.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><div class="rusty"><img class="av big rface" src="art/people/rusty-thinking.webp?v=1215" alt="Rusty"><p>Your first one is practice: the clock waits until you touch the car.</p></div>`}
+const LP0=LESSON.parts.s,LP1=['Drag the new bumper up to the dashed outline and let go.','Hold a bolt and watch the torque gauge climb.','Let go in the green. Too far strips the bolt.'],LD0=LESSON.detail.s,LD1=['Tap Soap and scrub every patch.','Tap Rinse and wash the foam away.','Tap Dry and wipe up the water. Wrong order costs quality.'];
 function lessonsThen(keys,then){if(!keys.length)return then();const tot=keys.length;let i=0;
  const nx=()=>{if(i>=tot)return then();const k=keys[i];S.learned[k]=1;save();modal(lessonCard(k,i,tot),[{t:i<tot-1?'Next':'Got it',cls:'pri',f:()=>{i++;setTimeout(nx,0)}}]);sfx('shop-select')};nx()}
 function ensureLearn(){if(S.learned)return;S.learned={};S.practiced={};
  if(S.stats&&S.stats.shifts>0){S.seen.tut1=1;SHOPS.forEach((sh,i)=>{const o=S.shops[sh.id];if(!o||!o.owned)return;for(let n=1;n<Math.max(2,nextLevel(i));n++)jobsFor(i,n).forEach(k=>{S.learned[k]=1;S.practiced[k]=1})})}}
 const SP={
- biker:{n:'Bikers',at:[0,12],pics:['biker-1','biker-2'],cars:['thunder','blade'],tag:'Biker',drain:1,pay:.8,small:1,
+ biker:{n:'Bikers',at:[0,13],pics:['biker-1','biker-2'],cars:['thunder','blade'],tag:'Biker',drain:1,pay:.8,small:1,
   d:'Bikers bring quick, small jobs. Get them in and out fast.'},
  rideshare:{n:'Rideshare driver',at:[0,18],pics:['rideshare'],cars:['breeze','pip'],tag:'Rideshare',drain:1.5,pay:1.1,
   d:'Every minute off the road costs them fares. Serve them fast and they tip big.'},
- grandpa:{n:'Classic collector',at:[0,24],pics:['grandpa'],cars:['roadstar','duchess'],tag:'Collector',drain:.5,pay:1.3,picky:1,
+ grandpa:{n:'Classic collector',at:[0,27],pics:['grandpa'],cars:['roadstar','duchess'],tag:'Collector',drain:.5,pay:1.3,picky:1,
   d:'Patient as a saint, but only tips for spotless work.'},
  mom:{n:'Busy mom',at:[1,3],pics:['mom'],cars:['shuttle'],tag:'Busy mom',drain:1.4,pay:1.1,detail:1,
   d:'The kids are restless, so she has less patience. A clean interior earns a big tip.'},
@@ -1299,7 +1305,16 @@ function teardown(c){
  sortJobs(c);return out;
 }
 /* DEMO ladder, Rusty's levels 1-10: a short card from Rusty the first time each new thing arrives */
-const NEWAT={2:['Dents move around','From now on a dent can be anywhere on the panel, and the green ring changes size. Look before you pull.'],4:['Two dings','Some cars have two dings now. Pull them one after the other.'],7:['New dent: the crease','A crease is a long line. Put your finger on the yellow dot and trace it to the other end.'],8:['Perfect streaks pay','Perfect repairs in a row now add up to 30% to your pay. One Good or Rough job resets the streak.'],9:['New dent: the cave-in','Hold your finger on a big dent and let go when the white ring lands on the green. It takes two pops.']};
+const NEWAT={2:['Dents move around','From now on a dent can be anywhere on the panel, and the green ring changes size. Look before you pull.'],4:['Two dings','Some cars have two dings now. Pull them one after the other.'],7:['New dent: the crease','A crease is a long line. Put your finger on the yellow dot and trace it to the other end.'],
+ 9:['In a hurry, and perfect streaks','Some customers are in a hurry now. Their patience bar drops fast, so get to them first. And Perfect repairs in a row add up to 30% to your pay. One Good or Rough job resets the streak.'],
+ 11:['The floor jack: bumper jobs','Bumpers come off and go back on now. Drag the new bumper up to the dashed outline, then hold each bolt and let go when the gauge is in the green.'],
+ 15:['Sanding grits','Pick your paper before you sand. Coarse is fast but the green is small and it burns through easily. Fine is slow and safe.'],
+ 17:['Rush hour','Sometimes two customers pull in together now. Choose who goes in the bay first.'],
+ 19:['Hidden damage, and a proper wash','Sometimes you find more damage under a panel. You decide: call the customer, fix it free, or leave it. And the wash now goes in order: soap, rinse, dry.'],
+ 21:['New dent: the cave-in','Hold your finger on a big dent and let go when the white ring lands on the green. It takes two pops. And from here on, three stars means serving every customer.'],
+ 23:['Level 3 tools','A level 3 tool chest makes every green zone wider. If the moves feel tight, upgrade your tools in the shop.'],
+ 25:['Blend or not','After you pick a paint color you can now pay to blend it into the next panel. A blend hides a near miss. A perfect match does not need it.'],
+ 29:['Power flicker','The old wiring is acting up. The lights dim for a second now and then, and the greens are harder to see. Wait it out or trust your hands.']};
 function whatsNew(si,n){const w=NEWAT[n];if(si!==0||!w||(S.seen||{})['nw:'+n])return;const go=()=>{if(!D||D.over||D.n!==n)return;if(modalOpen()||D.mg)return setTimeout(go,500);S.seen['nw:'+n]=1;save();modal(`<h2>${w[0]}</h2><div class="rusty"><img class="av big rface" src="art/people/rusty-happy.webp?v=1215" alt="Rusty"><p>${w[1]}</p></div>`,[{t:'Got it',cls:'pri'}])};setTimeout(go,700)}
 function catchHTML(list,seized){return list.map(x=>`<div class="catch"><b>${esc(CATCH[x.k].n)}${x.surprise?' (surprise)':''}</b><br>${esc(CATCH[x.k].d)}</div>`).join('')}
 function startShift(n,bo={}){
@@ -1325,7 +1340,7 @@ function startShift(n,bo={}){
 function tick(dt){
  if(D.tut&&D.tut.on){tutTick();return}
  D.t+=dt;const L=D.L;
- if(D.t<D.len-10&&(D.total||0)<L.custN){D.spawnIn-=dt;if(D.spawnIn<=0){if(D.lot.length<4){D.lot.push(spawnCustomer());D.dirty=true;sfx('cust-arrive',.6)}D.spawnIn=L.spawn*spawnMul()+R(0,2.5)}}
+ if(D.t<D.len-10&&(D.total||0)<L.custN){D.spawnIn-=dt;if(D.spawnIn<=0){if(D.lot.length<4){D.lot.push(spawnCustomer());if(L.si===0&&L.n>=17&&!L.boss&&D.lot.length<4&&(D.total||0)<L.custN&&Math.random()<.35){D.lot.push(spawnCustomer());toast('Rush hour: two at once')}D.dirty=true;sfx('cust-arrive',.6)}D.spawnIn=L.spawn*spawnMul()+R(0,2.5)}}
  {const clear=D.t>3&&!D.lot.length&&!D.bays.some(c=>c&&c.cust)&&!D.queue.length&&!D.mg&&!modalOpen()&&!(D.vipDue||(!D.vipSpawned&&D.t<=12));
   if(clear){const allIn=(D.total||0)>=L.custN&&!D.vipDue,closing=D.t>=D.len-10;
    if(allIn||closing){D.early=Math.max(0,Math.round(D.len-D.t));toast(D.done?'Last customer served. Closing up early!':'No more customers today.','cash');D.t=D.len;endShift();return}
@@ -1359,12 +1374,12 @@ function walkout(c){
  D.walk++;sfx('cust-walkout');if(c.type==='vip')D.vipLost=true;toast(`${c.name} got tired of waiting and left`,'bad');D.dirty=true;
 }
 function afterJob(c,j){
- if(c.cust&&!c.sup&&!isDone(c)&&Math.random()<.16&&D.t<D.len-15){c.sup=true;D.queue.push(()=>supplement(c))}
+ if(c.cust&&!c.sup&&!isDone(c)&&(D.L.si>0||D.n>=19)&&Math.random()<(D.L.si>0?.16:.22)&&D.t<D.len-15){c.sup=true;D.queue.push(()=>supplement(c))}
  flushPending();
 }
 function flushPending(){if(!D||D.over)return;if(!modalOpen()&&!D.mg&&D.queue.length)D.queue.shift()()}
 function supplement(c){
- const opts=SUPS.filter(s=>!c.jobs.some(j=>j.k===s.k&&!j.done));
+ const opts=SUPS.filter(s=>D.L.jobs.has(s.k)&&!c.jobs.some(j=>j.k===s.k&&!j.done));
  if(!opts.length||!D.bays.includes(c))return flushPending();
  const s=pick(opts),add=r5((JOBS[s.k].labor+(JOBS[s.k].part||0))*clsM(c));
  const ins=()=>{const i=c.jobs.findIndex(j=>!j.done);c.jobs.splice(i<0?c.jobs.length:i,0,{k:s.k,done:false,q:0});D.dirty=true};
@@ -1399,7 +1414,7 @@ function finishJob(c,j,q){
  toast(q>=.95?'Perfect':q>=.85?'Clean work':q>=.7?'It will buff out':'Rough job',q>=.7?'cash':'bad');
  if(c.cust&&q<.7){c.pat=Math.max(.05,c.pat-.12);sfx('mood-angry',.7,.25);setTimeout(()=>toast(`${c.name} saw that. Patience drops`,'bad'),500)}
  else if(c.cust&&q>=.95)c.pat=Math.min(1,c.pat+.04);
- D.pstreak=(D.L.si>0||D.n>=8)&&q>=.95?(D.pstreak||0)+1:0;if(D.pstreak>=2){sfx('combo',.7,.2);setTimeout(()=>toast(`Perfect streak x${D.pstreak}: +${Math.min(30,D.pstreak*5)}% pay on the next car out`,'cash'),350)}
+ D.pstreak=(D.L.si>0||D.n>=9)&&q>=.95?(D.pstreak||0)+1:0;if(D.pstreak>=2){sfx('combo',.7,.2);setTimeout(()=>toast(`Perfect streak x${D.pstreak}: +${Math.min(30,D.pstreak*5)}% pay on the next car out`,'cash'),350)}
  afterJob(c,j);
 }
 function tapLot(id,bay,clean){
@@ -1552,6 +1567,7 @@ function startMG(c,j){
   close:()=>{if(fin)return;fin=true;clearInterval(iv);cl.forEach(f=>f());ov.hidden=true;ov.innerHTML='';c.mg=false;if(D){D.mg=null;D.dirty=true;setTimeout(flushPending,0)}},
   done:q=>{if(fin)return;if(LESSON[j.k]){S.practiced[j.k]=1;save()}x.close();finishJob(c,j,q)},quit:()=>x.close()};
  const iv=setInterval(()=>{if(modalOpen())return;const tEl=$('#mgt');if(!tEl)return;if(wait){t0=performance.now();tEl.textContent='Practice: no clock';return}if(lim){const r=lim-x.el();tEl.textContent=r>0?`${Math.ceil(r)} s`:'';if(r<=0){toast('Rushed it','bad');x.done(.55)}}else tEl.textContent=''},100);
+ if(D.L.si===0&&D.n===29){const fi=setInterval(()=>{if(modalOpen())return;ov.classList.add('dim');setTimeout(()=>ov.classList.remove('dim'),1500)},5200);cl.push(()=>{clearInterval(fi);ov.classList.remove('dim')})}
  D.mg=x;(G[j.k]||G.parts)(x);
  if(wait){const st=$('#stage'),gh=document.createElement('div');gh.className='mghost g-'+LESSON[j.k].g;gh.innerHTML='<i class="hand">&#128070;</i>';st.appendChild(gh);
   const go=()=>{if(!wait)return;wait=false;t0=performance.now();gh.remove();st.removeEventListener('pointerdown',go,true)};st.addEventListener('pointerdown',go,true);cl.push(()=>st.removeEventListener('pointerdown',go,true))}
@@ -1566,13 +1582,13 @@ function firstMove(x,k){if(!S.seen)S.seen={};if(S.seen['mv:'+k])return false;S.s
 const DG=`<radialGradient id="dg"><stop offset="0" stop-color="#000" stop-opacity=".62"/><stop offset=".7" stop-color="#000" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>`;
 G.body=x=>{
  const hail=/hail/.test(x.car.issue||''),n=D?D.n:1,si=D&&D.L?D.L.si:0;
- const ok=['ding'];if(si>0||n>=7)ok.push('crease');if(si>0||n>=9)ok.push('cave');
+ const ok=['ding'];if(si>0||n>=7)ok.push('crease');if(si>0||n>=21)ok.push('cave');
  const type=hail?'hail':(ok.find(t=>!(S.seen||{})['mv:'+t])||pick(ok));
  ({ding:dentDing,hail:dentDing,crease:dentCrease,cave:dentCave})[type](x,type==='hail');
 };
 /* Ding (and hail): drag out from the dent and let go right on the green ring. */
 function dentDing(x,hail){
- const first=!hail&&D&&D.n===1&&D.L&&D.L.si===0,cnt=hail?3:(D&&(D.n>=4||D.L.si>0)&&Math.random()<.4?2:1),gw=(hail?6:7)+tl()*2;
+ const first=!hail&&D&&D.n===1&&D.L&&D.L.si===0,cnt=hail?3:(D&&(D.n>=4||D.L.si>0)&&Math.random()<.4?2:1),gw=((hail?6:7)+tl()*2)*(isBike(x.car)?.8:1);
  const slots=first?[[150,116]]:hail?[[92,98],[156,140],[214,94]]:cnt===2?[[104,R(98,138)],[198,R(98,138)]]:[[R(108,192),R(102,132)]];
  const ds=slots.map(([cx,cy])=>first?{cx,cy,T:50,r:24}:{cx:cx+R(-8,8),cy:cy+R(-5,5),T:hail?R(30,38):R(42,56),r:hail?14:24});
  firstMove(x,hail?'hail':'ding');
@@ -1620,8 +1636,14 @@ function dentCave(x){
 }
 /* Sanding: rub until the needle is in the green, then lift. Too far burns through. */
 G.sand=x=>{
+ if(!(D&&(D.L.si>0||D.n>=15)))return sandRun(x,{});
+ x.noLimit();x.tip('Pick your paper. Coarse is fast but burns through easily. Fine is slow and safe.');
+ x.stage.innerHTML=`<div class="pick"><button class="opt" data-g="c"><b>Coarse</b><small>Fast. Small green, easy to burn through.</small></button><button class="opt" data-g="f"><b>Fine</b><small>Slow. Big green, hard to burn through.</small></button></div>`;
+ x.stage.querySelectorAll('button.opt').forEach(b=>b.addEventListener('click',()=>{const c=b.dataset.g==='c';x.timeLimit(13);sandRun(x,c?{full:330,gw:.75}:{full:780,gw:1.35})}));
+};
+function sandRun(x,o){
  firstMove(x,'sand2');
- const px=R(112,188),py=R(104,132),gc=R(.6,.76),gw=.055+tl()*.02,ext=.09,FULL=560,MX=40,MW=220;let p=0,last=null,over=false;
+ const px=R(112,188),py=R(104,132),gc=R(.6,.76),gw=(.055+tl()*.02)*(o.gw||1),ext=.09,FULL=o.full||560,MX=40,MW=220;let p=0,last=null,over=false;
  x.tip('Rub across the scratches. Lift your finger when the needle is in the green. Go too far and you burn through.');
  const zx=v=>MX+MW*clamp(v,0,1);
  const svg=stageSVG(x,PANEL+`<g transform="translate(${px-150} ${py-117})"><rect id="pr" x="70" y="84" width="160" height="66" rx="14" fill="#a3a9b0" opacity="0"/><rect id="bn" x="104" y="98" width="92" height="38" rx="12" fill="#5b3a2a" opacity="0"/><g id="sc" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M80 100 l30 10 l24 -8 l34 12 l30 -9"/><path d="M92 124 l40 8 l28 -6 l40 6"/><path d="M110 140 l50 6"/></g></g><rect x="${MX}" y="200" width="${MW}" height="12" rx="6" fill="#0e1430" stroke="#15171b" stroke-width="2"/><rect x="${zx(gc-gw-ext)}" y="201" width="${zx(gc+gw+ext)-zx(gc-gw-ext)}" height="10" fill="#ffc21a"/><rect x="${zx(gc-gw)}" y="201" width="${zx(gc+gw)-zx(gc-gw)}" height="10" fill="#3ddc84"/><rect x="${zx(.93)}" y="201" width="${zx(1)-zx(.93)-1}" height="10" fill="#ff5a6a"/><rect id="nd" x="${MX-2}" y="196" width="5" height="20" rx="2" fill="#fff" stroke="#15171b" stroke-width="1.5"/><rect id="pad" x="-26" y="-14" width="52" height="28" rx="8" fill="#ffc21a" stroke="#15171b" stroke-width="3" opacity="0"/>`,pgrad(x.car.color));
@@ -1631,7 +1653,7 @@ G.sand=x=>{
  drag(svg,{down:p0=>{if(over)return;last=p0;at(pad,{opacity:1,transform:`translate(${p0.x} ${p0.y})`})},
   move:m=>{if(!last||over)return;at(pad,{transform:`translate(${m.x} ${m.y})`});const dx=Math.abs(m.x-last.x);last=m;if(Math.abs(m.x-px)<100&&Math.abs(m.y-py)<52){p+=dx/FULL;upd()}},
   up:()=>{if(over)return;last=null;at(pad,{opacity:0});if(p<gc-gw-ext)return x.tip(p<.15?'Rub back and forth across the scratches.':'Not there yet. Keep sanding to the green.');const e=Math.abs(p-gc);fin(e<=gw?'p':e<=gw+ext?'g':'r')}});
-};
+}
 const mixC=(a,b,t)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),A=p(a),B=p(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')};
 const paintCode=()=>`${pick(['QQ','PY','RR','KX','ZZ','G','B'])}${RI(10,99)}`;
 function shadeVariant(col,err,used){
@@ -1678,7 +1700,7 @@ ${FI?`<mask id="${fmId}" maskUnits="userSpaceOnUse" x="0" y="0" width="300" heig
  x.stage.querySelectorAll('.swb').forEach(b=>b.addEventListener('click',()=>{if(ph!=='pick')return;sel=sw[+b.dataset.i];rp.setAttribute('fill',sel.c);x.stage.querySelectorAll('.swb').forEach(o=>o.setAttribute('aria-pressed',o===b));const u=x.stage.querySelector('#puse');u.disabled=false;u.textContent=`Mix ${sel.code}`;u.scrollIntoView({block:'nearest',behavior:'smooth'})}));
  const startSpray=()=>{ph='spray';x.timeLimit(10+sprayExtra());rp.setAttribute('fill','url(#prim)');svg.querySelector('#bg2').setAttribute('stop-color',sel.c);at(gun,{fill:sel.c});pa.innerHTML='';x.stage.querySelector('#sw').hidden=true;svg.scrollIntoView({block:'nearest',behavior:'smooth'});
   x.tip(blend?'Hold and sweep over the new panel. The blend will feather it into the old paint.':'Hold and sweep over the new panel.')};
- x.stage.querySelector('#puse').addEventListener('click',()=>{if(!sel)return;ph='blend';
+ x.stage.querySelector('#puse').addEventListener('click',()=>{if(!sel)return;if(D&&D.L.si===0&&D.n<25){blend=false;return startSpray()}ph='blend';
   x.tip('Blend it? Blending feathers the new paint into the next panels so small differences disappear. A perfect match does not need it.');
   x.stage.querySelector('#sw').hidden=true;pa.innerHTML=`<button class="btn pri" id="pb1">Blend into the next panels (${money(cost)})</button><button class="btn" id="pb0">No blend</button>`;pa.scrollIntoView({block:'nearest',behavior:'smooth'});
   pa.querySelector('#pb1').addEventListener('click',()=>{blend=true;spend(x.car,cost,'Blend materials');startSpray()});
@@ -1692,7 +1714,26 @@ ${FI?`<mask id="${fmId}" maskUnits="userSpaceOnUse" x="0" y="0" width="300" heig
    setTimeout(()=>x.done(m*tq(x.el(),9)),700)}};
  drag(svg,{down:p=>{if(ph==='tape')x.tape(p);if(ph==='spray')spray(p)},move:p=>{if(ph==='tape')x.tape(p);if(ph==='spray')spray(p)},up:()=>at(gun,{opacity:0})});
 };
+function bumperFit(x){
+ const cost=r5(JOBS.parts.part*clsM(x.car)*.5);spend(x.car,cost,'Bumper cover');x.timeLimit(18);firstMove(x,'bumper');
+ x.tip('Drag the new bumper up to the dashed outline and let go.');
+ const TX=150,TY=96,B=[[92,96],[150,96],[208,96]],gc=.78,gw=.075+tl()*.02,ext=.1,MX=40,MW=220,zx=v=>MX+MW*clamp(v,0,1);
+ let bx=150+R(-60,60),by=168,ph=0,grab=null,a=0,v=0,hold=false,raf=0,over=false;const ks=[];
+ const svg=stageSVG(x,`<rect x="34" y="40" width="232" height="34" rx="10" fill="#2a2e3d" stroke="#15171b" stroke-width="3"/><rect id="tg" x="${TX-104}" y="${TY-20}" width="208" height="40" rx="16" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="8 6" opacity=".8"/><g id="bm"><rect x="-104" y="-20" width="208" height="40" rx="16" fill="${x.car.color||'#c3cad4'}" stroke="#15171b" stroke-width="3"/><path d="M-84 -6 H84" stroke="#fff" stroke-opacity=".4" stroke-width="5" stroke-linecap="round"/></g><g id="bo" opacity="0">${B.map(([p,q],i)=>`<g data-b="${i}"><circle cx="${p}" cy="${q}" r="14" fill="#8a93a6" stroke="#15171b" stroke-width="3"/><path d="M${p-6} ${q} H${p+6} M${p} ${q-6} V${q+6}" stroke="#15171b" stroke-width="3"/></g>`).join('')}</g><g id="ga" opacity="0"><rect x="${MX}" y="200" width="${MW}" height="12" rx="6" fill="#0e1430" stroke="#15171b" stroke-width="2"/><rect x="${zx(gc-gw-ext)}" y="201" width="${zx(gc+gw+ext)-zx(gc-gw-ext)}" height="10" fill="#ffc21a"/><rect x="${zx(gc-gw)}" y="201" width="${zx(gc+gw)-zx(gc-gw)}" height="10" fill="#3ddc84"/><rect x="${zx(.95)}" y="201" width="${zx(1)-zx(.95)-1}" height="10" fill="#ff5a6a"/><rect id="nd" x="${MX-2}" y="196" width="5" height="20" rx="2" fill="#fff" stroke="#15171b" stroke-width="1.5"/></g>`);
+ const q=id=>svg.querySelector('#'+id),bm=q('bm'),put=()=>at(bm,{transform:`translate(${bx} ${by})`});put();
+ const lit=()=>B.forEach((_,i)=>at(svg.querySelector(`[data-b="${i}"] circle`),{fill:i<a?'#3ddc84':i===a?'#ffc21a':'#8a93a6'}));
+ const bolt=k=>{ks.push(k);stamp(svg,k,B[a][0],B[a][1]-24);a++;v=0;at(q('nd'),{x:zx(0)-2});x.prog(.34+a/3*.66);if(a>=3){over=true;return gradeEnd(x,ks)}lit();x.tip(k==='p'?'Tight. Next bolt.':k==='g'?'Close. Let go in the green.':'Off. Let go in the green.')};
+ let lt=0;const loop=ts=>{if(!hold||over)return;v+=lt?Math.min(.05,(ts-lt)/1000*.72):0;lt=ts;at(q('nd'),{x:zx(v)-2});if(v>=1){hold=false;x.tip('Stripped it. Let go sooner.');return bolt('r')}raf=requestAnimationFrame(loop)};
+ x.cleanup(()=>cancelAnimationFrame(raf));
+ drag(svg,{down:p=>{if(over)return;if(ph===0){grab=Math.abs(p.x-bx)<112&&Math.abs(p.y-by)<34?{dx:p.x-bx,dy:p.y-by}:null;if(!grab)x.tip('Put your finger on the bumper.')}
+   else{const [cx,cy]=B[a];if(Math.hypot(p.x-cx,p.y-cy)<30){hold=true;v=0;lt=0;raf=requestAnimationFrame(loop)}else x.tip('Hold the yellow bolt.')}},
+  move:p=>{if(ph===0&&grab){bx=clamp(p.x-grab.dx,60,240);by=clamp(p.y-grab.dy,70,190);put()}},
+  up:()=>{if(over)return;if(ph===0){if(!grab)return;grab=null;const d=Math.hypot(bx-TX,by-TY);if(d>34)return x.tip('Bring it all the way up to the dashed outline.');
+    const k=band(d,5+tl()*2,9);ks.push(k);stamp(svg,k,TX,TY-30);bx=TX;by=TY;put();ph=1;at(q('tg'),{opacity:0});at(q('bo'),{opacity:1});at(q('ga'),{opacity:1});lit();x.prog(.34);x.tip('Now hold each bolt and let go when the gauge is in the green.');return}
+   if(!hold)return;hold=false;cancelAnimationFrame(raf);if(v<gc-gw-ext-.12){v=0;at(q('nd'),{x:zx(0)-2});return x.tip('Too loose. Hold it until the gauge reaches the green.')}const e=Math.abs(v-gc);bolt(e<=gw?'p':e<=gw+ext?'g':'r')}});
+}
 G.parts=x=>{
+ if(D&&D.L.si===0&&x.job.k==='parts')return bumperFit(x);
  const j=x.job,J=JOBS[j.k],base=J.part*clsM(x.car),oem=r5(base*.7),am=r5(base*.35);x.noLimit();
  x.tip(`Order the ${J.pn.toLowerCase()}. OEM fits perfectly; aftermarket is cheaper but customers notice.`);
  x.stage.innerHTML=`<div class="pick"><button class="opt" data-p="oem"><b>OEM</b><span class="money">${money(oem)}</span><small>Factory fit, in stock</small></button>${J.oem?`<div class="opt off"><b>Aftermarket</b><small>Not sold for this part</small></div>`:`<button class="opt" data-p="am"><b>Aftermarket</b><span class="money">${money(am)}</span><small>${S.up.shelf?'On your shelf.':'On a truck, 8 s.'} Looser fit.</small></button>`}</div>`;
@@ -1726,7 +1767,21 @@ G.frame=x=>{
   if(v>=z0&&v<=z1){n++;x.prog(n/need);x.tip(n>=need?'Back in spec.':`Good pull. ${need-n} to go.`);if(n>=need)x.done(clamp(1-miss*.12,.6,1)*tq(x.el(),6))}
   else if(v<z0)x.tip('Not enough. Hold a little longer.');else{miss++;x.tip('Too far. Release sooner.')}v=0}});
 };
+function washOrder(x){
+ x.timeLimit(20);firstMove(x,'wash3');
+ const n=Math.max(3,5-tl()),bl=Array.from({length:n},()=>({x:R(60,240),y:R(66,150),r:R(15,22),hp:1})),COL=['#6b5232','#eaf6ff','#6fc3ff'],NM=['Soap','Rinse','Dry'];let ph=0,tool=-1,last=null,miss=0,over=false;
+ x.tip('Wash in order: soap, rinse, dry. Tap Soap, then scrub every patch.');
+ const svg=stageSVG(x,PANEL+bl.map((b,i)=>`<circle data-d="${i}" cx="${b.x}" cy="${b.y}" r="${b.r}" fill="${COL[0]}" stroke="#15171b" stroke-opacity=".25" stroke-width="2"/>`).join('')+`<circle id="sp" r="20" fill="#fff" opacity="0"/>`,pgrad(x.car.color));
+ x.stage.insertAdjacentHTML('beforeend',`<div class="pacts wtools">${NM.map((t,i)=>`<button class="btn" data-w="${i}">${t}</button>`).join('')}</div>`);
+ const sp=svg.querySelector('#sp'),bs=[...x.stage.querySelectorAll('[data-w]')];
+ bs.forEach(b=>b.addEventListener('click',()=>{if(over)return;const i=+b.dataset.w;if(i!==ph){miss++;x.tip(`Wrong order. ${NM[ph]} comes next.`);b.classList.remove('nudge');void b.offsetWidth;b.classList.add('nudge');return}tool=i;bs.forEach(o=>o.classList.toggle('pri',o===b));x.tip(['Scrub every patch with soap.','Rinse the foam off every patch.','Wipe every patch dry.'][i])}));
+ drag(svg,{down:p=>{last=p;if(tool!==ph&&!over)x.tip(`Tap ${NM[ph]} first.`)},move:p=>{if(!last||over||tool!==ph)return;const dd=Math.hypot(p.x-last.x,p.y-last.y);last=p;at(sp,{cx:p.x,cy:p.y,opacity:.25});
+   bl.forEach((b,i)=>{if(b.hp>0&&Math.hypot(p.x-b.x,p.y-b.y)<b.r+16){b.hp-=dd*.03;svg.querySelector(`[data-d="${i}"]`).setAttribute('opacity',Math.max(0,b.hp))}});
+   const left=bl.filter(b=>b.hp>0).length;x.prog((ph+1-left/n)/3);
+   if(!left){ph++;if(ph>=3){over=true;return x.done(tq(x.el(),9)*Math.max(.6,1-.12*miss))}bl.forEach((b,i)=>{b.hp=1;at(svg.querySelector(`[data-d="${i}"]`),{opacity:1,fill:COL[ph]})});bs.forEach(o=>o.classList.remove('pri'));x.tip(`Now tap ${NM[ph]}.`)}},up:()=>{last=null;at(sp,{opacity:0})}});
+}
 G.detail=x=>{
+ if(D&&(D.L.si>0||D.n>=19))return washOrder(x);
  const n=Math.max(4,7-tl()),bl=Array.from({length:n},()=>({x:R(60,240),y:R(70,165),r:R(14,22),hp:1}));let last=null;
  x.tip('Scrub off every patch of grime.');
  const svg=stageSVG(x,PANEL+bl.map((b,i)=>`<circle data-d="${i}" cx="${b.x}" cy="${b.y}" r="${b.r}" fill="#6b5232"/>`).join('')+`<circle id="sp" r="20" fill="#fff" opacity="0"/>`,pgrad(x.car.color));
@@ -1972,7 +2027,7 @@ function beginLevel(n){
  if(need>S.gems){toast('Not enough gems for those boosters','bad');return openLevel(n)}
  for(const k in PB)if(PB[k]&&!S.boost[k]){S.gems-=BOOSTS[k].g;S.boost[k]++}
  const bo=PB;PB={};const t=TIPS[S.cur+'-'+n];if(t)S.seen['t'+S.cur+'-'+n]=1;
- ensureLearn();const L=level(S.cur,n),guided=S.cur===0&&n===1&&!S.seen.tut1;
+ ensureLearn();LESSON.parts.s=S.cur===0?LP1:LP0;LESSON.parts.g=S.cur===0?'drag':'tap';LESSON.detail.s=S.cur>0||n>=19?LD1:LD0;const L=level(S.cur,n),guided=S.cur===0&&n===1&&!S.seen.tut1;
  const fresh=[...L.jobs].filter(k=>LESSON[k]&&!S.learned[k]&&!(guided&&k==='body')).sort((a,b)=>ORDER.indexOf(a)-ORDER.indexOf(b));
  if(guided)S.learned.body=1;
  lessonsThen(fresh,()=>startShift(n,bo));
