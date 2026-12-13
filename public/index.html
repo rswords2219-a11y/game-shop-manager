@@ -1029,12 +1029,15 @@ const BUYERS=['Private buyer','Lakeside Auto Sales','Online flipper','Weekend co
 /* ---------- state ---------- */
 const KEY='shopManager.v1';
 /* ---------- sound ---------- */
-const SFXN=['coin-payday','coin-single','combo','cust-arrive','cust-walkout','fuel-fill','gem','handoff','mood-angry','mood-happy','mood-love','not-enough','pip-fill','shop-buy-once','shop-locked','shop-max','shop-select','shop-upgrade','tip-big','ui-back','ui-tab','ui-tap'];
+const SFXN=['coin-payday','coin-single','combo','cust-arrive','cust-walkout','fuel-fill','gem','handoff','mood-angry','mood-happy','mood-love','not-enough','pip-fill','shop-buy-once','shop-locked','shop-max','shop-select','shop-upgrade','tip-big','ui-back','ui-tab','ui-tap','job-bolt','job-brush-loop','job-buff-loop','job-chain','job-da-loop','job-done','job-foam','job-glass-seat','job-gun-click','job-hammer','job-hand-sand','job-hydraulic-loop','job-panel','job-pdr-tap','job-puller-pop','job-ratchet','job-rinse-loop','job-sealant','job-spray-loop','job-squeegee'];
 let AC=null;const SB={},SLAST={};
 function audioInit(){if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}
  SFXN.forEach(n=>fetch(`sfx/${n}.mp3`).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>AC.decodeAudioData(b,ok,no))).then(buf=>SB[n]=buf).catch(()=>{}))}
 function sfx(n,vol=1,delay=0){if(!S||S.mute||!AC||!SB[n])return;const now=AC.currentTime;if(SLAST[n]&&now-SLAST[n]<.06)return;SLAST[n]=now;
  if(AC.state==='suspended')AC.resume();const src=AC.createBufferSource(),g=AC.createGain();src.buffer=SB[n];g.gain.value=vol*sfxV();src.connect(g);g.connect(AC.destination);src.start(now+delay)}
+let LPS=null;
+function loopOn(n,vol=.8){if(LPS&&LPS.n===n)return;loopOff();if(!n||!S||S.mute||!AC||!SB[n]||!sfxV())return;if(AC.state==='suspended')AC.resume();const src=AC.createBufferSource(),g=AC.createGain();src.buffer=SB[n];src.loop=true;g.gain.value=vol*sfxV();src.connect(g);g.connect(AC.destination);src.start();LPS={n,src,g}}
+function loopOff(){if(!LPS)return;const l=LPS;LPS=null;try{l.g.gain.setTargetAtTime(0,AC.currentTime,.04);l.src.stop(AC.currentTime+.2)}catch(e){}}
 const TRACKS=['latin-1','rock-1','dance-1','reggae-1','latin-2'];let MUS=null,MG=null,MT=null;
 const rbarM=()=>!S||S.seen.rbar==null?1:S.seen.rbar|0;
 const sfxV=()=>!S?0:S.sfxVol!=null?S.sfxVol:S.mute?0:1,musV=()=>!S?0:S.musVol!=null?S.musVol:S.nomusic?0:.4;let MBASE=.6;
@@ -1552,7 +1555,7 @@ function deliver(i,auto){
 }
 function finishJob(c,j,q){
  if(c.cust&&c.type==='ins'&&lad(1,9)&&q<.7&&!j.back){j.back=1;D.dirty=true;c.pat=Math.max(.05,c.pat-.05);toast('The adjuster sent it back. Do that job again','bad');return flushPending()}
- j.done=true;j.q=Math.round(q*100)/100;D.dirty=true;(D.qs=D.qs||[]).push(q);
+ j.done=true;j.q=Math.round(q*100)/100;D.dirty=true;(D.qs=D.qs||[]).push(q);if(q>=.85)sfx('job-done',.5,.15);
  if(lad(1,1)){const fair=D.L.si===1&&D.n===29?2:1;D.crowd=clamp((D.crowd||0)+(q>=.95?.12*fair:q<.7?-.15:0),0,1)}
  if(lad(1,15)&&j.k==='body'&&q>=.95&&c.issue==='door ding'){const pj=c.jobs.find(o=>o.k==='paint'&&!o.done);if(pj){pj.done=true;pj.q=1;setTimeout(()=>toast('Paintless repair. No paint needed','cash'),500)}}
  toast(q>=.95?'Perfect':q>=.85?'Clean work':q>=.7?'It will buff out':'Rough job',q>=.7?'cash':'bad');
@@ -1697,7 +1700,7 @@ function live(){
 const G={};
 const tq=(el,par)=>clamp(1-Math.max(0,el-par*parMul())/14,.7,1);
 function svgPt(svg,e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
-function drag(svg,h){svg.addEventListener('pointerdown',e=>{e.preventDefault();try{svg.setPointerCapture(e.pointerId)}catch(_){}h.down&&h.down(svgPt(svg,e));const mv=ev=>h.move&&h.move(svgPt(svg,ev));const up=ev=>{svg.removeEventListener('pointermove',mv);svg.removeEventListener('pointerup',up);svg.removeEventListener('pointercancel',up);h.up&&h.up(svgPt(svg,ev))};svg.addEventListener('pointermove',mv);svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up)})}
+function drag(svg,h){svg.addEventListener('pointerdown',e=>{e.preventDefault();try{svg.setPointerCapture(e.pointerId)}catch(_){}h.down&&h.down(svgPt(svg,e));if(D&&D.mg&&D.mg.loop)loopOn(D.mg.loop);const mv=ev=>h.move&&h.move(svgPt(svg,ev));const up=ev=>{svg.removeEventListener('pointermove',mv);svg.removeEventListener('pointerup',up);svg.removeEventListener('pointercancel',up);loopOff();h.up&&h.up(svgPt(svg,ev))};svg.addEventListener('pointermove',mv);svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up)})}
 const TANK=`<path d="M38 150 C30 112 58 66 120 56 C168 48 222 56 250 74 C272 88 276 120 266 148 C258 172 228 186 186 188 L92 190 C62 190 44 176 38 150Z" fill="#0a0f28" opacity=".35" transform="translate(4 6)"/><path d="M38 150 C30 112 58 66 120 56 C168 48 222 56 250 74 C272 88 276 120 266 148 C258 172 228 186 186 188 L92 190 C62 190 44 176 38 150Z" fill="url(#pg)" stroke="#141a33" stroke-width="4"/><path d="M70 98 C100 72 160 64 220 72" stroke="#fff" stroke-opacity=".55" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M84 116 C110 100 140 94 170 94" stroke="#fff" stroke-opacity=".28" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="196" cy="66" rx="20" ry="7" fill="#c9ced8" stroke="#141a33" stroke-width="3"/><ellipse cx="196" cy="64" rx="11" ry="3.5" fill="#8a93a6"/><path d="M40 160 C48 178 64 186 84 188" stroke="#141a33" stroke-width="3" fill="none" opacity=".5"/>`;
 const isBike=c=>!!(c&&mdl(c.model)&&mdl(c.model).bike);
 const stageSVG=(x,inner,defs='')=>{if(isBike(x.car)&&inner.startsWith(PANEL))inner=TANK+inner.slice(PANEL.length);x.stage.innerHTML=`<svg viewBox="0 0 300 220" class="mgsvg"><defs>${defs}</defs>${inner}</svg>`;return x.stage.firstChild};
@@ -1710,7 +1713,7 @@ function startMG(c,j){
  const x={car:c,job:j,stage:$('#stage'),
   tip:s=>{$('#mgtip').textContent=s},prog:p=>{$('#mgp').style.width=clamp(p,0,1)*100+'%'},
   el:()=>(performance.now()-t0)/1000,noLimit:()=>{lim=0},timeLimit:s=>{lim=x.el()+s},cleanup:f=>cl.push(f),
-  close:()=>{if(fin)return;fin=true;clearInterval(iv);cl.forEach(f=>f());ov.hidden=true;ov.innerHTML='';c.mg=false;if(D){D.mg=null;D.dirty=true;setTimeout(flushPending,0)}},
+  close:()=>{if(fin)return;fin=true;loopOff();clearInterval(iv);cl.forEach(f=>f());ov.hidden=true;ov.innerHTML='';c.mg=false;if(D){D.mg=null;D.dirty=true;setTimeout(flushPending,0)}},
   done:q=>{if(fin)return;if(LESSON[j.k]){S.practiced[j.k]=1;save()}x.close();finishJob(c,j,q)},quit:()=>x.close()};
  const iv=setInterval(()=>{if(modalOpen())return;const tEl=$('#mgt');if(!tEl)return;if(wait){t0=performance.now();tEl.textContent='Practice: no clock';return}if(lim){const r=lim-x.el();tEl.textContent=r>0?`${Math.ceil(r)} s`:'';if(r<=0){toast('Rushed it','bad');x.done(.55)}}else tEl.textContent=''},100);
  if(D.L.si===0&&D.n===29){const fi=setInterval(()=>{if(modalOpen())return;ov.classList.add('dim');setTimeout(()=>ov.classList.remove('dim'),1500)},5200);cl.push(()=>{clearInterval(fi);ov.classList.remove('dim')})}
@@ -1746,7 +1749,7 @@ function dentDing(x,hail){
  drag(svg,{down:p=>{if(over)return;const d=ds[a];s=Math.hypot(p.x-d.cx,p.y-d.cy)<d.r+24;if(!s)x.tip('Start with your finger on the dent.')},
   move:p=>{if(!s||over)return;const d=ds[a],dist=Math.hypot(p.x-d.cx,p.y-d.cy);at(hl,{x1:d.cx,y1:d.cy,x2:p.x,y2:p.y,opacity:1});at(hc,{cx:p.x,cy:p.y,opacity:1,fill:Math.abs(dist-d.T)<=gw?'#3ddc84':'#ffc21a'})},
   up:p=>{if(!s||over)return;s=false;at(hl,{opacity:0});at(hc,{opacity:0});const d=ds[a],dist=Math.hypot(p.x-d.cx,p.y-d.cy);
-   if(dist<16)return;const k=band(Math.abs(dist-d.T),gw);ks.push(k);stamp(svg,k,d.cx,d.cy-d.r-6);at(q('d'+a),{opacity:k==='r'?.3:0});a++;x.prog(a/cnt);
+   if(dist<16)return;const k=band(Math.abs(dist-d.T),gw);ks.push(k);sfx('job-puller-pop',.8);stamp(svg,k,d.cx,d.cy-d.r-6);at(q('d'+a),{opacity:k==='r'?.3:0});a++;x.prog(a/cnt);
    if(a>=cnt){over=true;at(tr,{opacity:0});at(tr2,{opacity:0});return gradeEnd(x,ks)}
    ring();x.tip(k==='p'?'Dead on. Next one.':k==='g'?'Close. Stop right on the green ring.':dist<d.T?'Too soft. Pull all the way to the ring.':'Too hard. You pulled past the ring.')}});
 }
@@ -1790,6 +1793,7 @@ G.sand=x=>{
 };
 function sandRun(x,o){
  if(lad(4,13)&&!o.arm)return armSand(x);
+ x.loop=o.full&&o.full<400?'job-da-loop':'job-hand-sand';
  firstMove(x,'sand2');
  const px=R(112,188),py=R(104,132),gc=R(.6,.76),gw=(.055+tl()*.02)*(o.gw||1),ext=.09,FULL=o.full||560,MX=40,MW=220;let p=0,last=null,over=false;
  x.tip('Rub across the scratches. Lift your finger when the needle is in the green. Go too far and you burn through.');
@@ -1848,7 +1852,7 @@ ${FI?`<mask id="${fmId}" maskUnits="userSpaceOnUse" x="0" y="0" width="300" heig
  if(D&&D.spray>0){D.spray--;const gi=sw.findIndex(q=>q.e===0);x.stage.querySelector(`.swb[data-i="${gi}"]`).classList.add('glow');x.tip('Spray Pro: the glowing swatch is the factory match.')}
  if(lad(3,13)&&!bike){const tb=document.createElement('button');tb.className='btn';tb.textContent=lad(4,5)?'Colour reader':'Spray a test panel';pa.appendChild(tb);tb.addEventListener('click',()=>{const keep=lad(4,5)?2:3;[...sw.keys()].sort((a,b)=>sw[b].e-sw[a].e).slice(0,Math.max(0,sw.length-keep)).forEach(i=>{const b=x.stage.querySelector(`.swb[data-i="${i}"]`);b.disabled=true;b.style.opacity=.25});tb.remove();x.tip('The worst matches are ruled out. Pick from what is left.')})}
  x.stage.querySelectorAll('.swb').forEach(b=>b.addEventListener('click',()=>{if(ph!=='pick'||b.disabled)return;sel=sw[+b.dataset.i];rp.setAttribute('fill',sel.c);x.stage.querySelectorAll('.swb').forEach(o=>o.setAttribute('aria-pressed',o===b));const u=x.stage.querySelector('#puse');u.disabled=false;u.textContent=`Mix ${sel.code}`;u.scrollIntoView({block:'nearest',behavior:'smooth'})}));
- const startSpray=()=>{ph='spray';x.timeLimit(10+sprayExtra());rp.setAttribute('fill','url(#prim)');svg.querySelector('#bg2').setAttribute('stop-color',sel.c);at(gun,{fill:sel.c});pa.innerHTML='';x.stage.querySelector('#sw').hidden=true;svg.scrollIntoView({block:'nearest',behavior:'smooth'});
+ const startSpray=()=>{ph='spray';x.loop='job-spray-loop';sfx('job-gun-click',.8);x.timeLimit(10+sprayExtra());rp.setAttribute('fill','url(#prim)');svg.querySelector('#bg2').setAttribute('stop-color',sel.c);at(gun,{fill:sel.c});pa.innerHTML='';x.stage.querySelector('#sw').hidden=true;svg.scrollIntoView({block:'nearest',behavior:'smooth'});
   x.tip(blend?'Hold and sweep over the new panel. The blend will feather it into the old paint.':'Hold and sweep over the new panel.')};
  x.stage.querySelector('#puse').addEventListener('click',()=>{if(!sel)return;if(D&&D.L.si===0&&D.n<25){blend=false;return startSpray()}ph='blend';
   x.tip('Blend it? Blending feathers the new paint into the next panels so small differences disappear. A perfect match does not need it.');
@@ -1858,7 +1862,7 @@ ${FI?`<mask id="${fmId}" maskUnits="userSpaceOnUse" x="0" y="0" width="300" heig
  const spray=p=>{at(gun,{cx:p.x,cy:p.y,opacity:.4});
   cells.forEach((c,i)=>{if(!painted.has(i)&&Math.hypot(p.x-(c.x+c.w/2),p.y-(c.y+c.h/2))<Math.max(26,c.w*.8)){painted.add(i);rs[i].setAttribute('fill',sel.c)}});
   x.prog(painted.size/cells.length);
-  if(painted.size>=cells.length*coverNeed()){ph='done';rp.setAttribute('fill',sel.c);if(blend){at(svg.querySelector('#bl'),{opacity:1});at(svg.querySelector('#tape'),{opacity:0})}
+  if(painted.size>=cells.length*coverNeed()){ph='done';x.loop=null;loopOff();rp.setAttribute('fill',sel.c);if(blend){at(svg.querySelector('#bl'),{opacity:1});at(svg.querySelector('#tape'),{opacity:0})}
    const m=Math.min(1,QT[sel.e][blend?1:0]+paintQ());if(sel.e===0){if(D)D.perfect++;S.stats.perfect++;chal('perfect')}
    toast(sel.e===0?(blend?'Perfect match. The blend was not needed':'Dead-on match'):blend?'The blend hid the difference':sel.e>=2?'The new panel is plainly the wrong shade':'You can see a line where new meets old',m>=.9?'cash':'bad');
    setTimeout(()=>{const bt=x.car.bet;if(bt&&bt.mul){const add=r5(x.car.est*bt.mul*(D.feat===bt.n?1.2:1));if(sel.e===0){x.car.est+=add;toast(`${bt.n} bet won: +${money(add)}`,'cash')}else if(sel.e>=2){x.car.est=Math.max(0,x.car.est-r5(add/2));toast(`${bt.n} bet lost: -${money(r5(add/2))}`,'bad')}}paintChain(x,m*tq(x.el(),9))},700)}};
@@ -1891,14 +1895,14 @@ function paintChain(x,q){
 function candyCoat(x,q0,then,label){
  x.timeLimit(16);firstMove(x,'candy');
  let want=RI(3,5),tol=0,n=0,side=0,over=false;
- const go=()=>{
+ const go=()=>{x.loop='job-spray-loop';
   x.tip(`${label}: lay exactly ${want} passes. Sweep all the way across the panel for each pass, then tap Done. Too few is pale. Too many runs.`);
   const svg=stageSVG(x,PANEL+`<rect id="cc" x="62" y="78" width="176" height="76" rx="14" fill="#d6006f" opacity="0"/><text id="cn" x="150" y="52" text-anchor="middle" font-size="30" font-weight="900" fill="#fff" stroke="#15171b" stroke-width="5" paint-order="stroke">0 / ${want}</text><circle id="gn" r="18" fill="#ff5fa2" opacity="0"/>`,pgrad(x.car.color));
   x.stage.insertAdjacentHTML('beforeend','<div class="pacts wtools"><button class="btn pri" id="cdone">Done</button></div>');
   const cc=svg.querySelector('#cc'),cn=svg.querySelector('#cn'),gn=svg.querySelector('#gn');
   const mv=p=>{if(over)return;at(gn,{cx:p.x,cy:p.y,opacity:.5});const sd=p.x<70?-1:p.x>230?1:0;if(sd&&sd!==side){if(side){n++;cn.textContent=`${n} / ${want}`;at(cc,{opacity:Math.min(.85,n/want*.6)});x.prog(Math.min(1,n/want))}side=sd}};
   drag(svg,{down:mv,move:mv,up:()=>at(gn,{opacity:0})});
-  x.stage.querySelector('#cdone').addEventListener('click',()=>{if(over)return;if(n===0)return x.tip('Sweep across the panel first.');over=true;const d=Math.abs(n-want),k=d<=tol?'p':d<=tol+1?'g':'r';stamp(svg,k,150,110);x.tip(n<want-tol?'A little pale.':n>want+tol?'It ran.':'Even and deep.');setTimeout(()=>then(q0*({p:1,g:.9,r:.7})[k]),600)})};
+  x.stage.querySelector('#cdone').addEventListener('click',()=>{if(over)return;if(n===0)return x.tip('Sweep across the panel first.');over=true;x.loop=null;const d=Math.abs(n-want),k=d<=tol?'p':d<=tol+1?'g':'r';stamp(svg,k,150,110);x.tip(n<want-tol?'A little pale.':n>want+tol?'It ran.':'Even and deep.');setTimeout(()=>then(q0*({p:1,g:.9,r:.7})[k]),600)})};
  if(lad(3,25)&&!x.gun){x.noLimit();x.tip('Pick your gun from the rack.');
   x.stage.innerHTML='<div class="pick"><button class="opt" data-g="w"><b>Wide fan gun</b><small>One pass fewer. Must be exact.</small></button><button class="opt" data-g="d"><b>Detail gun</b><small>Two passes more. One off still counts as Perfect.</small></button></div>';
   x.stage.querySelectorAll('button.opt').forEach(b=>b.addEventListener('click',()=>{x.gun=b.dataset.g;if(x.gun==='w')want=Math.max(2,want-1);else{want+=2;tol=1}x.timeLimit(18);go()}));return}
@@ -1924,7 +1928,7 @@ function tracePath(x,pts,tipText,key,done){
  drag(svg,{down:mv,move:mv});
 }
 G.stripe=x=>{const ph=R(0,6.28),am=R(10,18),y=R(100,126);tracePath(x,Array.from({length:22},(_,i)=>[40+i*220/21,y+Math.sin(ph+i*.42)*am]),'Lay the pinstripe in one long steady line. Stay on it.','stripe')};
-G.airb=x=>{const sh=pick(['flame','wave','palm']),N=24,cx=150,cy=116;
+G.airb=x=>{x.loop='job-spray-loop';const sh=pick(['flame','wave','palm']),N=24,cx=150,cy=116;
  const pts=Array.from({length:N},(_,i)=>{const t=i/(N-1);return sh==='wave'?[60+t*180,cy+Math.sin(t*9.4)*26*(1-t*.3)]:sh==='flame'?[70+t*160,cy+30-Math.abs(Math.sin(t*9.4))*(56-t*26)]:[cx+Math.cos(t*6.28-1.57)*(34+Math.abs(Math.sin(t*15.7))*22),cy+Math.sin(t*6.28-1.57)*(26+Math.abs(Math.sin(t*15.7))*16)]});
  tracePath(x,pts,`Airbrush: follow the ${sh} stencil with the brush. Stay on the line.`,'airb')};
 G.coat=x=>{
@@ -1935,7 +1939,7 @@ G.coat=x=>{
  const fin=(i,k)=>{const g=svg.querySelector(`[data-c="${i}"]`);st[i].s=2;g.querySelector('.rg').setAttribute('opacity',0);g.querySelector('.gz').setAttribute('opacity',0);g.querySelector('rect').setAttribute('fill-opacity',k==='r'?.1:.6);ks.push(k);stamp(svg,k,B[i][0],B[i][1]+6);x.prog(ks.length/4);end()};
  const loop=ts=>{if(over)return;st.forEach((o,i)=>{if(o.s!==1)return;const r=30-(ts-o.t)/1000*9;if(r<=3)return fin(i,'r');svg.querySelector(`[data-c="${i}"] .rg`).setAttribute('r',r)});raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop);x.cleanup(()=>cancelAnimationFrame(raf));
  drag(svg,{down:p=>{if(over)return;const i=B.findIndex(([a,b])=>Math.abs(p.x-a)<52&&Math.abs(p.y-b)<24);if(i<0)return;const o=st[i],g=svg.querySelector(`[data-c="${i}"]`);
-  if(o.s===0){o.s=1;o.t=performance.now();g.querySelector('.rg').setAttribute('opacity',1);g.querySelector('.gz').setAttribute('opacity',.8);g.querySelector('rect').setAttribute('fill-opacity',.3)}
+  if(o.s===0){sfx('job-sealant',.7);o.s=1;o.t=performance.now();g.querySelector('.rg').setAttribute('opacity',1);g.querySelector('.gz').setAttribute('opacity',.8);g.querySelector('rect').setAttribute('fill-opacity',.3)}
   else if(o.s===1){const r=30-(performance.now()-o.t)/1000*9,e=Math.abs(r-11);fin(i,e<=3.5+tl()?'p':e<=8?'g':'r')}}});
 };
 G.polish=x=>{
@@ -1950,8 +1954,8 @@ function armSand(x){
  x.timeLimit(12);firstMove(x,'arm');x.tip('The sanding arm does the work. Tap to stop it when the needle is in the green, before it sands too far.');
  const gc=R(.55,.78),gw=.06+tl()*.015,ext=.09,MX=40,MW=220,zx=v=>MX+MW*clamp(v,0,1);let t0=performance.now(),raf=0,over=false;
  const svg=stageSVG(x,PANEL+`<path d="M250 40 L196 84 L150 112" fill="none" stroke="#e8f1ff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M250 40 L196 84 L150 112" fill="none" stroke="#15171b" stroke-width="2"/><circle id="hd" cx="150" cy="116" r="16" fill="#3ddc84" stroke="#15171b" stroke-width="3"/><rect x="${MX}" y="200" width="${MW}" height="12" rx="6" fill="#0e1430" stroke="#15171b" stroke-width="2"/><rect x="${zx(gc-gw-ext)}" y="201" width="${zx(gc+gw+ext)-zx(gc-gw-ext)}" height="10" fill="#ffc21a"/><rect x="${zx(gc-gw)}" y="201" width="${zx(gc+gw)-zx(gc-gw)}" height="10" fill="#3ddc84"/><rect x="${zx(.95)}" y="201" width="${zx(1)-zx(.95)-1}" height="10" fill="#ff5a6a"/><rect id="nd" x="${MX-2}" y="196" width="5" height="20" rx="2" fill="#fff" stroke="#15171b" stroke-width="1.5"/>`,pgrad(x.car.color));
- const nd=svg.querySelector('#nd'),hd=svg.querySelector('#hd'),val=()=>(performance.now()-t0)/1000*.42,fin=k=>{if(over)return;over=true;cancelAnimationFrame(raf);stamp(svg,k,150,70);gradeEnd(x,[k],sandFloor())};
- const loop=()=>{if(over)return;const v=val();at(nd,{x:zx(v)-2});at(hd,{cx:150+Math.sin(v*40)*46});x.prog(v);if(v>=1){x.tip('It sanded through.');return fin('r')}raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop);x.cleanup(()=>cancelAnimationFrame(raf));
+ const nd=svg.querySelector('#nd'),hd=svg.querySelector('#hd'),val=()=>(performance.now()-t0)/1000*.42,fin=k=>{if(over)return;over=true;loopOff();cancelAnimationFrame(raf);stamp(svg,k,150,70);gradeEnd(x,[k],sandFloor())};
+ loopOn('job-da-loop',.6);const loop=()=>{if(over)return;const v=val();at(nd,{x:zx(v)-2});at(hd,{cx:150+Math.sin(v*40)*46});x.prog(v);if(v>=1){x.tip('It sanded through.');return fin('r')}raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop);x.cleanup(()=>cancelAnimationFrame(raf));
  drag(svg,{down:()=>{if(over)return;const v=val();if(v<gc-gw-ext-.08)return x.tip('Too early. Let it work.');const e=Math.abs(v-gc);fin(e<=gw?'p':e<=gw+ext?'g':'r')}});
 }
 G.scan=x=>{
@@ -1980,7 +1984,7 @@ function swirlBuff(x){
  const svg=stageSVG(x,PANEL+sw.map((w,i)=>`<g data-s="${i}" opacity="0" fill="none" stroke="#fff" stroke-width="2"><circle cx="${w.x}" cy="${w.y}" r="15"/><circle cx="${w.x+3}" cy="${w.y-2}" r="9"/><circle cx="${w.x-2}" cy="${w.y+2}" r="4"/></g>`).join('')+`<circle id="lt" r="34" fill="#fff6b8" opacity="0"/>`,pgrad(x.car.color));
  x.stage.insertAdjacentHTML('beforeend','<div class="pacts wtools"><button class="btn pri" data-w="0">Light</button><button class="btn" data-w="1">Buff</button></div>');
  const lt=svg.querySelector('#lt'),bs=[...x.stage.querySelectorAll('[data-w]')];
- bs.forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.w;if(i===1&&sw.some(w=>!w.found))return x.tip('Find all four swirls with the light first.');tool=i;bs.forEach(o=>o.classList.toggle('pri',o===b));x.tip(i?'Rub each swirl until it is gone.':'Sweep the light over the panel.')}));
+ bs.forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.w;if(i===1&&sw.some(w=>!w.found))return x.tip('Find all four swirls with the light first.');tool=i;x.loop=i?'job-buff-loop':null;bs.forEach(o=>o.classList.toggle('pri',o===b));x.tip(i?'Rub each swirl until it is gone.':'Sweep the light over the panel.')}));
  const mv=p=>{if(over)return;const dd=last?Math.hypot(p.x-last.x,p.y-last.y):0;last=p;at(lt,{cx:p.x,cy:p.y,opacity:tool?.0:.35});
   sw.forEach((w,i)=>{const d=Math.hypot(p.x-w.x,p.y-w.y),g=svg.querySelector(`[data-s="${i}"]`);
    if(!tool&&!w.found&&d<30){w.found=true;g.setAttribute('opacity',.9);if(sw.every(o=>o.found))x.tip('All four found. Now tap Buff.')}
@@ -1995,7 +1999,7 @@ function airCharge(x,then){
 function chipFix(x){
  x.timeLimit(12);firstMove(x,'chip');x.tip('Stone chip. Hold the resin gun on the chip and let go when the needle is in the green.');
  const cx=R(110,190),cy=R(64,92);
- holdGauge(x,`<polygon points="80,40 220,40 252,108 48,108" fill="url(#gl2)" stroke="#e8f6ff" stroke-width="3"/><path d="M104 50 L92 98" stroke="#fff" stroke-opacity=".5" stroke-width="6"/><g stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M${cx} ${cy} l9 -7 M${cx} ${cy} l-8 -6 M${cx} ${cy} l3 10 M${cx} ${cy} l-10 4 M${cx} ${cy} l11 3"/></g><circle cx="${cx}" cy="${cy}" r="3.5" fill="#15171b"/><defs><linearGradient id="gl2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfeaff"/><stop offset="1" stop-color="#5f86a8"/></linearGradient></defs>`,cx,cy,18,.6,k=>x.done(GR[k].q*tq(x.el(),5)));
+ holdGauge(x,`<polygon points="80,40 220,40 252,108 48,108" fill="url(#gl2)" stroke="#e8f6ff" stroke-width="3"/><path d="M104 50 L92 98" stroke="#fff" stroke-opacity=".5" stroke-width="6"/><g stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M${cx} ${cy} l9 -7 M${cx} ${cy} l-8 -6 M${cx} ${cy} l3 10 M${cx} ${cy} l-10 4 M${cx} ${cy} l11 3"/></g><circle cx="${cx}" cy="${cy}" r="3.5" fill="#15171b"/><defs><linearGradient id="gl2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfeaff"/><stop offset="1" stop-color="#5f86a8"/></linearGradient></defs>`,cx,cy,18,.6,k=>{sfx('job-sealant',.8);x.done(GR[k].q*tq(x.el(),5))});
 }
 function cureLamp(x,q0,then){
  x.timeLimit(10);firstMove(x,'cure');x.tip('Cure it under the lamps. Hold, and let go in the green. Too long and it overbakes.');
@@ -2009,7 +2013,7 @@ G.under=x=>{
  const svg=stageSVG(x,`<rect x="26" y="50" width="248" height="16" rx="6" fill="#2a2e3d" stroke="#15171b" stroke-width="3"/><path d="M40 118 C90 96 120 140 150 116 S220 98 262 120" fill="none" stroke="#8a93a6" stroke-width="16" stroke-linecap="round"/><path d="M40 118 C90 96 120 140 150 116 S220 98 262 120" fill="none" stroke="#c9ced8" stroke-width="6" stroke-linecap="round"/><ellipse cx="258" cy="120" rx="22" ry="13" fill="#6b7386" stroke="#15171b" stroke-width="3"/>${P.map(([p,q],i)=>`<g data-b="${i}"><circle cx="${p}" cy="${q}" r="16" fill="#ffc21a" stroke="#15171b" stroke-width="3"/><text x="${p}" y="${q+6}" text-anchor="middle" font-size="17" font-weight="900" fill="#15171b">${i+1}</text></g>`).join('')}`);
  drag(svg,{down:p=>{const i=P.findIndex(([a2,b2],k)=>k>=a&&Math.hypot(p.x-a2,p.y-b2)<26);if(i<0)return;
    if(i!==a){miss++;x.tip(`Wrong bolt. Number ${a+1} is next.`);return}
-   svg.querySelector(`[data-b="${i}"] circle`).setAttribute('fill','#3ddc84');a++;x.prog(a/5);if(a>=5)x.done(Math.min(1,tq(x.el()-t1,3.2)*Math.max(.6,1-.13*miss)*(x.air||1)))}});
+   svg.querySelector(`[data-b="${i}"] circle`).setAttribute('fill','#3ddc84');sfx('job-bolt',.8);a++;x.prog(a/5);if(a>=5)x.done(Math.min(1,tq(x.el()-t1,3.2)*Math.max(.6,1-.13*miss)*(x.air||1)))}});
 };
 function bumperFit(x){
  const cost=r5(JOBS.parts.part*clsM(x.car)*.5);spend(x.car,cost,'Bumper cover');x.timeLimit(18);firstMove(x,'bumper');
@@ -2019,14 +2023,14 @@ function bumperFit(x){
  const svg=stageSVG(x,`<rect x="34" y="40" width="232" height="34" rx="10" fill="#2a2e3d" stroke="#15171b" stroke-width="3"/><rect id="tg" x="${TX-104}" y="${TY-20}" width="208" height="40" rx="16" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="8 6" opacity=".8"/><g id="bm"><rect x="-104" y="-20" width="208" height="40" rx="16" fill="${x.car.color||'#c3cad4'}" stroke="#15171b" stroke-width="3"/><path d="M-84 -6 H84" stroke="#fff" stroke-opacity=".4" stroke-width="5" stroke-linecap="round"/></g><g id="bo" opacity="0">${B.map(([p,q],i)=>`<g data-b="${i}"><circle cx="${p}" cy="${q}" r="14" fill="#8a93a6" stroke="#15171b" stroke-width="3"/><path d="M${p-6} ${q} H${p+6} M${p} ${q-6} V${q+6}" stroke="#15171b" stroke-width="3"/></g>`).join('')}</g><g id="ga" opacity="0"><rect x="${MX}" y="200" width="${MW}" height="12" rx="6" fill="#0e1430" stroke="#15171b" stroke-width="2"/><rect x="${zx(gc-gw-ext)}" y="201" width="${zx(gc+gw+ext)-zx(gc-gw-ext)}" height="10" fill="#ffc21a"/><rect x="${zx(gc-gw)}" y="201" width="${zx(gc+gw)-zx(gc-gw)}" height="10" fill="#3ddc84"/><rect x="${zx(.95)}" y="201" width="${zx(1)-zx(.95)-1}" height="10" fill="#ff5a6a"/><rect id="nd" x="${MX-2}" y="196" width="5" height="20" rx="2" fill="#fff" stroke="#15171b" stroke-width="1.5"/></g>`);
  const q=id=>svg.querySelector('#'+id),bm=q('bm'),put=()=>at(bm,{transform:`translate(${bx} ${by})`});put();
  const lit=()=>B.forEach((_,i)=>at(svg.querySelector(`[data-b="${i}"] circle`),{fill:i<a?'#3ddc84':i===a?'#ffc21a':'#8a93a6'}));
- const bolt=k=>{ks.push(k);stamp(svg,k,B[a][0],B[a][1]-24);a++;v=0;at(q('nd'),{x:zx(0)-2});x.prog(.34+a/3*.66);if(a>=3){over=true;return gradeEnd(x,ks)}lit();x.tip(k==='p'?'Tight. Next bolt.':k==='g'?'Close. Let go in the green.':'Off. Let go in the green.')};
+ const bolt=k=>{sfx('job-bolt',.8);ks.push(k);stamp(svg,k,B[a][0],B[a][1]-24);a++;v=0;at(q('nd'),{x:zx(0)-2});x.prog(.34+a/3*.66);if(a>=3){over=true;return gradeEnd(x,ks)}lit();x.tip(k==='p'?'Tight. Next bolt.':k==='g'?'Close. Let go in the green.':'Off. Let go in the green.')};
  let lt=0;const loop=ts=>{if(!hold||over)return;v+=lt?Math.min(.05,(ts-lt)/1000*.72):0;lt=ts;at(q('nd'),{x:zx(v)-2});if(v>=1){hold=false;x.tip('Stripped it. Let go sooner.');return bolt('r')}raf=requestAnimationFrame(loop)};
  x.cleanup(()=>cancelAnimationFrame(raf));
  drag(svg,{down:p=>{if(over)return;if(ph===0){grab=Math.abs(p.x-bx)<112&&Math.abs(p.y-by)<34?{dx:p.x-bx,dy:p.y-by}:null;if(!grab)x.tip('Put your finger on the bumper.')}
    else{const [cx,cy]=B[a];if(Math.hypot(p.x-cx,p.y-cy)<30){hold=true;v=0;lt=0;raf=requestAnimationFrame(loop)}else x.tip('Hold the yellow bolt.')}},
   move:p=>{if(ph===0&&grab){bx=clamp(p.x-grab.dx,60,240);by=clamp(p.y-grab.dy,70,190);put()}},
   up:()=>{if(over)return;if(ph===0){if(!grab)return;grab=null;const d=Math.hypot(bx-TX,by-TY);if(d>34)return x.tip('Bring it all the way up to the dashed outline.');
-    const k=band(d,5+tl()*2,9);ks.push(k);stamp(svg,k,TX,TY-30);bx=TX;by=TY;put();ph=1;at(q('tg'),{opacity:0});at(q('bo'),{opacity:1});at(q('ga'),{opacity:1});lit();x.prog(.34);x.tip('Now hold each bolt and let go when the gauge is in the green.');return}
+    const k=band(d,5+tl()*2,9);ks.push(k);stamp(svg,k,TX,TY-30);bx=TX;by=TY;put();ph=1;sfx('job-panel',.8);x.loop='job-ratchet';at(q('tg'),{opacity:0});at(q('bo'),{opacity:1});at(q('ga'),{opacity:1});lit();x.prog(.34);x.tip('Now hold each bolt and let go when the gauge is in the green.');return}
    if(!hold)return;hold=false;cancelAnimationFrame(raf);if(v<gc-gw-ext-.12){v=0;at(q('nd'),{x:zx(0)-2});return x.tip('Too loose. Hold it until the gauge reaches the green.')}const e=Math.abs(v-gc);bolt(e<=gw?'p':e<=gw+ext?'g':'r')}});
 }
 G.parts=x=>{
@@ -2043,7 +2047,7 @@ function bolts(x,q){
  if(lad(2,5)&&x.air==null)return airCharge(x,()=>bolts(x,Math.min(1,q*x.air)));
  const t1=x.el();x.timeLimit(10);x.tip('Tap the four bolts to fit it.');const B=[[70,80],[230,80],[70,160],[230,160]],left=new Set([0,1,2,3]);
  const svg=stageSVG(x,`<rect x="50" y="62" width="200" height="116" rx="22" fill="#4b5059" stroke="#15171b" stroke-width="3"/><path d="M74 120 H226" stroke="#fff" stroke-opacity=".2" stroke-width="6"/>${B.map(([a,b],i)=>`<g data-b="${i}"><circle cx="${a}" cy="${b}" r="17" fill="#ffc21a" stroke="#15171b" stroke-width="3"/><path d="M${a-7} ${b} H${a+7} M${a} ${b-7} V${b+7}" stroke="#15171b" stroke-width="3"/></g>`).join('')}`);
- drag(svg,{down:p=>{B.forEach(([a,b],i)=>{if(left.has(i)&&Math.hypot(p.x-a,p.y-b)<30){left.delete(i);svg.querySelector(`[data-b="${i}"]`).setAttribute('opacity','.2');x.prog(1-left.size/4)}});if(!left.size)x.done(q*tq(x.el()-t1,2.5))}});
+ drag(svg,{down:p=>{B.forEach(([a,b],i)=>{if(left.has(i)&&Math.hypot(p.x-a,p.y-b)<30){left.delete(i);sfx('job-bolt',.8);svg.querySelector(`[data-b="${i}"]`).setAttribute('opacity','.2');x.prog(1-left.size/4)}});if(!left.size)x.done(q*tq(x.el()-t1,2.5))}});
 }
 G.airbag=G.parts;G.engine=G.parts;
 G.glass=x=>{
@@ -2053,9 +2057,9 @@ G.glass=x=>{
  const svg=stageSVG(x,`<polygon points="${T}" fill="#15171b" stroke="#ffc21a" stroke-width="3" stroke-dasharray="8 6"/><g id="pc"><polygon points="${T}" fill="url(#gl)" stroke="#e8f6ff" stroke-width="2"/><path d="M104 50 L92 98" stroke="#fff" stroke-opacity=".6" stroke-width="6"/></g>`,`<linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfeaff"/><stop offset="1" stop-color="#5f86a8"/></linearGradient>`);
  const pc=svg.querySelector('#pc'),put=()=>at(pc,{transform:`translate(${ox} ${oy})`});put();
  drag(svg,{down:p=>{g=(p.y>30+oy&&p.y<118+oy)?p:null},move:p=>{if(!g)return;ox+=p.x-g.x;oy+=p.y-g.y;g=p;put();x.prog(1-clamp(Math.hypot(ox,oy)/110,0,1))},
-  up:()=>{if(!g)return;g=null;const d=Math.hypot(ox,oy);if(d<60){ox=0;oy=0;put();x.prog(1);x.done(clamp(1-d/110,.6,1)*tq(x.el(),3))}else x.tip('Closer. Line it up with the dashed frame.')}});
+  up:()=>{if(!g)return;g=null;const d=Math.hypot(ox,oy);if(d<60){ox=0;oy=0;put();x.prog(1);sfx('job-glass-seat',.8);x.done(clamp(1-d/110,.6,1)*tq(x.el(),3))}else x.tip('Closer. Line it up with the dashed frame.')}});
 };
-G.frame=x=>{
+G.frame=x=>{x.loop='job-hydraulic-loop';
  const need=tl()>=2?2:3,z0=.6-tl()*.02,z1=.8+tl()*.02;let n=0,miss=0,hold=false,v=0,lt=0,alive=true;
  x.tip(`Hold to pull the chain, release in the green. ${need} pulls.`);
  const svg=stageSVG(x,`<g stroke-linecap="round" stroke-linejoin="round" fill="none"><path id="r1" stroke="#9aa0a6" stroke-width="10"/><path id="r2" stroke="#9aa0a6" stroke-width="10"/></g><path d="M22 60 V160" stroke="#ffc21a" stroke-width="10" stroke-linecap="round"/><path d="M27 110 H40" stroke="#ffc21a" stroke-width="5"/><rect x="262" y="24" width="22" height="172" rx="11" fill="#15171b"/><rect x="262" y="${24+172*(1-z1)}" width="22" height="${172*(z1-z0)}" fill="#3ddc84"/><rect id="gv" x="266" width="14" rx="7" fill="#ffc21a"/>`);
@@ -2073,15 +2077,16 @@ function washOrder(x){
  const svg=stageSVG(x,PANEL+bl.map((b,i)=>`<circle data-d="${i}" cx="${b.x}" cy="${b.y}" r="${b.r}" fill="${COL[0]}" stroke="#15171b" stroke-opacity=".25" stroke-width="2"/>`).join('')+`<circle id="sp" r="20" fill="#fff" opacity="0"/>`,pgrad(x.car.color));
  x.stage.insertAdjacentHTML('beforeend',`<div class="pacts wtools">${NM.map((t,i)=>`<button class="btn" data-w="${i}">${t}</button>`).join('')}</div>`);
  const sp=svg.querySelector('#sp'),bs=[...x.stage.querySelectorAll('[data-w]')];
- bs.forEach(b=>b.addEventListener('click',()=>{if(over)return;const i=+b.dataset.w;if(i!==ph){miss++;x.tip(`Wrong order. ${NM[ph]} comes next.`);b.classList.remove('nudge');void b.offsetWidth;b.classList.add('nudge');return}tool=i;bs.forEach(o=>o.classList.toggle('pri',o===b));x.tip(['Scrub every patch with soap.','Rinse the foam off every patch.','Wipe every patch dry.'][i])}));
+ bs.forEach(b=>b.addEventListener('click',()=>{if(over)return;const i=+b.dataset.w;if(i!==ph){miss++;x.tip(`Wrong order. ${NM[ph]} comes next.`);b.classList.remove('nudge');void b.offsetWidth;b.classList.add('nudge');return}tool=i;x.loop=['job-brush-loop','job-rinse-loop',null][i];sfx(['job-foam','','job-squeegee'][i]||'ui-tap',.8);bs.forEach(o=>o.classList.toggle('pri',o===b));x.tip(['Scrub every patch with soap.','Rinse the foam off every patch.','Wipe every patch dry.'][i])}));
  drag(svg,{down:p=>{last=p;if(tool!==ph&&!over)x.tip(`Tap ${NM[ph]} first.`)},move:p=>{if(!last||over||tool!==ph)return;const dd=Math.hypot(p.x-last.x,p.y-last.y);last=p;at(sp,{cx:p.x,cy:p.y,opacity:.25});
    bl.forEach((b,i)=>{if(b.hp>0&&Math.hypot(p.x-b.x,p.y-b.y)<b.r+16){b.hp-=dd*.03;svg.querySelector(`[data-d="${i}"]`).setAttribute('opacity',Math.max(0,b.hp))}});
    const left=bl.filter(b=>b.hp>0).length;x.prog((ph+1-left/n)/3);
-   if(!left){ph++;if(ph>=3){over=true;return x.done(tq(x.el(),9)*Math.max(.6,1-.12*miss))}bl.forEach((b,i)=>{b.hp=1;at(svg.querySelector(`[data-d="${i}"]`),{opacity:1,fill:COL[ph]})});bs.forEach(o=>o.classList.remove('pri'));x.tip(`Now tap ${NM[ph]}.`)}},up:()=>{last=null;at(sp,{opacity:0})}});
+   if(!left){ph++;if(ph>=3){over=true;return x.done(tq(x.el(),9)*Math.max(.6,1-.12*miss))}bl.forEach((b,i)=>{b.hp=1;at(svg.querySelector(`[data-d="${i}"]`),{opacity:1,fill:COL[ph]})});bs.forEach(o=>o.classList.remove('pri'));x.loop=null;loopOff();x.tip(`Now tap ${NM[ph]}.`)}},up:()=>{last=null;at(sp,{opacity:0})}});
 }
 G.detail=x=>{
  if(lad(2,21)&&Math.random()<.5)return swirlBuff(x);
  if(D&&(D.L.si>0||D.n>=19))return washOrder(x);
+ x.loop='job-brush-loop';
  const n=Math.max(4,7-tl()),bl=Array.from({length:n},()=>({x:R(60,240),y:R(70,165),r:R(14,22),hp:1}));let last=null;
  x.tip('Scrub off every patch of grime.');
  const svg=stageSVG(x,PANEL+bl.map((b,i)=>`<circle data-d="${i}" cx="${b.x}" cy="${b.y}" r="${b.r}" fill="#6b5232"/>`).join('')+`<circle id="sp" r="20" fill="#fff" opacity="0"/>`,pgrad(x.car.color));
