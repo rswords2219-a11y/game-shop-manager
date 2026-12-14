@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#2f4aa0">
-<title>Shop Manager (mechanics demo)</title>
+<title>Shop Manager</title>
 <meta name="apple-mobile-web-app-title" content="Shop Manager">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -701,7 +701,7 @@ img.av{border-radius:50%;object-fit:cover;object-position:center 18%;background:
 
 .gstamp{transform-box:fill-box;transform-origin:center;animation:gst .75s forwards;pointer-events:none;font-family:inherit}
 @keyframes gst{0%{transform:scale(.3);opacity:0}22%{transform:scale(1.2);opacity:1}70%{transform:scale(1);opacity:1}100%{transform:translateY(-12px);opacity:0}}
-body::after{content:'MECHANICS DEMO';position:fixed;left:8px;bottom:calc(env(safe-area-inset-bottom) + 6px);z-index:99;pointer-events:none;font:900 10px/1 system-ui,sans-serif;letter-spacing:.08em;color:#fff;background:#e2412fcc;padding:4px 7px;border-radius:6px}
+html.dev body::after{content:'MECHANICS DEMO';position:fixed;left:8px;bottom:calc(env(safe-area-inset-bottom) + 6px);z-index:99;pointer-events:none;font:900 10px/1 system-ui,sans-serif;letter-spacing:.08em;color:#fff;background:#e2412fcc;padding:4px 7px;border-radius:6px}
 </style>
 </head>
 <body>
@@ -725,6 +725,9 @@ body::after{content:'MECHANICS DEMO';position:fixed;left:8px;bottom:calc(env(saf
 <script>
 {
 'use strict';
+/* Developer tools: only on the demo address, on this computer, or with ?dev in the address. Players on the live game never see them. */
+const DEV=/^demo-|localhost|127\.0\.0\.1/.test(location.hostname)||new URLSearchParams(location.search).has('dev');
+if(DEV){document.documentElement.classList.add('dev');document.title='Shop Manager (dev)'}
 const $=s=>document.querySelector(s);
 const R=(a,b)=>a+Math.random()*(b-a);
 const RI=(a,b)=>Math.floor(R(a,b+1));
@@ -2290,7 +2293,7 @@ function shopTab(){
  <h3 class="sub pop">Fix up the place</h3><p class="note">Each one makes customers a little more patient (+4%) and a little more generous (+5% tips). Decor ${dn} of ${DECOR.length}.</p>
  ${DECOR.map(d=>{const h=shop().decor[d.k],c=decorCost(d);return `<div class="row"><div><b>${d.n}</b><p>${d.d}</p></div>${h?'<button class="btn" disabled>Done</button>':`<button class="btn pri" data-act="decor" data-k="${d.k}" ${S.cash>=c?'':'disabled'}>${money(c)}</button>`}</div>`}).join('')}</div>`;
 }
-function settingsModal(){modal(`<h3 class="pop" style="margin:0 0 8px">Settings</h3><div class="vrow"><label for="vsfx"><b>Sound effects</b><span id="vsfxn">${Math.round(sfxV()*100)}%</span></label><input id="vsfx" type="range" min="0" max="100" step="5" value="${Math.round(sfxV()*100)}" data-vol="sfx"></div><div class="vrow"><label for="vmus"><b>Music</b><span id="vmusn">${Math.round(musV()*100)}%</span></label><input id="vmus" type="range" min="0" max="100" step="5" value="${Math.round(musV()*100)}" data-vol="mus"></div><p class="note">Slide to 0 to turn one off.</p><div class="row"><div><b>Your name</b><p>${esc(pName())}. Your own shop will be ${esc(ownName())}.</p></div><button class="btn" data-act="rename">Change</button></div><div class="row"><div><b>Developer</b><p>Jump to any shop or level to see how it looks, without playing through.</p></div><button class="btn" data-act="dev">Developer</button></div>`,[{t:'Close',cls:'pri'}])}
+function settingsModal(){modal(`<h3 class="pop" style="margin:0 0 8px">Settings</h3><div class="vrow"><label for="vsfx"><b>Sound effects</b><span id="vsfxn">${Math.round(sfxV()*100)}%</span></label><input id="vsfx" type="range" min="0" max="100" step="5" value="${Math.round(sfxV()*100)}" data-vol="sfx"></div><div class="vrow"><label for="vmus"><b>Music</b><span id="vmusn">${Math.round(musV()*100)}%</span></label><input id="vmus" type="range" min="0" max="100" step="5" value="${Math.round(musV()*100)}" data-vol="mus"></div><p class="note">Slide to 0 to turn one off.</p><div class="row"><div><b>Your name</b><p>${esc(pName())}. Your own shop will be ${esc(ownName())}.</p></div><button class="btn" data-act="rename">Change</button></div>${DEV?`<div class="row"><div><b>Developer</b><p>Jump to any shop or level to see how it looks, without playing through.</p></div><button class="btn" data-act="dev">Developer</button></div>`:''}`,[{t:'Close',cls:'pri'}])}
 function extrasTab(){
  ensureChallenges();
  const ch=S.ch.list.map((c,i)=>{const C=CH[c.id],done=c.p>=C.goal;return `<div class="row"><div><b>${esc(C.n)}</b><div class="meter"><i style="width:${c.p/C.goal*100}%"></i></div><p>${c.p} / ${C.goal}</p></div>${c.claimed?'<button class="btn" disabled>Claimed</button>':`<button class="btn ${done?'gemb':''}" data-act="claim" data-i="${i}" ${done?'':'disabled'}>+3 gems</button>`}</div>`}).join('');
@@ -2412,7 +2415,7 @@ function devModal(){
  <h3 class="sub">Upgrade bar in the shop view</h3><div class="lessl">${['Normal','Slim','Hide while swiping'].map((t,n)=>`<button class="lchip" style="background:${rbarM()===n?'var(--yel)':'#fff'}" data-act="devbar" data-n="${n}">${t}</button>`).join('')}</div>`,[{t:'Close',cls:'ghost'}]);
 }
 const ACT={
- dev:()=>devModal(),
+ dev:()=>{if(DEV)devModal()},
  settings:()=>settingsModal(),
  devshop:el=>{S.cur=+el.dataset.i;S.seen['shop'+S.cur]=1;view='shop';tab='lv';applyScene();save();renderHub();devModal()},
  devlvl:el=>{DEVJ=S.cur+'-'+el.dataset.n;openLevel(+el.dataset.n)},
