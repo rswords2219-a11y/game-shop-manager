@@ -806,7 +806,7 @@ const REPORT_TO='';/* Rob: put the email address reports should go to between th
 const RPERR=[];addEventListener('error',e=>{RPERR.push((e.message||'error')+' @'+(e.lineno||'?'));if(RPERR.length>5)RPERR.shift()});
 addEventListener('unhandledrejection',e=>{RPERR.push('promise: '+String(e.reason).slice(0,120));if(RPERR.length>5)RPERR.shift()});
 function rpInfo(){let w='';try{const sh=SHOPS[S.cur];w=(sh.n||sh.id)+(D&&!D.over?`, level ${D.n} (in a shift, ${Math.round(D.t)}s in, served ${D.done})`:`, menu (next level ${typeof nextLevel==='function'?nextLevel():'?'})`)}catch(e){w='unknown'}
- return `Where: ${w}\nDevice: ${navigator.userAgent}\nScreen: ${innerWidth}x${innerHeight}\nAddress: ${location.host}\nTime: ${new Date().toLocaleString()}${RPERR.length?`\nRecent errors: ${RPERR.join(' | ')}`:''}`}
+ return `Where: ${w}\nDevice: ${navigator.userAgent}\nScreen: ${innerWidth}x${innerHeight}\nAddress: ${location.host}\nTime: ${new Date().toLocaleString()}${S&&S.jt?`\nJob times: ${Object.entries(S.jt).map(([k,a])=>`${k} ${a[0].toFixed(1)}s (${a[1]})`).join(', ')}`:''}${RPERR.length?`\nRecent errors: ${RPERR.join(' | ')}`:''}`}
 function reportProblem(){const info=rpInfo();
  modal(`<h2>Report a problem</h2><p>What happened? What did you expect? Anything that felt too hard, too easy or confusing counts.</p><textarea id="rptxt" placeholder="Type here..."></textarea><p class="rpinfo">Sent with it:\n${esc(info)}</p>`,
  [{t:'Send',cls:'pri',keep:true,f:async()=>{const t=($('#rptxt')||{}).value||'';if(!t.trim()){toast('Type a few words first');return}
@@ -1301,9 +1301,9 @@ const LVC={};
 const JSEC={body:5,sand:5.5,paint:10,parts:7,under:7,detail:6,glass:5.5,frame:7,wiring:7,airbag:7,engine:7};
 function jobSec(k,si,n){let t=(JSEC[k]||6)+1.2;
  if(k==='parts'&&si===0)t+=2;if(k==='detail'&&(si>0||n>=19))t+=4;if(k==='sand'&&(si>0||n>=15))t+=1.5;
- if(k==='paint'){if(si>0||n>=25)t+=1.5;if(si>1||(si===1&&n>=21))t+=3;if(si>=3)t+=4;if(si>=4)t+=2}
+ if(k==='paint'){if(si>0||n>=25)t+=1.5;if(si>1||(si===1&&n>=21))t+=4.5;if(si>=3)t+=4;if(si>=4)t+=2}
  if((k==='parts'||k==='under')&&si>=2)t+=3;return t}
-const BAL={slack:n=>n<=20?.64+.011*n:.86+.01*(n-20),extra:[0,0,3,6,9],crew:[1,1,1,1,1]};
+const BAL={slack:(n,si=0)=>n<=20?.64+.011*n:si>=1?.8+.004*(n-20):.86+.01*(n-20),extra:[0,0,3,6,9],crew:[1,1,1,1,1]};
 function level(si,n){
  const key=si+'-'+n;if(LVC[key])return LVC[key];
  const sh=SHOPS[si],boss=n%10===0?(BOSSX[sh.id]?BOSSX[sh.id][n/10-1][0]:['hail','fleet','show'][n/10-1]):null,jobs=jobsFor(si,n);
@@ -1320,17 +1320,17 @@ function level(si,n){
  const g=boss==='fleet'?'cars':boss?'earn':goalType(si,n,jobs);
  const cm=avg(sh.cls.map(c=>CLS[c].m))*sh.pay*(boss==='show'?1.5:1);
  const avgJ=avg(tks.map(t=>t.j.length)),avgPay=avg(tks.map(t=>t.j.reduce((s,k)=>s+JOBS[k].labor+(JOBS[k].part||0)*.4,0)))*cm;
- const carT=avg(tks.map(t=>t.j.reduce((s,k)=>s+jobSec(k,si,n),0)))+2.5+(BAL.extra[si]??9);
- {const want=clamp(4+Math.floor(n/5),4,8)+(boss==='hail'||boss==='fleet'?1:0);len=clamp(Math.round((want*carT/((BAL.crew[si]||1.3)*BAL.slack(n))+12)/5)*5,80,boss==='show'?120:160)}
+ const carT=avg(tks.map(t=>t.j.reduce((s,k)=>s+jobSec(k,si,n),0)))+2.5+(BAL.extra[si]??9)+((si>1||(si===1&&n>=23))&&!boss?4:0);
+ {const want=clamp(4+Math.floor(n/5),4,8)+(boss==='hail'||boss==='fleet'?1:0);len=clamp(Math.round((want*carT/((BAL.crew[si]||1.3)*BAL.slack(n,si))+12)/5)*5,80,boss==='show'?120:160)}
  const cap=(len-12)/carT*(BAL.crew[si]||1.3);
- const cars=Math.max(3,Math.round(cap*BAL.slack(n)*1));
+ const cars=Math.max(3,Math.round(cap*BAL.slack(n,si)*1));
  const pm=clamp(carT*(2.2-n*.015)/32,1,3.5);
  const R1=sh.rule||{},f=[.4,.6,.8].map(x=>(x+Math.min(.06,n*.002))*(n<=3?(si===0?.75:.82):1)*(R1.econ==='retainer'?.85:1));
  let t;
  if(g==='earn'||g==='vip')t=f.map(x=>Math.max(50,r50(cars*avgPay*x)));
  else if(g==='cars'||g==='noWalk')t=f.map(x=>Math.max(1,Math.round(cars*x)));
  else if(g==='paint'){const t3=Math.max(2,Math.round(cars*.45));t=[1,Math.max(1,t3-1),t3]}
- else t=[2,3,4].map(x=>Math.min(x+Math.floor(n/15)+(si>=2?1:0),Math.max(2,cars-3+x)));
+ else t=[2,3,4].map(x=>Math.min(x+(si>=2?1:0),Math.max(2,cars-3+x)));
  const custN=cars,strict=n>shopNLV(si)*2/3,ratio=strict?1:.9;
  return LVC[key]={si,n,boss,jobs,tks,len,spawn:Math.max(3,(len-carT-10)/Math.max(1,custN-1))*(sh.id==='ocean'&&n===29?.85:1),carT,pm,drain,types,g,t,custN,strict,ratio};
 }
@@ -1941,12 +1941,12 @@ const PANEL=`<rect x="34" y="46" width="240" height="150" rx="18" fill="#0a0f28"
 function startMG(c,j){
  const ov=$('#mg');c.mg=true;ov.hidden=false;
  ov.innerHTML=`<div class="mgbox"><h2 class="ribbon">${esc(JL(j.k,c).n)}</h2><div class="mghead">${esc(c.cust?c.name+"'s":'Your')} ${esc(mdl(c.model).name)}${isBike(c)?': fuel tank':''}</div><p class="mgtip" id="mgtip"></p><div class="stage" id="stage"></div><div class="mgbar"><i id="mgp"></i></div><div class="mgfoot"><span id="mgt" class="pop"></span><button class="btn ghost" data-act="mgquit">Step away</button></div></div>`;
- ensureLearn();let t0=performance.now(),lim=14,fin=false,wait=!S.practiced[j.k]&&!!LESSON[j.k];const cl=[];
+ ensureLearn();let t0=performance.now(),lim=14,fin=false,wait=!S.practiced[j.k]&&!!LESSON[j.k];const cl=[],tOpen=performance.now(),lesson=wait;
  const x={car:c,job:j,stage:$('#stage'),
   tip:s=>{$('#mgtip').textContent=s},prog:p=>{$('#mgp').style.width=clamp(p,0,1)*100+'%'},
   el:()=>(performance.now()-t0)/1000,noLimit:()=>{lim=0},timeLimit:s=>{lim=x.el()+s},cleanup:f=>cl.push(f),
   close:()=>{if(fin)return;fin=true;loopOff();clearInterval(iv);cl.forEach(f=>f());ov.hidden=true;ov.innerHTML='';c.mg=false;if(D){D.mg=null;D.dirty=true;setTimeout(flushPending,0)}},
-  done:q=>{if(fin)return;if(LESSON[j.k]){S.practiced[j.k]=1;save()}x.close();finishJob(c,j,q)},quit:()=>x.close()};
+  done:q=>{if(fin)return;if(!lesson){const sec=(performance.now()-tOpen)/1000;if(sec<120){S.jt=S.jt||{};const a=S.jt[j.k]||[0,0];a[0]=a[1]?a[0]*.85+sec*.15:sec;a[1]++;S.jt[j.k]=a}}if(LESSON[j.k]){S.practiced[j.k]=1;save()}x.close();finishJob(c,j,q)},quit:()=>x.close()};
  const iv=setInterval(()=>{if(modalOpen())return;const tEl=$('#mgt');if(!tEl)return;if(wait){t0=performance.now();tEl.textContent='Practice: no clock';return}if(lim){const r=lim-x.el();tEl.textContent=r>0?`${Math.ceil(r)} s`:'';if(r<=0){toast('Rushed it','bad');x.done(.55)}}else tEl.textContent=''},100);
  if(D.L.si===0&&D.n===29){const fi=setInterval(()=>{if(modalOpen())return;ov.classList.add('dim');sfx('event-flicker',.6);if(!D.flickTold){D.flickTold=1;const fm=document.createElement('div');fm.className='flickmsg';fm.textContent='Power flicker! The lights come back in a second.';ov.appendChild(fm);setTimeout(()=>fm.remove(),2600)}setTimeout(()=>ov.classList.remove('dim'),1500)},5200);cl.push(()=>{clearInterval(fi);ov.classList.remove('dim')})}
  D.mg=x;(G[j.k]||G.parts)(x);
