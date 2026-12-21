@@ -49,6 +49,7 @@ h1,h2,h3{margin:0;line-height:1.05;font-weight:400}
 .newcard h2{font-size:30px;line-height:1.1;margin:6px 0 0}.newcard p{font-size:21px;line-height:1.45;margin:0 0 6px}
 .newbox{color:#141a33;text-shadow:none;background:#fff4cf;border:3px solid #ffc93c;border-radius:14px;padding:10px 12px;margin:6px 0 10px}.newbox b{font-size:18px;display:block}.newbox p{font-size:17px;line-height:1.4;margin:4px 0 0}
 .updbar{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:95;display:flex;gap:14px;align-items:center;white-space:nowrap;background:#141a33;color:#fff;border:3px solid #ffc93c;border-radius:999px;padding:8px 8px 8px 22px;font-size:19px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.4);animation:nbin .35s ease-out}.updbar[hidden]{display:none}.updbar .btn{margin:0;padding:8px 18px}
+.langs{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.langs .btn{min-width:180px;font-size:22px;padding:14px 22px}
 .nbanner{position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:90;background:#141a33;color:#fff;border:3px solid #ffc93c;border-radius:999px;padding:10px 22px;font-size:20px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.35);animation:nbin .35s ease-out;transition:opacity .5s}.nbanner small{color:#ffc93c;text-transform:uppercase;letter-spacing:.08em;font-size:13px;margin-right:6px}.nbanner.out{opacity:0}@keyframes nbin{from{transform:translate(-50%,-30px);opacity:0}}
 .flickmsg{position:absolute;left:50%;top:34%;transform:translateX(-50%);z-index:20;background:rgba(20,26,51,.92);color:#ffe27a;font-size:22px;font-weight:800;padding:10px 18px;border-radius:14px;border:3px solid #ffc93c;pointer-events:none;text-align:center}
 .cfbox{position:fixed;inset:0;pointer-events:none;z-index:99;overflow:hidden}.cfbox i{position:absolute;top:-24px;border-radius:2px;animation:cfall 2s cubic-bezier(.2,.6,.4,1) forwards}@keyframes cfall{to{transform:translate(var(--dx),110vh) rotate(var(--rz))}}
@@ -749,6 +750,51 @@ img.av{border-radius:50%;object-fit:cover;object-position:center 18%;background:
   <div id="modal" class="ov" hidden></div>
   <div id="toasts"></div>
 </div>
+<script src="lang/es.js"></script>
+<script>
+/* ===== Languages: English is written in the game; other languages translate what is on screen. Add one by adding a file in lang/ and a line here. ===== */
+window.LANGS={en:'English',es:'Español'};
+window.LANG=(()=>{try{const l=localStorage.getItem('shopManager.lang');return l&&window.LANGS[l]?l:'en'}catch(e){return 'en'}})();
+(()=>{const L=window.LANG,src=L!=='en'&&window.I18N&&window.I18N[L];document.documentElement.lang=L;
+ window.tr=t=>t;if(!src)return;
+ const ex=new Map(),lc=new Map(),pat=[],cache=new Map();
+ const esc=x=>x.replace(/[.*+?^$()|[\]\\]/g,'\\$&');
+ for(const k in src){const v=src[k];if(/\{\d\}/.test(k)){const lit=k.replace(/\{\d\}/g,'');if(!/[A-Za-z]{2}/.test(lit))continue;
+   const order=[];const re=new RegExp('^'+k.split(/(\{\d\})/).map(p=>{const m=p.match(/^\{(\d)\}$/);if(m){order.push(+m[1]);return '([\\s\\S]*?)'}return esc(p)}).join('')+'$');
+   pat.push({re,order,v,w:lit.length})}else{ex.set(k,v);lc.set(k.toLowerCase(),v)}}
+ pat.sort((a,b)=>b.w-a.w);
+ const isName=x=>/^[A-Z][\w'’.\-]*( [A-Z0-9][\w'’.\-]*){0,2}$/.test(x);
+ function core(c){
+  if(ex.has(c))return ex.get(c);
+  const l=lc.get(c.toLowerCase());if(l!=null)return /^[a-z]/.test(c)?l.charAt(0).toLowerCase()+l.slice(1):l;
+  let m=c.match(/^([\s\S]*?[A-Za-z][\s\S]*?)([.!:,]+)$/);if(m){const r=core2(m[1]);if(r!=null)return r+m[2]}
+  m=c.match(/^([.,:;·•\-–—()\s]+)([\s\S]+)$/);if(m){const r=core2(m[2]);if(r!=null)return m[1]+r}
+  m=c.match(/^([^A-Za-z]+)([A-Za-z][\s\S]*)$/);if(m&&!/\d$/.test(m[2])){const r=core2(m[2]);if(r!=null)return m[1]+r}
+  m=c.match(/^([\s\S]*[A-Za-z.!?])(\s*[^A-Za-z]+)$/);if(m){const r=core2(m[1]);if(r!=null)return r+m[2]}
+  if(/, /.test(c)&&c.length<120){const ps=c.split(', ');const rs=ps.map(x=>/[A-Za-z]{2}/.test(x)?core2(x):x);if(rs.every(r=>r!=null))return rs.join(', ')}
+  for(const p of pat){const mm=c.match(p.re);if(!mm)continue;const parts=[];let ok=true;
+   for(let i=1;i<mm.length;i++){const x=mm[i];if(!/[A-Za-z]{2}/.test(x)){parts[i]=x;continue}const r=piece(x);if(r==null){if(isName(x.trim())||/^[a-z]+$/.test(x.trim())&&x.trim().length<=2){parts[i]=x;continue}ok=false;break}parts[i]=r}
+   if(ok)return p.v.replace(/\{(\d)\}/g,(_,n)=>{const i=p.order.indexOf(+n);return i<0?'':(parts[i+1]??'')})}
+  return null}
+ function core2(c){const k='\u0001'+c;if(cache.has(k))return cache.get(k);cache.set(k,null);const r=core(c);cache.set(k,r);return r}
+ function piece(x){const m=x.match(/^(\s*)([\s\S]*?)(\s*)$/);const r=core2(m[2]);return r==null?null:m[1]+r+m[3]}
+ const tr=t=>{if(!t||!/[A-Za-z]/.test(t))return t;if(cache.has(t)){const r=cache.get(t);return r==null?t:r}
+  const m=t.match(/^(\s*)([\s\S]*?)(\s*)$/),r0=core2(m[2].replace(/\s+/g,' ')),r=r0==null?null:m[1]+r0+m[3];cache.set(t,r);return r==null?t:r};
+ window.tr=tr;
+ const SKIP=/^(SCRIPT|STYLE|TEXTAREA|INPUT)$/,ATTR=['placeholder','title','aria-label','alt'];
+ function walk(n){if(n.nodeType===3){const v=n.data,r=tr(v);if(r!==v)n.data=r;return}
+  if(n.nodeType!==1||n.classList&&n.classList.contains('notr'))return;
+  for(const a of ATTR){const v=n.getAttribute&&n.getAttribute(a);if(v){const r=tr(v);if(r!==v)n.setAttribute(a,r)}}
+  if(SKIP.test(n.nodeName))return;
+  for(let c=n.firstChild;c;c=c.nextSibling)walk(c)}
+ window.trWalk=walk;
+ const start=()=>{walk(document.body);document.title=tr(document.title);
+  new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData'){const p=m.target.parentNode;if(p&&SKIP.test(p.nodeName))continue;const v=m.target.data,r=tr(v);if(r!==v)m.target.data=r}
+   else if(m.type==='attributes'){const v=m.target.getAttribute(m.attributeName);if(v){const r=tr(v);if(r!==v)m.target.setAttribute(m.attributeName,r)}}
+   else for(const a of m.addedNodes)walk(a)}}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});
+  let t0=document.title;setInterval(()=>{if(document.title!==t0){document.title=tr(document.title);t0=document.title}},2000)};
+ document.readyState==='loading'?document.addEventListener('DOMContentLoaded',start):start()})();
+</script>
 <script>
 {
 'use strict';
@@ -887,6 +933,15 @@ const ownName=()=>`${pName()}'s Shop`;
 const ownSign=()=>`${pName().toUpperCase()}'S`;
 const BADW=['fuck','shit','bitch','cunt','dick','cock','pussy','nigg','fag','slut','whore','rape','nazi','penis','vagina','asshole','bastard','damn'];
 function cleanName(v){v=String(v||'').replace(/[^A-Za-z0-9 .'\-]/g,'').replace(/\s+/g,' ').trim().slice(0,12);if(!v)return '';const l=v.toLowerCase().replace(/[^a-z]/g,'');return BADW.some(w=>l.includes(w))?null:v}
+function langSet(){try{return !!localStorage.getItem('shopManager.lang')}catch(e){return true}}
+let LANGPEND=false;
+function askLang(then,canCancel){const L=window.LANGS;
+ modal(`<h2 class="notr">Language · Idioma</h2><p class="notr" style="margin:0 0 12px">Pick your language · Elige tu idioma</p><div class="langs">${Object.keys(L).map(k=>`<button class="btn big notr ${k===window.LANG?'pri':''}" data-act="pickLang" data-l="${k}">${L[k]}</button>`).join('')}</div>`,canCancel?[{t:'Cancel'}]:[]);
+ askLang.then=then}
+function pickLang(l){try{localStorage.setItem('shopManager.lang',l)}catch(e){}closeModal();
+ if(l!==window.LANG){if(D&&!D.over){LANGPEND=true;toast(l==='es'?'El idioma cambia después de este turno.':'Language changes after this shift.');return}if(S)save();location.reload();return}
+ const t=askLang.then;askLang.then=null;if(t)t()}
+setInterval(()=>{if(LANGPEND&&!D){if(S)save();location.reload()}},1000);
 function askName(then,again){
  modal(`<h2>${again?'Change your name':'Welcome, kid'}</h2><div class="rusty"><img class="av big rface" src="art/people/rusty-happy.webp?v=1215" alt="Rusty"><p>${again?'What should the sign say?':"I'm Rusty. This old garage is yours now. What do I call you?"}</p></div><input id="pname" class="nin" maxlength="12" autocomplete="off" placeholder="Your name" value="${esc(S.pname||'')}"><p class="note" id="pnote">Someday your own shop will carry this name.</p>`,
   [{t:again?'Save':"That's me",cls:'pri',keep:true,f:()=>{const v=cleanName($('#pname').value);if(v===null){$('#pnote').textContent='Try a different name.';sfx('not-enough');return}
@@ -1106,7 +1161,7 @@ const BUYERS=['Private buyer','Lakeside Auto Sales','Online flipper','Weekend co
 /* ---------- state ---------- */
 const KEY='shopManager.v1';
 /* ---------- sound ---------- */
-const SFXN=['coin-payday','coin-single','combo','cust-arrive','cust-walkout','fuel-fill','gem','handoff','mood-angry','mood-happy','mood-love','not-enough','pip-fill','shop-buy-once','shop-locked','shop-max','shop-select','shop-upgrade','tip-big','ui-back','ui-tab','ui-tap','mood-happy-m','mood-love-m','mood-angry-m','job-bolt','job-brush-loop','job-buff-loop','job-chain','job-da-loop','job-done','job-foam','job-glass-seat','job-gun-click','job-hammer','job-hand-sand','job-hydraulic-loop','job-panel','job-pdr-tap','job-puller-pop','job-ratchet','job-rinse-loop','job-sealant','job-spray-loop','job-squeegee'];
+const SFXN=['park-clean','park-bump','scan-pulse','bet-won','bet-lost','gauge-rise','gauge-air-loop','gauge-lamp-loop','job-tape','job-pinstripe','paint-depth','dent-crease','dent-cavein','event-rushhour','event-flicker','event-inspector','event-rescue','event-cheer','event-camera','coin-payday','coin-single','combo','cust-arrive','cust-walkout','fuel-fill','gem','handoff','mood-angry','mood-happy','mood-love','not-enough','pip-fill','shop-buy-once','shop-locked','shop-max','shop-select','shop-upgrade','tip-big','ui-back','ui-tab','ui-tap','mood-happy-m','mood-love-m','mood-angry-m','job-bolt','job-brush-loop','job-buff-loop','job-chain','job-da-loop','job-done','job-foam','job-glass-seat','job-gun-click','job-hammer','job-hand-sand','job-hydraulic-loop','job-panel','job-pdr-tap','job-puller-pop','job-ratchet','job-rinse-loop','job-sealant','job-spray-loop','job-squeegee'];
 let AC=null;const SB={},SLAST={};
 function audioInit(){if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}
  SFXN.forEach(n=>fetch(`sfx/${n}.mp3`).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>AC.decodeAudioData(b,ok,no))).then(buf=>SB[n]=buf).catch(()=>{}))}
@@ -1636,7 +1691,7 @@ function tick(dt){
  D.t+=dt;const L=D.L;
  if(D.t<D.len-10&&(D.total||0)<L.custN){D.spawnIn-=dt;if(D.spawnIn<=0){if(D.lot.length<4){D.lot.push(spawnCustomer());if(lad(4,29)&&!L.boss&&D.lot.length<4&&(D.total||0)<L.custN&&Math.random()<.3){D.lot.push(spawnCustomer());toast('Two clients at once')}
    if(lad(2,23)&&!L.boss&&D.lot.length<4&&(D.total||0)<L.custN&&Math.random()<.25){D.forceFs=true;D.lot.push(spawnCustomer());toast('Two full-service cars at once')}
-   if(L.si===0&&L.n>=17&&!L.boss&&D.lot.length<4&&(D.total||0)<L.custN&&Math.random()<.35){D.lot.push(spawnCustomer());toast('Rush hour: two at once')}D.dirty=true;sfx('cust-arrive',.6)}D.spawnIn=L.spawn*spawnMul()*(D.buzz?.8:1)+R(0,2.5)}}
+   if(L.si===0&&L.n>=17&&!L.boss&&D.lot.length<4&&(D.total||0)<L.custN&&Math.random()<.35){D.lot.push(spawnCustomer());sfx('event-rushhour',.8);toast('Rush hour: two at once')}D.dirty=true;sfx('cust-arrive',.6)}D.spawnIn=L.spawn*spawnMul()*(D.buzz?.8:1)+R(0,2.5)}}
  {const clear=D.t>3&&!D.lot.length&&!D.bays.some(c=>c&&c.cust)&&!D.queue.length&&!D.mg&&!modalOpen()&&!(D.vipDue||(!D.vipSpawned&&D.t<=12));
   if(clear){const allIn=(D.total||0)>=L.custN&&!D.vipDue,closing=D.t>=D.len-10;
    if(allIn||closing){D.early=Math.max(0,Math.round(D.len-D.t));toast(D.done?'Last customer served. Closing up early!':'No more customers today.','cash');D.t=D.len;endShift();return}
@@ -1663,7 +1718,7 @@ function tick(dt){
  }
  if(lad(4,23)&&!L.boss&&!D.fran&&D.t>D.len*.35&&!D.mg&&!modalOpen()){D.fran=1;const inc=r50(900*SHOPS[L.si].pay),fix=r50(inc*.3);
   modal(`<h2>Your second site</h2><p>The franchise site botched a job today and the client is on the phone.</p><p>Send help and keep today's income, or let it go.</p>`,[{t:`Send help (${money(fix)}), keep ${money(inc)}`,cls:'pri',f:()=>{S.cash+=inc-fix;D.earned+=inc-fix;toast(`Second site: +${money(inc-fix)}`,'cash')}},{t:'Let it go. No income today',f:()=>toast('The second site earned nothing today','bad')}])}
- if(lad(2,19)&&!L.boss&&!D.insp&&D.t>D.len*.5&&!D.mg&&!modalOpen()&&(D.qs||[]).length>=2){D.insp=1;const sc=avg(D.qs),amt=r50(350*SHOPS[L.si].pay);
+ if(lad(2,19)&&!L.boss&&!D.insp&&D.t>D.len*.5&&!D.mg&&!modalOpen()&&(D.qs||[]).length>=2){D.insp=1;sfx('event-inspector',.8);const sc=avg(D.qs),amt=r50(350*SHOPS[L.si].pay);
   if(sc>=.85){S.cash+=amt;D.earned+=amt;modal(`<h2>The inspector</h2><p>A surprise visit. The inspector walks every room and likes what he sees: clean work all shift.</p><p>Bonus: <b class="money">${money(amt)}</b></p>`,[{t:'Back to work',cls:'pri'}])}
   else{const f=Math.round(amt/2);S.cash-=f;D.earned-=f;modal(`<h2>The inspector</h2><p>A surprise visit. The inspector found sloppy work today.</p><p>Fine: <b class="money">${money(f)}</b>. Keep jobs at Good or better.</p>`,[{t:'Back to work',cls:'pri'}])}}
  if(D.t>=D.len)endShift();
@@ -1715,10 +1770,10 @@ function deliver(i,auto){
   if(lad(4,25)&&c.reg&&q<.85+.03*c.reg){tip=0;setTimeout(()=>toast('Your repeat client expected better than last time','bad'),600)}}
  if(c.rival&&!auto){if(c.jobs.every(j=>j.q>=.85)){tip*=2;setTimeout(()=>toast('Even your rival is impressed. Double tip','cash'),600)}else{tip=0;setTimeout(()=>toast('Your rival found a flaw. No tip','bad'),600)}}
  if(c.sp==='mom'){const dj=c.jobs.find(j=>j.k==='detail');if(dj&&dj.q>=.85)tip*=2}
- if(c.sp==='chef'&&!auto){D.lot.forEach(o=>o.pat=Math.min(1,o.pat+.25));setTimeout(()=>toast('Free tacos! Everyone waiting cheers up','cash'),700)}
+ if(c.sp==='chef'&&!auto){D.lot.forEach(o=>o.pat=Math.min(1,o.pat+.25));setTimeout(()=>sfx('event-cheer',.7),600);setTimeout(()=>toast('Free tacos! Everyone waiting cheers up','cash'),700)}
  if(R0.econ==='retainer'&&!auto&&q<.8){D.sub=(D.sub||0)+1;setTimeout(()=>toast(`The service writer marks it down (${D.sub}/3)`,'bad'),900)}
  if(!auto){D.combo=D.t-D.lastDel<comboWin()?D.combo+1:0;D.lastDel=D.t;D.maxCombo=Math.max(D.maxCombo,D.combo+1);if(D.combo+1>=4&&!D.comboCh){D.comboCh=true;chal('combo')}}
- if(c.cam&&!auto){if(q>=.9){tip*=2;setTimeout(()=>toast('That looked great on camera. Double tip','cash'),600)}else if(q<.75){tip=0;q*=.8;setTimeout(()=>toast('That made the evening news. Ouch','bad'),600)}}
+ if(c.cam&&!auto){sfx('event-camera',.9);if(q>=.9){tip*=2;setTimeout(()=>toast('That looked great on camera. Double tip','cash'),600)}else if(q<.75){tip=0;q*=.8;setTimeout(()=>toast('That made the evening news. Ouch','bad'),600)}}
  if(c.mayor&&!auto){if(c.jobs.every(j=>j.q>=.95)){tip=Math.max(tip,c.est*.18)*3;setTimeout(()=>toast('The mayor is delighted. Huge tip','cash'),600)}else{tip=0;q*=.85;setTimeout(()=>toast('The mayor expected Perfect work. No tip','bad'),600)}}
  const bonus=auto?0:Math.min(.25,D.combo*.05)+Math.min(.3,(D.pstreak||0)*.05)+(D.crowd||0)*.2,pay=Math.round((c.est*q+tip)*(1+bonus)*(D.replay?REPLAYPAY:1));
  S.cash+=pay;D.earned+=pay;D.done++;S.stats.cars++;book(c.model,'fixed');chal('cars');
@@ -1730,7 +1785,7 @@ function deliver(i,auto){
 function finishJob(c,j,q){
  if(c.cust&&c.type==='ins'&&lad(1,9)&&q<.7&&!j.back){j.back=1;D.dirty=true;c.pat=Math.max(.05,c.pat-.05);toast('The adjuster sent it back. Do that job again','bad');return flushPending()}
  j.done=true;j.q=Math.round(q*100)/100;D.dirty=true;(D.qs=D.qs||[]).push(q);if(q>=.85)sfx('job-done',.55,.15);
- if(lad(1,1)){const fair=D.L.si===1&&D.n===29?2:1;D.crowd=clamp((D.crowd||0)+(q>=.95?.12*fair:q<.7?-.15:0),0,1)}
+ if(lad(1,1)){const fair=D.L.si===1&&D.n===29?2:1,c0=D.crowd||0;D.crowd=clamp(c0+(q>=.95?.12*fair:q<.7?-.15:0),0,1);if(c0<1&&D.crowd>=1)sfx('event-cheer',.8)}
  if(lad(1,15)&&j.k==='body'&&q>=.95&&c.issue==='door ding'){const pj=c.jobs.find(o=>o.k==='paint'&&!o.done);if(pj){pj.done=true;pj.q=1;setTimeout(()=>toast('Paintless repair. No paint needed','cash'),500)}}
  toast(q>=.95?'Perfect':q>=.85?'Clean work':q>=.7?'It will buff out':'Rough job',q>=.7?'cash':'bad');
  if(c.cust&&q<.7){c.pat=Math.max(.05,c.pat-.12);sfxC('mood-angry',c,.7,.25);setTimeout(()=>toast(`${c.name} saw that. Patience drops`,'bad'),500)}
@@ -1742,7 +1797,7 @@ function tapLot(id,bay,clean){
  const c=D.lot.find(x=>x.id===id);if(!c)return;
  const i=bay>=0&&D.bays[bay]===null?bay:D.bays.indexOf(null);if(i<0)return toast('Every bay is full','bad');
  D.lot.splice(D.lot.indexOf(c),1);D.bays[i]=c;c.enter=bay>=0?'drop':true;c.pat=Math.min(1,c.pat+checkIn()+(clean?PARKBONUS:0));D.dirty=true;
- if(clean){D.parks=(D.parks||0)+1;toast('Clean park! Customer is happy to wait a bit longer','cash')}
+ if(clean){D.parks=(D.parks||0)+1;sfx('park-clean',.8);toast('Clean park! Customer is happy to wait a bit longer','cash')}else if(bay>=0)sfx('park-bump',.7)
 }
 const lad=(si,n)=>!!(D&&D.L&&(D.L.si>si||(D.L.si===si&&D.n>=n)));
 const PARKBONUS=.1;let PK=null,pkNoClick=0;
@@ -1848,7 +1903,7 @@ function tutCoach(){let el=$('#coach');const T=D&&D.tut;const st=T&&T.on&&TUT[T.
  el.hidden=false;const r=tg.getBoundingClientRect(),ring=el.querySelector('.cring'),hand=el.querySelector('.hand'),bub=el.querySelector('.cbub');
  Object.assign(ring.style,{left:r.left-6+'px',top:r.top-6+'px',width:r.width+12+'px',height:r.height+12+'px'});
  Object.assign(hand.style,{left:r.left+r.width/2-18+'px',top:r.top+r.height/2+'px'});
- const p=bub.querySelector('p');if(p.textContent!==st.t)p.textContent=st.t;
+ const p=bub.querySelector('p');{const tt=tr(st.t);if(p.textContent!==tt)p.textContent=tt}
  const below=r.top<innerHeight/2;bub.style.top=below?Math.min(innerHeight-170,r.bottom+40)+'px':'';bub.style.bottom=below?'':Math.max(10,innerHeight-r.top+20)+'px'}
 function tutEnd(skip){const T=D.tut;if(!T||!T.on)return;S.seen.tut1=1;save();const el=$('#coach');if(el)el.remove();
  const fin=()=>{T.on=false;D.spawnIn=1.5;D.dirty=true};
@@ -1858,18 +1913,18 @@ function live(){
  {const cr=$('#crowd'),on=lad(1,1);if(cr.hidden===on)cr.hidden=!on;if(on)cr.querySelector('b').style.width=Math.round((D.crowd||0)*100)+'%';const rb=$('#resc'),ron=lad(1,19)&&!D.L.boss;if(rb.hidden===ron)rb.hidden=!ron}
  const left=Math.max(0,D.len-D.t);
  $('#hclock').style.width=(left/D.len*100)+'%';$('#clk').classList.toggle('late',left<15);
- {const tt=`${Math.ceil(left)} s left · Served ${D.done}/${custTot()}`;if($('#htime').textContent!==tt)$('#htime').textContent=tt}
+ {const tt=tr(`${Math.ceil(left)} s left · Served ${D.done}/${custTot()}`);if($('#htime').textContent!==tt)$('#htime').textContent=tt}
  const L=D.L,Gl=GOALS[L.g],v=Gl.v(),st=starsNow(L),nx=L.t[Math.min(st,2)];
  const e=$('#hearn'),et=`${Gl.f(v)} / ${Gl.f(nx)}`;if(e.textContent!==et)e.textContent=et;e.classList.toggle('hit',st>=3);
- const tg=GSHORT[L.g];if($('#htarget').textContent!==tg)$('#htarget').textContent=tg;
+ const tg=tr(GSHORT[L.g]);if($('#htarget').textContent!==tg)$('#htarget').textContent=tg;
  const hs=$('#hst');if(hs.dataset.n!==String(st)){hs.dataset.n=st;hs.innerHTML=[0,1,2].map(k=>STARI(k<st,16)).join('')}
  const all=[...D.lot,...D.bays.filter(Boolean)];
  for(const el of document.querySelectorAll('[data-pat]')){const c=all.find(x=>x.id===+el.dataset.pat);if(!c)continue;el.style.width=clamp(c.pat,0,1)*100+'%';el.className=c.pat<.25?'low':c.pat<.5?'mid':''}
  for(const el of document.querySelectorAll('[data-mood]')){const c=all.find(x=>x.id===+el.dataset.mood);if(c){const m=moodOf(c.pat);if(el.dataset.m!==m){if(el.dataset.m&&m==='angry')sfxC('mood-angry',c,.7);el.dataset.m=m;el.src=`art/ui/mood-${m}.webp`}}}
  for(const el of document.querySelectorAll('[data-mouth]')){const c=all.find(x=>x.id===+el.dataset.mouth);if(c){const d=mouthD(c.pat);if(el.getAttribute('d')!==d)el.setAttribute('d',d)}}
- for(const el of document.querySelectorAll('[data-st]')){const t=bayStatus(D.bays[+el.dataset.st]);if(el.textContent!==t)el.textContent=t}
+ for(const el of document.querySelectorAll('[data-st]')){const t=tr(bayStatus(D.bays[+el.dataset.st]));if(el.textContent!==t)el.textContent=t}
  const h=D.bays.some(c=>c&&isDone(c))?'Tap a finished car to hand over the keys. Quick handoffs chain a combo.':D.lot.length&&D.bays.includes(null)?'Drag a waiting car into a free bay. Park it square in the box for a bonus.':D.bays.some(c=>c)?'Tap a bay to work its next job. Watch the patience bars.':'Customers are on the way.';
- const hn=$('#hint');if(hn.textContent!==h)hn.textContent=h;
+ const hn=$('#hint'),h2=tr(h);if(hn.textContent!==h2)hn.textContent=h2;
 }
 
 /* ---------- mini-games ---------- */
@@ -1893,7 +1948,7 @@ function startMG(c,j){
   close:()=>{if(fin)return;fin=true;loopOff();clearInterval(iv);cl.forEach(f=>f());ov.hidden=true;ov.innerHTML='';c.mg=false;if(D){D.mg=null;D.dirty=true;setTimeout(flushPending,0)}},
   done:q=>{if(fin)return;if(LESSON[j.k]){S.practiced[j.k]=1;save()}x.close();finishJob(c,j,q)},quit:()=>x.close()};
  const iv=setInterval(()=>{if(modalOpen())return;const tEl=$('#mgt');if(!tEl)return;if(wait){t0=performance.now();tEl.textContent='Practice: no clock';return}if(lim){const r=lim-x.el();tEl.textContent=r>0?`${Math.ceil(r)} s`:'';if(r<=0){toast('Rushed it','bad');x.done(.55)}}else tEl.textContent=''},100);
- if(D.L.si===0&&D.n===29){const fi=setInterval(()=>{if(modalOpen())return;ov.classList.add('dim');if(!D.flickTold){D.flickTold=1;const fm=document.createElement('div');fm.className='flickmsg';fm.textContent='Power flicker! The lights come back in a second.';ov.appendChild(fm);setTimeout(()=>fm.remove(),2600)}setTimeout(()=>ov.classList.remove('dim'),1500)},5200);cl.push(()=>{clearInterval(fi);ov.classList.remove('dim')})}
+ if(D.L.si===0&&D.n===29){const fi=setInterval(()=>{if(modalOpen())return;ov.classList.add('dim');sfx('event-flicker',.6);if(!D.flickTold){D.flickTold=1;const fm=document.createElement('div');fm.className='flickmsg';fm.textContent='Power flicker! The lights come back in a second.';ov.appendChild(fm);setTimeout(()=>fm.remove(),2600)}setTimeout(()=>ov.classList.remove('dim'),1500)},5200);cl.push(()=>{clearInterval(fi);ov.classList.remove('dim')})}
  D.mg=x;(G[j.k]||G.parts)(x);
  if(wait){const st=$('#stage'),gh=document.createElement('div');gh.className='mghost g-'+LESSON[j.k].g;gh.innerHTML='<i class="hand">&#128070;</i>';st.appendChild(gh);
   const go=()=>{if(!wait)return;wait=false;t0=performance.now();gh.remove();st.removeEventListener('pointerdown',go,true)};st.addEventListener('pointerdown',go,true);cl.push(()=>st.removeEventListener('pointerdown',go,true))}
@@ -1943,7 +1998,7 @@ function dentCrease(x){
  drag(svg,{down:p=>{if(over)return;const [kx,ky]=pt();on=Math.hypot(p.x-kx,p.y-ky)<=28;if(!on)x.tip('Start on the yellow dot.')},
   move:p=>{if(!on||over)return;const u=clamp(((p.x-sx)*dx+(p.y-sy)*dy)/(len*len),0,1),dev=Math.abs((p.x-sx)*dy-(p.y-sy)*dx)/len;
    if(u>t){sum+=dev*(u-t);t=u}const [kx,ky]=pt();at(kn,{cx:kx,cy:ky,fill:dev<=pw?'#3ddc84':dev<=pw+7?'#ffc21a':'#ff5a6a'});at(q('cr'),{x1:kx,y1:ky});at(q('cr2'),{x1:kx,y1:ky+5});x.prog(t);
-   if(t>=.97){over=true;const mean=sum/t+lifts*3,k=band(mean,pw,7);at(q('cr'),{opacity:k==='r'?.3:0});at(q('cr2'),{opacity:0});at(kn,{opacity:0});stamp(svg,k,cx,cy-22);gradeEnd(x,[k])}},
+   if(t>=.97){over=true;const mean=sum/t+lifts*3,k=band(mean,pw,7);at(q('cr'),{opacity:k==='r'?.3:0});at(q('cr2'),{opacity:0});at(kn,{opacity:0});if(k!=='r')sfx('dent-crease',.8);stamp(svg,k,cx,cy-22);gradeEnd(x,[k])}},
   up:()=>{if(on&&!over){on=false;lifts++;x.tip('Keep going from the dot. Lifting off costs you.')}}});
 }
 /* Cave-in: hold on the dent, a ring closes in, let go when it lands on the green. Two pops. */
@@ -1954,7 +2009,7 @@ function dentCave(x){
  const svg=stageSVG(x,PANEL+`<g id="dn"><ellipse id="de" cx="${cx}" cy="${cy}" rx="56" ry="44" fill="url(#dg)"/><path id="dh" d="M${cx-38} ${cy+26} Q${cx} ${cy+46} ${cx+38} ${cy+26}" stroke="#fff" stroke-opacity=".45" stroke-width="3" fill="none" stroke-linecap="round"/></g><circle cx="${cx}" cy="${cy}" r="${T}" fill="none" stroke="#3ddc84" stroke-width="${gw*2}" opacity=".5"/><circle cx="${cx}" cy="${cy}" r="${T}" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 5" opacity=".9"/><circle id="rg" cx="${cx}" cy="${cy}" r="100" fill="none" stroke="#fff" stroke-width="5" opacity="0"/>`,pgrad(x.car.color)+DG);
  const q=id=>svg.querySelector('#'+id),rg=q('rg'),speed=()=>62+st*14+Math.min(20,(D?D.n:1)*.8);
  const release=()=>{if(!hold||over)return;hold=false;at(rg,{opacity:0});if((performance.now()-t0)<180)return;
-  const k=band(Math.abs(r-T),gw);ks.push(k);stamp(svg,k,cx,cy-52);st++;
+  const k=band(Math.abs(r-T),gw);ks.push(k);if(k!=='r')sfx('dent-cavein',.8);stamp(svg,k,cx,cy-52);st++;
   if(st>=2){over=true;at(q('dn'),{opacity:k==='r'?.3:0});return gradeEnd(x,ks)}
   at(q('de'),{rx:34,ry:26});at(q('dh'),{opacity:0});x.prog(.5);x.tip(k==='r'?(r>T?'Too early. One more, wait for the green.':'Too late. One more, the ring comes in faster.'):'Good pop. One more, the ring comes in faster.')};
  const loop=()=>{if(hold){r=100-(performance.now()-t0)/1000*speed();if(r<=T-gw-14)release();else at(rg,{r,opacity:1,stroke:Math.abs(r-T)<=gw?'#3ddc84':'#fff'})}raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop);
@@ -2023,7 +2078,7 @@ ${FI?`<mask id="${fmId}" maskUnits="userSpaceOnUse" x="0" y="0" width="300" heig
  if(bike){x.stage.querySelector('#sw').hidden=true;pa.style.display='none';
   const bp=svg.querySelector('path[d^="M38 150"]'),L=bp.getTotalLength(),pts=Array.from({length:44},(_,i)=>bp.getPointAtLength(i/44*L)),got=new Set(),fl=svg.querySelector('#ftl');
   fl.innerHTML=pts.map((p,i)=>`<circle data-t="${i}" cx="${p.x}" cy="${p.y}" r="3" fill="#fff" opacity=".9"/>`).join('');
-  x.tape=p=>{pts.forEach((q,i)=>{if(!got.has(i)&&Math.hypot(p.x-q.x,p.y-q.y)<16){got.add(i);const d=fl.querySelector(`[data-t="${i}"]`);at(d,{r:4.5,fill:'#2f6fff',stroke:'#141a33','stroke-width':1.2})}});
+  x.tape=p=>{pts.forEach((q,i)=>{if(!got.has(i)&&Math.hypot(p.x-q.x,p.y-q.y)<16){if(!got.size)sfx('job-tape',.7);got.add(i);const d=fl.querySelector(`[data-t="${i}"]`);at(d,{r:4.5,fill:'#2f6fff',stroke:'#141a33','stroke-width':1.2})}});
    x.prog(got.size/pts.length*.5);
    if(got.size>=pts.length*.9){ph='pick';fl.querySelectorAll('circle').forEach(c=>at(c,{r:4.5,fill:'#2f6fff'}));toast('Masked clean','cash');
     x.stage.querySelector('#sw').hidden=false;pa.style.display='';x.tip('Now match the factory paint. Tap a swatch to preview it on the tank, then pick the closest one.')}}}
@@ -2043,17 +2098,17 @@ ${FI?`<mask id="${fmId}" maskUnits="userSpaceOnUse" x="0" y="0" width="300" heig
   if(painted.size>=cells.length*coverNeed()){ph='done';x.loop=null;loopOff();rp.setAttribute('fill',sel.c);if(blend){at(svg.querySelector('#bl'),{opacity:1});at(svg.querySelector('#tape'),{opacity:0})}
    const m=Math.min(1,QT[sel.e][blend?1:0]+paintQ());if(sel.e===0){if(D)D.perfect++;S.stats.perfect++;chal('perfect')}
    toast(sel.e===0?(blend?'Perfect match. The blend was not needed':'Dead-on match'):blend?'The blend hid the difference':sel.e>=2?'The new panel is plainly the wrong shade':'You can see a line where new meets old',m>=.9?'cash':'bad');
-   setTimeout(()=>{const bt=x.car.bet;if(bt&&bt.mul){const add=r5(x.car.est*bt.mul*(D.feat===bt.n?1.2:1));if(sel.e===0){x.car.est+=add;toast(`${bt.n} bet won: +${money(add)}`,'cash')}else if(sel.e>=2){x.car.est=Math.max(0,x.car.est-r5(add/2));toast(`${bt.n} bet lost: -${money(r5(add/2))}`,'bad')}}paintChain(x,m*tq(x.el(),9))},700)}};
+   setTimeout(()=>{const bt=x.car.bet;if(bt&&bt.mul){const add=r5(x.car.est*bt.mul*(D.feat===bt.n?1.2:1));if(sel.e===0){x.car.est+=add;sfx('bet-won',.8);toast(`${bt.n} bet won: +${money(add)}`,'cash')}else if(sel.e>=2){x.car.est=Math.max(0,x.car.est-r5(add/2));sfx('bet-lost',.8);toast(`${bt.n} bet lost: -${money(r5(add/2))}`,'bad')}}paintChain(x,m*tq(x.el(),9))},700)}};
  drag(svg,{down:p=>{if(ph==='tape')x.tape(p);if(ph==='spray')spray(p)},move:p=>{if(ph==='tape')x.tape(p);if(ph==='spray')spray(p)},up:()=>at(gun,{opacity:0})});
 }
 function holdGauge(x,inner,cx,cy,rad,speed,cb){
  const gc=R(.62,.8),gw=.07+tl()*.02,ext=.1,MX=40,MW=220,zx=v=>MX+MW*clamp(v,0,1);let v=0,hold=false,raf=0,lt=0,over=false;
  const svg=stageSVG(x,inner+`<circle id="hs" cx="${cx}" cy="${cy}" r="${rad}" fill="none" stroke="#ffc21a" stroke-width="3" stroke-dasharray="6 5"/><rect x="${MX}" y="8" width="${MW}" height="12" rx="6" fill="#0e1430" stroke="#15171b" stroke-width="2"/><rect x="${zx(gc-gw-ext)}" y="9" width="${zx(gc+gw+ext)-zx(gc-gw-ext)}" height="10" fill="#ffc21a"/><rect x="${zx(gc-gw)}" y="9" width="${zx(gc+gw)-zx(gc-gw)}" height="10" fill="#3ddc84"/><rect x="${zx(.95)}" y="9" width="${zx(1)-zx(.95)-1}" height="10" fill="#ff5a6a"/><rect id="nd" x="${MX-2}" y="4" width="5" height="20" rx="2" fill="#fff" stroke="#15171b" stroke-width="1.5"/>`);
- const nd=svg.querySelector('#nd'),fin=k=>{if(over)return;over=true;cancelAnimationFrame(raf);stamp(svg,k,cx,cy-rad-8);x.prog(1);setTimeout(()=>cb(k),520)};
+ const nd=svg.querySelector('#nd'),fin=k=>{if(over)return;over=true;cancelAnimationFrame(raf);if(x.gl)loopOff();stamp(svg,k,cx,cy-rad-8);x.prog(1);setTimeout(()=>cb(k),520)};
  const loop=ts=>{if(!hold||over)return;v+=lt?Math.min(.05,(ts-lt)/1000*speed):0;lt=ts;at(nd,{x:zx(v)-2});x.prog(v);if(v>=1)return fin('r');raf=requestAnimationFrame(loop)};
  x.cleanup(()=>cancelAnimationFrame(raf));
- drag(svg,{down:p=>{if(over)return;if(Math.hypot(p.x-cx,p.y-cy)<rad+22){hold=true;lt=0;raf=requestAnimationFrame(loop)}else x.tip('Hold inside the yellow ring.')},
-  up:()=>{if(!hold||over)return;hold=false;cancelAnimationFrame(raf);if(v<gc-gw-ext-.1)return x.tip('Not yet. Keep holding until the needle reaches the green.');const e=Math.abs(v-gc);fin(e<=gw?'p':e<=gw+ext?'g':'r')}});
+ drag(svg,{down:p=>{if(over)return;if(Math.hypot(p.x-cx,p.y-cy)<rad+22){hold=true;lt=0;raf=requestAnimationFrame(loop);if(x.gl)loopOn(x.gl,.45);else sfx('gauge-rise',.55)}else x.tip('Hold inside the yellow ring.')},
+  up:()=>{if(!hold||over)return;hold=false;cancelAnimationFrame(raf);if(x.gl)loopOff();if(v<gc-gw-ext-.1)return x.tip('Not yet. Keep holding until the needle reaches the green.');const e=Math.abs(v-gc);fin(e<=gw?'p':e<=gw+ext?'g':'r')}});
  return svg;
 }
 const BETS=[{n:'Standard',mul:0,hard:1,lv:1,c:null},{n:'White',mul:.15,hard:.8,lv:3,c:'#f1efe6'},{n:'Black',mul:.25,hard:.7,lv:3,c:'#1c1d22'},{n:'Metallic',mul:.35,hard:.6,lv:3,c:'#8d99ae'},{n:'Red',mul:.45,hard:.52,lv:3,c:'#c1121f'},{n:'Pearl tri-coat',mul:.6,hard:.45,lv:11,c:'#e9e4f5',tri:1}];
@@ -2105,7 +2160,7 @@ function tracePath(x,pts,tipText,key,done){
   if(got.size>=pts.length){over=true;const k=off===0?'p':off===1?'g':'r';stamp(svg,k,150,60);done?done(k):gradeEnd(x,[k])}};
  drag(svg,{down:mv,move:mv});
 }
-G.stripe=x=>{const ph=R(0,6.28),am=R(10,18),y=R(100,126);tracePath(x,Array.from({length:22},(_,i)=>[40+i*220/21,y+Math.sin(ph+i*.42)*am]),'Lay the pinstripe in one long steady line. Stay on it.','stripe')};
+G.stripe=x=>{x.loop='job-pinstripe';const ph=R(0,6.28),am=R(10,18),y=R(100,126);tracePath(x,Array.from({length:22},(_,i)=>[40+i*220/21,y+Math.sin(ph+i*.42)*am]),'Lay the pinstripe in one long steady line. Stay on it.','stripe')};
 G.airb=x=>{x.loop='job-spray-loop';const sh=pick(['flame','wave','palm']),N=24,cx=150,cy=116;
  const pts=Array.from({length:N},(_,i)=>{const t=i/(N-1);return sh==='wave'?[60+t*180,cy+Math.sin(t*9.4)*26*(1-t*.3)]:sh==='flame'?[70+t*160,cy+30-Math.abs(Math.sin(t*9.4))*(56-t*26)]:[cx+Math.cos(t*6.28-1.57)*(34+Math.abs(Math.sin(t*15.7))*22),cy+Math.sin(t*6.28-1.57)*(26+Math.abs(Math.sin(t*15.7))*16)]});
  tracePath(x,pts,`Airbrush: follow the ${sh} stencil with the brush. Stay on the line.`,'airb')};
@@ -2124,7 +2179,7 @@ G.polish=x=>{
  x.timeLimit(18);firstMove(x,'polish');x.tip('Measure the paint first. Tap all four points to read the depth.');
  const P=[[80,92],[220,92],[80,150],[220,150]],dep=P.map(()=>RI(70,150)),seen=new Set(),mn=Math.min(...dep),right=mn<95?0:mn<125?1:2;
  const svg=stageSVG(x,PANEL+P.map(([a,b],i)=>`<g data-m="${i}"><circle cx="${a}" cy="${b}" r="15" fill="#0e1430" stroke="#e8f1ff" stroke-width="3"/><text x="${a}" y="${b+5}" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">?</text></g>`).join(''),pgrad(x.car.color));
- drag(svg,{down:p=>{const i=P.findIndex(([a,b])=>Math.hypot(p.x-a,p.y-b)<24);if(i<0||seen.has(i))return;seen.add(i);svg.querySelector(`[data-m="${i}"] text`).textContent=dep[i];x.prog(seen.size/8);
+ drag(svg,{down:p=>{const i=P.findIndex(([a,b])=>Math.hypot(p.x-a,p.y-b)<24);if(i<0||seen.has(i))return;seen.add(i);sfx('paint-depth',.7);svg.querySelector(`[data-m="${i}"] text`).textContent=dep[i];x.prog(seen.size/8);
   if(seen.size===4){x.tip('Polish for the thinnest spot. Under 95: Light. 95 to 124: Medium. 125 and up: Heavy.');x.stage.insertAdjacentHTML('beforeend','<div class="pacts wtools"><button class="btn" data-w="0">Light</button><button class="btn" data-w="1">Medium</button><button class="btn" data-w="2">Heavy</button></div>');
    x.stage.querySelectorAll('[data-w]').forEach(b=>b.addEventListener('click',()=>{const c=+b.dataset.w,k=c===right?'p':c<right?'g':'r';stamp(svg,k,150,120);x.tip(k==='p'?'Just right.':k==='g'?'Safe, but it could shine more.':'Too hard. You went through the clear.');x.stage.querySelector('.wtools').remove();gradeEnd(x,[k])}))}}});
 };
@@ -2140,7 +2195,7 @@ G.scan=x=>{
  x.timeLimit(12);firstMove(x,'scan');x.tip('Sweep the scanner over every point on the car.');
  const P=[[60,120],[100,84],[150,74],[200,84],[240,120],[150,140]],got=new Set(),c=x.car,L=D.L;
  const svg=stageSVG(x,`<path d="M40 150 Q44 112 84 104 L112 70 H188 L216 104 Q256 112 260 150 Z" fill="${c.color||'#5aa0ff'}" stroke="#15171b" stroke-width="3" stroke-linejoin="round"/><circle cx="92" cy="152" r="17" fill="#2a2e3d" stroke="#15171b" stroke-width="3"/><circle cx="208" cy="152" r="17" fill="#2a2e3d" stroke="#15171b" stroke-width="3"/>${P.map(([a,b],i)=>`<circle data-p="${i}" cx="${a}" cy="${b}" r="9" fill="#0e1430" stroke="#9be7ff" stroke-width="3"/>`).join('')}<rect id="scn" x="-16" y="-10" width="32" height="20" rx="6" fill="#9be7ff" stroke="#15171b" stroke-width="3" opacity="0"/>`);
- const scn=svg.querySelector('#scn'),hit=p=>{at(scn,{transform:`translate(${p.x} ${p.y})`,opacity:1});P.forEach(([a,b],i)=>{if(!got.has(i)&&Math.hypot(p.x-a,p.y-b)<20){got.add(i);svg.querySelector(`[data-p="${i}"]`).setAttribute('fill','#3ddc84')}});x.prog(got.size/P.length);
+ const scn=svg.querySelector('#scn'),hit=p=>{at(scn,{transform:`translate(${p.x} ${p.y})`,opacity:1});P.forEach(([a,b],i)=>{if(!got.has(i)&&Math.hypot(p.x-a,p.y-b)<20){got.add(i);sfx('scan-pulse',.55);svg.querySelector(`[data-p="${i}"]`).setAttribute('fill','#3ddc84')}});x.prog(got.size/P.length);
   if(got.size>=P.length&&!x.fin2){x.fin2=1;const ks=['body','parts','sand'].filter(k=>L.jobs.has(k)&&!c.jobs.some(j=>j.k===k&&!j.done));
    if(ks.length&&Math.random()<.45){const k=pick(ks),add=r5((JOBS[k].labor+(JOBS[k].part||0))*clsM(c)*SHOPS[L.si].pay);const i=c.jobs.findIndex(j=>j.k==='scan');c.jobs.splice(i+1,0,{k,done:false,q:0});c.est+=add;toast(`The scan found more: ${JOBS[k].s.toLowerCase()} work, +${money(add)}`,'cash')}else toast('Scan is all clear','cash');
    x.done(tq(x.el(),4))}};
@@ -2152,7 +2207,7 @@ G.mask=x=>{
  const svg=stageSVG(x,PANEL+`<line x1="40" y1="${y0}" x2="260" y2="${y1}" stroke="#fff" stroke-opacity=".35" stroke-width="12" stroke-linecap="round"/>${P.map(([a,b],i)=>`<circle data-t="${i}" cx="${a}" cy="${b}" r="4" fill="#fff"/>`).join('')}`,pgrad(x.car.color));
  const dl=p=>{const t=clamp((p.x-40)/220,0,1);return Math.abs(p.y-(y0+(y1-y0)*t))};
  const mv=p=>{if(over)return;const d=dl(p);if(d>24){if(!was){off++;was=true;x.tip('Off the line. Get back on it.')}return}was=false;
-  P.forEach(([a,b],i)=>{if(!got.has(i)&&Math.hypot(p.x-a,p.y-b)<16){got.add(i);at(svg.querySelector(`[data-t="${i}"]`),{r:6,fill:'#ffc21a',stroke:'#15171b','stroke-width':1.5})}});x.prog(got.size/N);
+  P.forEach(([a,b],i)=>{if(!got.has(i)&&Math.hypot(p.x-a,p.y-b)<16){if(!got.size)sfx('job-tape',.7);got.add(i);at(svg.querySelector(`[data-t="${i}"]`),{r:6,fill:'#ffc21a',stroke:'#15171b','stroke-width':1.5})}});x.prog(got.size/N);
   if(got.size>=N){over=true;const k=off===0?'p':off===1?'g':'r';stamp(svg,k,150,Math.min(y0,y1)-18);gradeEnd(x,[k])}};
  drag(svg,{down:mv,move:mv});
 };
@@ -2171,7 +2226,7 @@ function swirlBuff(x){
  drag(svg,{down:p=>{last=null;mv(p)},move:mv,up:()=>{last=null;at(lt,{opacity:0})}});
 }
 function airCharge(x,then){
- firstMove(x,'air');x.timeLimit(14);x.tip('Charge the air line. Hold the gauge and let go in the green.');
+ firstMove(x,'air');x.timeLimit(14);x.tip('Charge the air line. Hold the gauge and let go in the green.');x.gl='gauge-air-loop';
  holdGauge(x,`<path d="M30 60 C80 20 110 150 150 110 S230 60 270 100" fill="none" stroke="#ff7a1a" stroke-width="9" stroke-linecap="round"/><circle cx="150" cy="120" r="30" fill="#f3ead2" stroke="#15171b" stroke-width="4"/><path d="M150 120 L168 100" stroke="#e63946" stroke-width="4" stroke-linecap="round"/><circle cx="150" cy="120" r="4" fill="#15171b"/>`,150,120,32,.7,k=>{x.air=({p:1.06,g:1,r:.85})[k];then()});
 }
 function chipFix(x){
@@ -2180,7 +2235,7 @@ function chipFix(x){
  holdGauge(x,`<polygon points="80,40 220,40 252,108 48,108" fill="url(#gl2)" stroke="#e8f6ff" stroke-width="3"/><path d="M104 50 L92 98" stroke="#fff" stroke-opacity=".5" stroke-width="6"/><g stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M${cx} ${cy} l9 -7 M${cx} ${cy} l-8 -6 M${cx} ${cy} l3 10 M${cx} ${cy} l-10 4 M${cx} ${cy} l11 3"/></g><circle cx="${cx}" cy="${cy}" r="3.5" fill="#15171b"/><defs><linearGradient id="gl2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfeaff"/><stop offset="1" stop-color="#5f86a8"/></linearGradient></defs>`,cx,cy,18,.6,k=>{sfx('job-sealant',.8);x.done(GR[k].q*tq(x.el(),5))});
 }
 function cureLamp(x,q0,then){
- x.timeLimit(10);firstMove(x,'cure');x.tip('Cure it under the lamps. Hold, and let go in the green. Too long and it overbakes.');
+ x.timeLimit(10);firstMove(x,'cure');x.tip('Cure it under the lamps. Hold, and let go in the green. Too long and it overbakes.');x.gl='gauge-lamp-loop';
  holdGauge(x,`<rect x="40" y="36" width="220" height="20" rx="8" fill="#2a2e3d" stroke="#15171b" stroke-width="3"/>${[70,115,160,205].map(a=>`<rect x="${a}" y="56" width="26" height="12" rx="4" fill="#ff8a3d" stroke="#15171b" stroke-width="2"/><path d="M${a+13} 70 L${a-4} 150 H${a+30}Z" fill="#ffb347" opacity=".28"/>`).join('')}<rect x="60" y="120" width="180" height="60" rx="16" fill="${x.car.color||'#5aa0ff'}" stroke="#15171b" stroke-width="3"/><path d="M78 136 H222" stroke="#fff" stroke-opacity=".45" stroke-width="6" stroke-linecap="round"/>`,150,150,34,(D&&SHOPS[D.L.si].id==='ocean'&&D.n===17?.3:.5),k=>(then||(q=>x.done(q)))(q0*({p:1,g:.93,r:.75})[k]));
 }
 G.under=x=>{
@@ -2379,6 +2434,7 @@ const FUEL='<img class="ico" src="art/ui/gas.webp?v=1215" width="26" height="26"
 const mmss=ms=>{const s=Math.ceil(ms/1000);return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
 const HERO=['breeze','ridge','aurelia','vespera','monarch','summit','duchess','strada','roadstar','duchess'];
 function showHub(){musicStop(.6);D=null;closeModal();fuelTick();ensureChallenges();applyScene();show('hub');renderHub();save();
+ if(!langSet())return askLang(showHub);
  if(!S.pname)return askName(()=>{if(!dailyCheck())introCheck()});
  if(!dailyCheck())introCheck()}
 function introCheck(){const k='shop'+S.cur;if(S.seen[k])return;S.seen[k]=1;save();const sh=SHOPS[S.cur];
@@ -2426,7 +2482,7 @@ function shopTab(){
  <h3 class="sub pop">Fix up the place</h3><p class="note">Each one makes customers a little more patient (+4%) and a little more generous (+5% tips). Decor ${dn} of ${DECOR.length}.</p>
  ${DECOR.map(d=>{const h=shop().decor[d.k],c=decorCost(d);return `<div class="row"><div><b>${d.n}</b><p>${d.d}</p></div>${h?'<button class="btn" disabled>Done</button>':`<button class="btn pri" data-act="decor" data-k="${d.k}" ${S.cash>=c?'':'disabled'}>${money(c)}</button>`}</div>`}).join('')}</div>`;
 }
-function settingsModal(){modal(`<h3 class="pop" style="margin:0 0 8px">Settings</h3><div class="vrow"><label for="vsfx"><b>Sound effects</b><span id="vsfxn">${Math.round(sfxV()*100)}%</span></label><input id="vsfx" type="range" min="0" max="100" step="5" value="${Math.round(sfxV()*100)}" data-vol="sfx"></div><div class="vrow"><label for="vmus"><b>Music</b><span id="vmusn">${Math.round(musV()*100)}%</span></label><input id="vmus" type="range" min="0" max="100" step="5" value="${Math.round(musV()*100)}" data-vol="mus"></div><p class="note">Slide to 0 to turn one off.</p><div class="row"><div><b>Vibration</b><p>${VIB||IOSH?'A little buzz when you work.':'This device can\'t vibrate; you\'ll still see the shakes and sparkles.'}</p></div><button class="btn ${vibOn()?'pri':''}" data-act="vib" aria-pressed="${vibOn()}">${vibOn()?'On':'Off'}</button></div><div class="row"><div><b>Your name</b><p>${esc(pName())}. Your own shop will be ${esc(ownName())}.</p></div><button class="btn" data-act="rename">Change</button></div>${DEV?`<div class="row"><div><b>Developer</b><p>Jump to any shop or level to see how it looks, without playing through.</p></div><button class="btn" data-act="dev">Developer</button></div>`:''}<div class="danger"><h4>Danger zone</h4>${undoOK()?`<div class="row"><div><b>Undo start over</b><p>Bring back the game you wiped today.</p></div><button class="btn" data-act="undoreset">Undo</button></div>`:''}<div class="row"><div><b>Start over</b><p>Wipes every shop, your cash, gems and garage on this device.</p></div><button class="btn bad small" data-act="reset">Start over</button></div></div>`,[{t:'Close',cls:'pri'}])}
+function settingsModal(){modal(`<h3 class="pop" style="margin:0 0 8px">Settings</h3><div class="vrow"><label for="vsfx"><b>Sound effects</b><span id="vsfxn">${Math.round(sfxV()*100)}%</span></label><input id="vsfx" type="range" min="0" max="100" step="5" value="${Math.round(sfxV()*100)}" data-vol="sfx"></div><div class="vrow"><label for="vmus"><b>Music</b><span id="vmusn">${Math.round(musV()*100)}%</span></label><input id="vmus" type="range" min="0" max="100" step="5" value="${Math.round(musV()*100)}" data-vol="mus"></div><p class="note">Slide to 0 to turn one off.</p><div class="row"><div><b>Vibration</b><p>${VIB||IOSH?'A little buzz when you work.':'This device can\'t vibrate; you\'ll still see the shakes and sparkles.'}</p></div><button class="btn ${vibOn()?'pri':''}" data-act="vib" aria-pressed="${vibOn()}">${vibOn()?'On':'Off'}</button></div><div class="row"><div><b>Language</b><p class="notr">${window.LANGS[window.LANG]}</p></div><button class="btn" data-act="lang">Change</button></div><div class="row"><div><b>Your name</b><p>${esc(pName())}. Your own shop will be ${esc(ownName())}.</p></div><button class="btn" data-act="rename">Change</button></div>${DEV?`<div class="row"><div><b>Developer</b><p>Jump to any shop or level to see how it looks, without playing through.</p></div><button class="btn" data-act="dev">Developer</button></div>`:''}<div class="danger"><h4>Danger zone</h4>${undoOK()?`<div class="row"><div><b>Undo start over</b><p>Bring back the game you wiped today.</p></div><button class="btn" data-act="undoreset">Undo</button></div>`:''}<div class="row"><div><b>Start over</b><p>Wipes every shop, your cash, gems and garage on this device.</p></div><button class="btn bad small" data-act="reset">Start over</button></div></div>`,[{t:'Close',cls:'pri'}])}
 const BKEY='shopManager.backup';
 function undoOK(){try{const b=JSON.parse(localStorage.getItem(BKEY)||'null');return !!(b&&new Date(b.at).toDateString()===new Date().toDateString())}catch(e){return false}}
 function resetStep2(){modal(`<h2>Last check</h2><p>Type <b>RESET</b> below to wipe this game. This can only be undone today, from Settings.</p><input id="rsttxt" class="rstin" autocomplete="off" autocapitalize="characters" placeholder="Type RESET">`,[{t:'Keep my progress',cls:'pri'},{t:'Wipe everything',cls:'bad small',keep:true,f:()=>{const v=(($('#rsttxt')||{}).value||'').trim().toUpperCase();if(v!=='RESET'){toast('Type RESET to wipe','bad');return}
@@ -2597,6 +2653,8 @@ const ACT={
  sell:el=>{const c=carById(el.dataset.id);if(c)sellOpen(c)},
  reset:()=>{const stars=SHOPS.reduce((t,x,i)=>t+(S.shops[x.id]?starCount(i):0),0),own=SHOPS.filter(x=>S.shops[x.id]&&S.shops[x.id].owned).length;
   modal(`<h2>Start over?</h2><p>You would lose everything on this device:</p><ul class="lose"><li><b>${stars}</b> stars</li><li><b>${money(S.cash)}</b> cash</li><li><b>${S.gems}</b> gems</li><li><b>${own}</b> ${own===1?'shop':'shops'} and your garage</li></ul>`,[{t:'Keep my progress',cls:'pri'},{t:'Continue',cls:'bad small',f:resetStep2}])},
+ pickLang:el=>pickLang(el.dataset.l),
+ lang:()=>askLang(settingsModal,true),
  vib:()=>{S.vib=!vibOn();save();if(S.vib)hap(HP.tap);settingsModal()},
  undoreset:()=>{let b=null;try{b=JSON.parse(localStorage.getItem(BKEY)||'null')}catch(e){}if(!b||!undoOK())return toast('Nothing to undo','bad');
   modal('<h2>Undo start over?</h2><p>This brings back the game you wiped today and replaces the one you have now.</p>',[{t:'Bring it back',cls:'pri',f:()=>{try{localStorage.setItem(KEY,JSON.stringify(b.s));localStorage.removeItem(BKEY)}catch(e){}location.reload()}},{t:'Cancel'}])},
@@ -2607,7 +2665,7 @@ const ACT={
  lesson:el=>{const k=el.dataset.k;modal(lessonCard(k,0,1),[{t:'Close',cls:'pri'}])},
  tutagain:()=>{S.seen.tut1=0;save();toast('The guided lesson will play next time you start Rusty\'s level 1','cash')},
  rescue:()=>{if(!D||D.over||D.mg)return;const all=[...D.lot,...D.bays.filter(c=>c&&c.cust&&!isDone(c))].sort((a,b)=>a.pat-b.pat),w=all[0];
-  modal('<h2>Rescue</h2><p>Spend gems to get out of a tight spot. You have '+S.gems+' gems.</p>',[{t:'Add 20 seconds (3 gems)',cls:'gemb',f:()=>{if(S.gems<3)return toast('Not enough gems','bad');S.gems-=3;D.len+=20;save();toast('20 more seconds on the clock','cash')}},...(w?[{t:`Calm ${w.name} (2 gems)`,cls:'gemb',f:()=>{if(S.gems<2)return toast('Not enough gems','bad');S.gems-=2;w.pat=Math.min(1,w.pat+.5);save();toast(`${w.name} relaxes`,'cash')}}]:[]),{t:'Never mind'}])},
+  modal('<h2>Rescue</h2><p>Spend gems to get out of a tight spot. You have '+S.gems+' gems.</p>',[{t:'Add 20 seconds (3 gems)',cls:'gemb',f:()=>{if(S.gems<3)return toast('Not enough gems','bad');S.gems-=3;D.len+=20;save();sfx('event-rescue',.8);toast('20 more seconds on the clock','cash')}},...(w?[{t:`Calm ${w.name} (2 gems)`,cls:'gemb',f:()=>{if(S.gems<2)return toast('Not enough gems','bad');S.gems-=2;w.pat=Math.min(1,w.pat+.5);save();sfx('event-rescue',.8);toast(`${w.name} relaxes`,'cash')}}]:[]),{t:'Never mind'}])},
  pause:()=>{if(D&&!D.over&&MUS&&!MUS.paused&&MG&&AC)MG.gain.setTargetAtTime(MBASE*musV()*.3,AC.currentTime,.2);if(D&&!D.over)modal('<h2>Paused</h2><p>The clock stops while this is open.</p>',[{t:'Back to work',cls:'pri',f:()=>{if(MG&&AC)MG.gain.setTargetAtTime(MBASE*musV(),AC.currentTime,.2)}},{t:'Close up early',f:()=>{D.t=D.len;endShift()}}])},
  m:el=>{const b=MB[+el.dataset.m];if(!b)return;if(!b.keep)closeModal();b.f&&b.f();if(D&&!D.over)flushPending()}
 };
