@@ -1,6 +1,6 @@
 {
-  "name": "Shop Manager",
-  "short_name": "Shop Manager",
+  "name": "Shop Manager Demo 2",
+  "short_name": "Shop Mgr 2",
   "description": "Run a collision repair shop: fix cars, flip auction wrecks, grow from a one-bay corner shop.",
   "start_url": "./",
   "scope": "./",
@@ -9,7 +9,17 @@
   "background_color": "#10163a",
   "theme_color": "#2f4aa0",
   "icons": [
-    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ]
 }
