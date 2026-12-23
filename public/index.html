@@ -931,23 +931,23 @@ const SHOPS=[
  {id:'main',n:'Main Street Collision',sign:'MAIN ST',bays:2,max:3,cls:['eco','suv'],cost:25000,lvl:8,stars:45,pay:1.4,um:2.5,nlv:30,img:2,
   rule:{dom:'Repair + detail',econ:'tips',tipMul:1.25,twist:'Glass front, walk-ins and the public watching. Customers tip more when they can see the work. Hire your first tech.'},
   d:'A real storefront on Main Street. Two bays, walk-ins, insurance work, your first crew and a buyer card for the auction yard.'},
- {id:'own',get n(){return ownName()},get sign(){return ownSign()},bays:3,max:4,cls:['suv','lux','exo','cls'],cost:60000,lvl:20,stars:30,pay:2.2,um:8,nlv:30,img:3,
+ {id:'own',get n(){return ownName()},get sign(){return ownSign()},bays:3,max:4,cls:['suv','lux','exo','cls'],cost:60000,lvl:12,stars:30,pay:2.2,um:8,nlv:30,img:3,
   rule:{dom:'All three trades',econ:'tips',twist:'Nothing taken away. It\'s yours: repair, paint and detail under one roof, a secondhand booth and nobody grading you but the customer.'},
   d:'Your name over the door. A glass showroom, a real paint booth, VIP owners, exotics and the rarest classics in the state.'},
- {id:'ocean',n:'Ocean Drive Customs',sign:'OCEAN DRIVE',bays:3,max:4,cls:['lux','exo','cls'],cost:110000,lvl:24,stars:30,pay:2.5,um:9,nlv:30,img:3,
+ {id:'ocean',n:'Ocean Drive Customs',sign:'OCEAN DRIVE',bays:3,max:4,cls:['lux','exo','cls'],cost:110000,lvl:14,stars:30,pay:2.5,um:9,nlv:30,img:3,
   rule:{dom:'Custom paint',econ:'tips',twist:'Miami. Candy coats, pinstripes, flake and pearl. Customers pay for a look nobody else has.'},
   d:'A custom paint shop in an Art Deco building by the beach. Candy and neon colors, airbrush work and show cars.'},
- {id:'glass',n:'The Glasshouse',sign:'GLASSHOUSE',bays:2,max:3,cls:['lux','exo'],cost:150000,lvl:26,stars:30,pay:2.8,um:10,nlv:30,img:3,
+ {id:'glass',n:'The Glasshouse',sign:'GLASSHOUSE',bays:2,max:3,cls:['lux','exo'],cost:150000,lvl:16,stars:30,pay:2.8,um:10,nlv:30,img:3,
   rule:{dom:'Paint',econ:'fees',twist:'Private clients and the colour bet: fleet white, solid black, metallic, deep red or pearl tri-coat. Pick the risky colour, earn the big fee. A franchise offer arrives here.'},d:'A second site with glass walls and private clients.'},
- {id:'dunmore',n:'Dunmore Yard',sign:'DUNMORE YARD',bays:3,max:4,cls:['suv'],cost:300000,lvl:27,stars:30,pay:8.5,um:11,nlv:30,img:2,own6:1,
+ {id:'dunmore',n:'Dunmore Yard',sign:'DUNMORE YARD',bays:3,max:4,cls:['suv'],cost:300000,lvl:18,stars:30,pay:8.5,um:11,nlv:30,img:2,own6:1,
   rule:{dom:'Fleet, wraps and tires',econ:'contract',twist:'Vans on a deadline. No tips, but every shift without three marks pays a contract bonus.'},d:'A fleet yard on the edge of town. Vans in, vans out, and a manager who grades every one.'},
- {id:'cordell',n:'Cordell Works',sign:'CORDELL WORKS',bays:2,max:3,cls:['cls'],cost:400000,lvl:29,stars:30,pay:5,um:13,nlv:30,img:1,own6:1,
+ {id:'cordell',n:'Cordell Works',sign:'CORDELL WORKS',bays:2,max:3,cls:['cls'],cost:400000,lvl:20,stars:30,pay:5,um:13,nlv:30,img:1,own6:1,
   rule:{dom:'Restoration',econ:'tips',clock:'multi',twist:'Walk-ins up front and a project car in the back that takes three shifts. Cut, weld and shape metal by hand.'},d:'A restoration works for the classics, with a jukebox that still takes dimes.'},
- {id:'paddock',n:'Paddock 9',sign:'PADDOCK 9',bays:2,max:3,cls:['exo'],cost:500000,lvl:31,stars:30,pay:8.5,um:15,nlv:30,img:3,own6:1,
+ {id:'paddock',n:'Paddock 9',sign:'PADDOCK 9',bays:2,max:3,cls:['exo'],cost:500000,lvl:22,stars:30,pay:8.5,um:15,nlv:30,img:3,own6:1,
   rule:{dom:'Pit stops, carbon and livery',econ:'tips',twist:'Practice, qualifying, race. The cars you fix go back out, and they come back.'},d:'A race team garage at an old airfield circuit.'},
- {id:'marchmont',n:'Marchmont',sign:'MARCHMONT',bays:1,max:1,cls:['cls','lux'],cost:650000,lvl:33,stars:30,pay:17,um:0,nlv:30,img:3,own6:1,
+ {id:'marchmont',n:'Marchmont',sign:'MARCHMONT',bays:1,max:1,cls:['cls','lux'],cost:650000,lvl:24,stars:30,pay:17,um:0,nlv:30,img:3,own6:1,
   rule:{dom:'Show prep',econ:'judged',clock:'none',twist:'No clock at all, just a judge with a lamp who finds every swirl you used to get away with.'},d:'A concours prep house for the show circuit.'},
- {id:'hall',n:'The Hall',sign:'THE HALL',bays:1,max:1,cls:['cls'],cost:800000,lvl:35,stars:30,pay:0,um:0,nlv:30,img:1,own6:1,
+ {id:'hall',n:'The Hall',sign:'THE HALL',bays:1,max:1,cls:['cls'],cost:800000,lvl:25,stars:30,pay:0,um:0,nlv:30,img:1,own6:1,
   rule:{dom:'One car at a time',econ:'none',clock:'none',twist:'A museum workshop. No clock, no pay. One car, done properly, however long it takes. Why you started.'},d:'The museum workshop. The end of the road.'}];
 const LMAP={rusty:118,main:100,own:100,ocean:100,glass:100,dunmore:132,cordell:104,paddock:104,marchmont:104,hall:104};
 const HOME={main:[25.5,32.5,38.2,8,'#1b2a5c','#fff3'],own:[33,31,39.2,8.5,'#5b2f12','#f4c98a'],ocean:[32.5,32,44,8.5,'#0f6f78','#fff'],glass:[32.8,32.8,35.9,5.8,'#eafff6','#0008'],dunmore:[30.5,28.5,32.4,7.4,'#1b2a3c','#fff6'],cordell:[31.8,31.6,34.4,9,'#b3121f','#fff'],paddock:[31.2,30.4,37,9.6,'#b3121f','#fff'],marchmont:[33,32.4,31.9,9.4,'#1b3a8c','#fff'],hall:[33,33.6,38.9,9,'#6b4a14','#fff']};
@@ -1034,7 +1034,8 @@ const waitMul=()=>hasRooms()?(1-.08*up1('route'))*(1-RTUNE.satDrain*RITEMS.filte
 const checkIn=()=>.15+RTUNE.desk*up1('desk');
 const spawnMul=()=>1-RTUNE.door*up1('door');
 const bayMul=()=>1-RTUNE.lift*up1('lift');
-const comboWin=()=>10+RTUNE.baydoor*up1('baydoor');
+/* On combo-goal levels the window is one car's work plus 8 s, so a steady pace keeps the chain. Elsewhere it stays short, for the tip bonus. */
+const comboWin=(L=D&&D.L)=>(L&&L.g==='combo'?Math.round(L.carT)+8:10)+RTUNE.baydoor*up1('baydoor');
 const parMul=()=>own('poster')?RTUNE.poster:1;
 const sprayExtra=()=>RTUNE.respirator*up1('respirator');
 const coverNeed=()=>.85-RTUNE.paintgun*up1('paintgun');
@@ -1368,7 +1369,7 @@ function level(si,n){
  if(g==='earn'||g==='vip')t=f.map(x=>Math.max(50,r50(cars*avgPay*x)));
  else if(g==='cars'||g==='noWalk')t=f.map(x=>Math.max(1,Math.round(cars*x)));
  else if(g==='paint'){const t3=Math.max(2,Math.round(cars*.45));t=[1,Math.max(1,t3-1),t3]}
- else t=[2,3,4].map(x=>Math.min(x+(si>=2?1:0),Math.max(2,cars-3+x)));
+ else t=cars>=5?[2,3,4]:cars===4?[2,3,3]:[2,2,3];
  const custN=cars,strict=n>shopNLV(si)*2/3,ratio=strict?1:.9;
  return LVC[key]={si,n,boss,jobs,tks,len,spawn:Math.max(3,(len-carT-10)/Math.max(1,custN-1))*(sh.id==='ocean'&&n===29?.85:1),carT,pm,drain,types,g,t,custN,strict,ratio};
 }
@@ -1559,7 +1560,7 @@ function spawnCustomer(){if(D.L.si>=5)return spawnX();
  const L=D.L,sh=SHOPS[L.si];
  const cls=L.boss==='show'?sh.cls[sh.cls.length-1]:pick(sh.cls.concat(sh.cls.slice(-1)));
  let model=pick(MODELS.filter(m=>m.cls===cls&&!m.sp)),pool=L.tks,type=pick(L.types),name=pick(NAMES),color=pick(COLORS);
- if(L.g==='paint'&&Math.random()<.7){const p=pool.filter(t=>t.j.includes('paint'));if(p.length)pool=p}
+ if(L.g==='paint'&&((D.paintN||0)<L.t[2]+1||Math.random()<.7)){const p=pool.filter(t=>t.j.includes('paint'));if(p.length)pool=p}
  if(weekend()&&!L.boss&&['body','sand','paint'].every(k=>L.jobs.has(k))&&Math.random()<.3)pool=TICKETS.filter(t=>t.n==='hail storm');
  let sp=null;
  if(!L.boss&&!D.vipDue&&type!=='vip'&&SHOPS[L.si].id!=='body'){
@@ -1571,7 +1572,7 @@ function spawnCustomer(){if(D.L.si>=5)return spawnX();
   if(z.small){const p=pool.filter(t=>t.j.length<=2&&t.j.every(k=>['body','sand','paint','detail'].includes(k)));if(p.length)pool=p}}
  else if(!L.boss&&type!=='vip'&&spOpenP(L)&&['eco','suv'].includes(model.cls)&&Math.random()<.18)model=mdl('hauler');
  let tow=false;if(!sp&&!L.boss&&lad(1,23)&&Math.random()<.15){const p3=L.tks.filter(t=>t.j.length>=3);if(p3.length){pool=p3;tow=true}}
- const t=pick(pool);
+ const t=pick(pool);if(t.j.includes('paint'))D.paintN=(D.paintN||0)+1;
  if(L.boss==='fleet'){if(L.si===0){model=mdl('pip');color='#ffc21a';name=`Taxi ${++D.fleetN}`}type=L.types.includes('priv')?'priv':'reg'}
  if(D.vipDue){D.vipDue=false;type='vip';const top=sh.cls[sh.cls.length-1];model=pick(MODELS.filter(m=>m.cls===top&&!m.sp))}
  const jobs=t.j.map(k=>({k,done:false,q:0}));
@@ -2110,7 +2111,7 @@ function endShift(){
  modal(`<h2>${L.boss?esc(bossOf(L).n):`Level ${L.n}`}</h2>${(()=>{starSting(st);if(gems)sfx('gem',.9,st===3?3.2:1.1+st*.45);if(ups)sfx('fuel-fill',.9,st===3?3.5:1.4+st*.45);return ''})()}<div class="rburst">${st?'<img class="bst" src="art/ui/burst.webp?v=1215" alt="">':''}<div class="stars">${[0,1,2].map(k=>`<span class="rsw" style="animation-delay:${1+k*.45}s">${STARI(k<st,56)}</span>`).join('')}</div></div>${st===3?`<div class="rusty"><img class="av big rface" src="art/people/rusty-wow.webp?v=1215" alt="Rusty"><p>Three stars! Now that's how you run a shop.</p></div>`:''}
  <p>${msg}</p>${early}${retLine}${nearOk?`<div class="catch near"><b>So close.</b> Only ${G0.f(near)} short of ${st+1} star${st?'s':''}.</div>`:''}
  <table class="tbl"><tr><td>Goal</td><td>${esc(G0.n(L.t[0]))}</td></tr><tr><td>Result</td><td>${G0.f(v)}</td></tr><tr><td>Customers served</td><td>${D.done} of ${custTot()} (3 stars needs ${custNeed()})</td></tr><tr><td>Walkouts</td><td>${D.walk}</td></tr>${unfinished?`<tr><td>Left unfinished</td><td>${unfinished}</td></tr>`:''}<tr><td>Earned, after parts</td><td>${money(D.earned)}</td></tr>${wages?`<tr><td>Crew wages</td><td>${money(-wages)}</td></tr>`:''}<tr><td>XP</td><td>+${xp}${weekend()?' (weekend bonus)':''}</td></tr>${gems?`<tr><td>Gems</td><td>+${gems}</td></tr>`:''}</table>
- ${ups?`<div class="catch ok lvup"><b>Level up! You are level ${S.lvl}.</b><br>+${5*ups} gems and a full tank of fuel.${S.lvl>=8&&lv0<8?' The auction yard will sell to you now.':''}</div>`:''}`,btns);
+ ${ups?`<div class="catch ok lvup"><b>Level up! You are level ${S.lvl}.</b><br>+${2*ups} gems and a full tank of fuel.${S.lvl>=8&&lv0<8?' The auction yard will sell to you now.':''}</div>`:''}`,btns);
 }
 /* ===== Shops 6 to 10: how each shop runs ===== */
 const isX=()=>!!(D&&D.L&&D.L.si>=5);
@@ -3215,7 +3216,7 @@ function openLevel(n){
  const need=Object.keys(PB).filter(k=>PB[k]&&!S.boost[k]).reduce((t,k)=>t+BOOSTS[k].g,0);
  const fuelOk=free||S.fuel>=1;
  modal(`<h2>${L.boss?esc(bossOf(L).n):`Level ${n}`}</h2>${rateHTML(n)}${newBox(n)}${L.boss?`<p>${esc(bossOf(L).d)}</p>`:''}
- <div class="goalc"><small>Goal</small><b>${esc(Gl.n(L.t[0]))}</b><div class="tiers">${[0,1,2].map(k=>`<div class="${k<s?'got':''}"><span>${[0,1,2].map(j=>STARI(j<=k,18)).join('')}</span><b>${Gl.f(L.t[k])}</b></div>`).join('')}</div><p class="note c3">${STARI(1,16)}${STARI(1,16)}${STARI(1,16)} also needs <b>${L.strict?`all ${L.custN}`:`${Math.ceil(L.custN*.9)} of ${L.custN}`} customers</b> served.</p><p class="note">${L.free?`${L.custN} car${L.custN>1?"s":""}, no clock`:`${L.custN} customers, ${Math.round(L.len)} s shift`}${L.g==='noWalk'?'. Each walkout costs a star.':''}${L.g==='vip'?'. The VIP must leave happy.':''}</p></div>
+ <div class="goalc"><small>Goal</small><b>${esc(Gl.n(L.t[0]))}</b><div class="tiers">${[0,1,2].map(k=>`<div class="${k<s?'got':''}"><span>${[0,1,2].map(j=>STARI(j<=k,18)).join('')}</span><b>${Gl.f(L.t[k])}</b></div>`).join('')}</div><p class="note c3">${STARI(1,16)}${STARI(1,16)}${STARI(1,16)} also needs <b>${L.strict?`all ${L.custN}`:`${Math.ceil(L.custN*.9)} of ${L.custN}`} customers</b> served.</p><p class="note">${L.free?`${L.custN} car${L.custN>1?"s":""}, no clock`:`${L.custN} customers, ${Math.round(L.len)} s shift`}${L.g==='noWalk'?'. Each walkout costs a star.':''}${L.g==='vip'?'. The VIP must leave happy.':''}</p>${L.g==='combo'?`<p class="note">Hand back each car within ${comboWin(L)} seconds of the last one to keep the combo going.</p>`:''}${L.g==='paint'?'<p class="note">Pick the exact colour for a perfect match. The first cars in always include enough paint jobs.</p>':''}</div>
  ${tip?`<div class="rusty">${RUSTY}<p><b>Rusty:</b> ${esc(tip)}</p></div>`:''}
  <small class="lbl2">Boosters</small><div class="bst">${bst}</div>
  <p class="fuelln">${free?'Free replay: you already have 3 stars here. Replays pay 25%.':`Costs ${FUEL} 1 fuel. You have ${S.fuel}.`}${need?` Boosters cost ${need} gems.`:''}</p>`,
