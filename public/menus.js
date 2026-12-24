@@ -55,7 +55,8 @@ const GEARB=`<button class="mgear" data-act="settings" aria-label="Settings"><sv
 /* ---------- start menu ---------- */
 function home(c){
  const k=c.id,d=DT[k],{P,W,H}=geo(1040),dx=W/2-590,by=H-820,oy=by/2,ty=P?222+(H-1040)*.12:BG[k][1]+oy*.7;let h=bg(k,ty,{own:c.own});
- const who=c.who,mo=who==='mo',dog=mo?'glass':d.dog[0];
+ const lk=c.lock,who=c.who,mo=who==='mo',dog=mo?'glass':d.dog[0];
+ if(lk)h+='<div class="msil">';
  /* people, car, dog */
  const lift=FWD[k]?22:0;let g=1,F=d.per[1]-lift+by;
  if(!P){
@@ -69,20 +70,24 @@ function home(c){
   else h+=person(who,1,W/2-20,F,Math.min(1.05,g*1.18));
   const dh=(d.car?118:128)*Math.min(1,g+.08);h+=shad(W/2+(d.car?248:170),F+(d.car?46:4),110)+`<img class="ma" src="${dogSrc(dog)}" alt="" style="left:${W/2+(d.car?248:170)}px;top:${F+(d.car?50:8)-dh}px;height:${dh}px;transform:translateX(-50%)${k==='paddock'?' scaleX(-1)':''};filter:drop-shadow(0 4px 3px #0005)">`;
  }
+ if(lk)h+='</div>';
  /* top: player plate, gear, money */
  h+=pc(`<img class="ma" src="${A}i-plate.webp" alt="" style="left:0;top:0;width:236px"><div class="ma mc mL notr" style="left:14px;width:208px;top:26px;font-size:26px;color:#1d2b66"><span class="mfit1">${esc(c.name.toUpperCase())}</span></div><div class="ma mc mL" style="left:14px;width:208px;top:52px;font-size:40px;color:#1d2b66;line-height:44px"><span class="mfit1">LEVEL ${c.lvl}</span></div><div class="ma mxp"><i style="width:${c.xp}%"></i></div>`,0,0,P?12:34,P?84:20,P?.66:1);
  h+=`<div class="ma" style="${P?`right:12px;top:84px`:`left:284px;top:36px`}">${GEARB}</div>`+topTags(c,'cgf',P?Math.min(1,(W-24)/(568+Math.max(0,c.cash.length-8)*15)):1);
  if(c.event)h+=`<div class="ma mc mevent" style="left:${W/2-200}px;width:400px;top:${P?ty+52:ty+46}px"><span>${c.event}</span></div>`;
- /* six buttons */
+ /* six buttons, or what this shop still needs */
  const btn=(t,x,y,s)=>{const b=c.tabs[t];return pc(`<div class="ma mhang mc ${b.lock?'mlocked':''}" style="left:0;top:0;width:200px"><div style="position:relative;height:118px"><img src="${A}i-${{lv:'map',up:'tools',crew:'crew',ex:'gift',gar:'garage',auc:'auction'}[t]}.webp" alt="" style="height:118px;max-width:170px;object-fit:contain;margin:auto">${b.lock?LOCK:b.badge?`<div class="mbdg">${b.badge}</div>`:''}</div><span class="${d.lab}" style="margin-top:3px">${b.n}</span></div>`,0,0,x,y,s,'mtab" data-t="'+t)};
  const ls=P?.72:1,step=P?Math.min(150,112+(H-1040)*.12):172,y0=P?ty+58:150+oy;
- ['lv','up','crew'].forEach((t,i)=>{h+=btn(t,P?-4:26+Math.min(dx*.5,60),y0+i*step,ls)});['ex','gar','auc'].forEach((t,i)=>{h+=btn(t,P?W-140:W-226-Math.min(dx*.5,60),y0+i*step,ls)});
+ if(lk){const cw=P?330:300;h+=`<div class="ma mneed" style="left:${P?W/2-cw/2:Math.max(24,dx*.5+24)}px;top:${P?ty+66:210+oy}px;width:${cw}px"><b>${LOCK}<span>Not yours yet</span></b>${lk.need.map(r=>`<div class="${r.ok?'ok':''}"><i>${r.ok?'&#10003;':''}</i><span>${r.t}</span></div>`).join('')}</div>`}
+ else{['lv','up','crew'].forEach((t,i)=>{h+=btn(t,P?-4:26+Math.min(dx*.5,60),y0+i*step,ls)});['ex','gar','auc'].forEach((t,i)=>{h+=btn(t,P?W-140:W-226-Math.min(dx*.5,60),y0+i*step,ls)})}
  /* bottom: swap, shop name with stars, play */
  const barY=P?H-212:d.bar[2]+by;
- h+=pc(fill(d.bar[0],{S:c.stars,O:esc(c.shopName)}),d.bar[1],d.bar[2],W/2-198,barY,1,'map','mbar','All shops')+`<div class="ma mchev" style="left:${W/2+(k==='rusty'?168:160)}px;top:${barY+13}px" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 9l7 7 7-7" fill="none" stroke="#c8242f" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`;
- const sw=d.swap;h+=pc(sw[0],sw[1],sw[2],P?W/2-276:sw[1]+dx,P?H-224:sw[2]+by,P?66/sw[3]:1,'mpick','','Who is out front today?');
- h+=pc(fill(d.go[0],{P:c.go}),d.go[1],d.go[2],W/2-d.go[3]/2,P?H-(k==='rusty'?160:142):d.go[2]+by-(k==='rusty'?0:0),1,'next','mgo');
- return stage(k,'mhome',h)}
+ h+=pc(fill(d.bar[0],{S:c.stars,O:esc(c.shopName)}).replace(/(<div class="ma mf"[^>]*>(?:<span class="mtape"[^>]*>)?)/,`$1<img class="mshi" src="${c.icon}" alt="">`),d.bar[1],d.bar[2],W/2-198,barY,1,'map','mbar','All shops');
+ const sw=d.swap;if(!lk)h+=pc(sw[0],sw[1],sw[2],P?W/2-300:sw[1]+dx-(k==='paddock'?26:0),P?H-224:sw[2]+by,P?66/sw[3]:1,'mpick','','Who is out front today?');
+ const ar=(dir,x)=>`<button class="ma marr" data-act="flip" data-d="${dir}" aria-label="${dir<0?'Previous shop':'Next shop'}" style="left:${x-34}px;top:${barY-9}px"><svg viewBox="0 0 40 40" width="38" height="38"><path d="${dir<0?'M25 7L12 20l13 13':'M15 7l13 13-13 13'}" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>${dir>0&&c.flip[1]===2?LOCK:''}</button>`;
+ if(c.flip[0])h+=ar(-1,W/2-198);if(c.flip[1])h+=ar(1,W/2+198);
+ h+=pc(fill(d.go[0],{P:c.go}),d.go[1],d.go[2],W/2-d.go[3]/2,P?H-(k==='rusty'?160:142):d.go[2]+by-(k==='rusty'?0:0),1,lk?(lk.can?`buyshop" data-i="${lk.i}`:'needs'):'next',lk&&!lk.can?'mgo mno':'mgo');
+ return stage(k,'mhome'+(c.slide?c.slide<0?' slL':' slR':''),h)}
 /* ---------- level map ---------- */
 function svg(k,lv){const d=DT[k],[dark,ny,sy]=d.nt;let n=d.path;
  for(let i=0;i<30;i++){const K=i+1,r=Math.floor(i/5),x=68+(r%2?4-i%5:i%5)*110,y=64+r*106,L=lv[i],b=K%10===0,m=d.mk,t=(L.now?(b?m.bn:m.n):L.open?(b?m.bd:m.d[K%5]):(b?m.bl:m.l)).replace(/\{\{K\}\}/g,K);
@@ -162,6 +167,7 @@ function fit(root){
  one('.mboard .mt-L,.mboard .mt-G,.mboard .mt-U,.mboard .mt-F');one('.msgn .mt-N');if(z.querySelector('.msgn .mt-B'))one('.msgn .mt-H',.62);one('.mgo .mt-P');z.querySelectorAll('.mres .in').forEach(e=>{const lim=e.parentNode.clientHeight;for(let i=0,f=1;i<14&&e.offsetHeight*f>lim;i++){f*=.95;e.style.width=100/f+'%';e.style.marginLeft=(50-50/f)+'%';e.style.transform=`scale(${f})`;if(e.offsetHeight*f<=lim)break}});one('.mcard .mt-H',.7);z.querySelectorAll('.mbo .mbn').forEach(e=>{e.style.display='inline-block';const w=e.offsetWidth;if(w>146)e.style.fontSize=parseFloat(getComputedStyle(e).fontSize)*146/w+'px'});
  if(z.classList.contains('tall'))z.querySelectorAll('.mcard .mt-B').forEach(e=>{const p=e.parentNode;for(let i=0;i<8;i++){const cs=getComputedStyle(p);if(e.getClientRects().length<3&&e.offsetHeight<parseFloat(cs.lineHeight)*2.4)break;p.style.fontSize=parseFloat(cs.fontSize)*.92+'px';p.style.lineHeight=parseFloat(cs.lineHeight)*.92+'px'}});
  z.querySelectorAll('.mbar .mt-O,.mmap .mt-O').forEach(e=>{const w=e.offsetWidth,mx=e.closest('.mbar')?230:300;if(w>mx)e.style.fontSize=parseFloat(getComputedStyle(e).fontSize)*mx/w+'px'});
+ z.querySelectorAll('.mbar .mf').forEach((e,i)=>{if(i)return;const tp=e.querySelector('.mtape');if(tp){tp.style.whiteSpace='nowrap';const w=tp.offsetWidth;if(w>330)tp.style.zoom=330/w;return}const b=e,ks=[...b.children],w=ks.reduce((t,x)=>t+x.offsetWidth,0)+14*(ks.length-1),mx=318;if(w>mx)ks.forEach(x=>{x.style.zoom=mx/w})});
  const sc=e=>{const r=e.getBoundingClientRect();return e.offsetHeight?r.height/e.offsetHeight:1};
  const tall=(e,lim)=>{if(!e)return;const p=e.parentNode;for(let i=0;i<16&&e.getBoundingClientRect().bottom>lim;i++){const cs=getComputedStyle(p);p.style.fontSize=parseFloat(cs.fontSize)*.94+'px';p.style.lineHeight=parseFloat(cs.lineHeight)*.94+'px'}};
  const s=z.querySelector('.msgn');if(s){let bot=0,big=0;s.querySelectorAll('.ma').forEach(e=>{const r=e.getBoundingClientRect();if(r.width>120&&r.height>r.width*.5&&r.width*r.height>big*.55){big=Math.max(big,r.width*r.height);bot=Math.max(bot,r.bottom)}});tall(s.querySelector('.mt-B,.mt-H'),bot-20*G.s)}

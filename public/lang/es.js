@@ -844,5 +844,11 @@ Object.assign(window.I18N.es,{
 "1 car marked down. No bonus this shift.":"1 carro con marca. Sin bono este turno.",
 "{1} cars marked down. No bonus this shift.":"{1} carros con marca. Sin bono este turno.",
 "Scrutineering:":"Inspección técnica:",
-"one car failed. No bonus today.":"un carro falló. Hoy no hay bono."
+"one car failed. No bonus today.":"un carro falló. Hoy no hay bono.",
+"Not yours yet":"Todavía no es tuyo",
+"BUY {1}":"COMPRAR {1}",
+"COSTS {1}":"CUESTA {1}",
+"Still needed: {1}":"Falta: {1}",
+"Previous shop":"Taller anterior",
+"Next shop":"Taller siguiente"
 });

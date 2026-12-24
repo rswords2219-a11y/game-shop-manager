@@ -782,7 +782,12 @@ body.raining #day::after{content:'';position:absolute;inset:0;pointer-events:non
 .mz .mxp{left:34px;top:101px;width:168px;height:7px;border-radius:4px;background:#1d2b6638;overflow:hidden}.mz .mxp i{display:block;height:100%;background:#2f7bff}
 .mz .mbdg{position:absolute;right:16px;top:-8px;min-width:46px;height:46px;border-radius:23px;background:#e8283f;border:4px solid #fff;font:400 24px/38px 'Lilita One',Impact,sans-serif}.mz .mlk{position:absolute;right:22px;top:-6px;width:44px;height:44px;border-radius:50%;background:#26305e;border:3px solid #141a33;display:grid;place-items:center}.mz .mlocked img{filter:saturate(.35) brightness(.72)}
 .mz .mevent span{display:inline-block;background:#2f7bff;border:4px solid #fff;border-radius:16px;padding:3px 16px;font:400 20px/26px 'Lilita One',Impact,sans-serif;box-shadow:0 5px 6px #0005}
-.mz .mchev{z-index:3;pointer-events:none}.mz .mx{left:0;top:0;width:66px;height:66px;border-radius:16px;background:linear-gradient(#ff6a78,#d31f38);border:5px solid #23293e;font-size:40px;line-height:54px;box-shadow:0 6px 8px #0005}
+.mz .marr{z-index:6;width:68px;height:68px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(var(--ac0),var(--ac));border:5px solid var(--bd);box-shadow:0 0 0 3px #fff inset,0 6px 8px #0006;cursor:pointer}.mz .marr:active{transform:translateY(3px)}.mz .marr .mlk{transform:scale(.8);transform-origin:100% 0}
+.mz .mshi{width:40px;height:40px;object-fit:contain;margin:-4px 0;flex:none}
+.mz .msil img{filter:brightness(0) opacity(.82)!important}.mz .mno{filter:saturate(.25) brightness(.92)}
+.mz .mneed{z-index:5;background:var(--pp);color:#23293e;border:5px solid var(--bd);border-radius:16px;box-shadow:0 0 0 4px var(--tr) inset,0 10px 14px #0006;padding:16px 18px;font:800 20px/1.25 Nunito,sans-serif}.mz .mneed b{display:flex;align-items:center;gap:10px;position:relative;font:400 28px/1.1 'Lilita One',Impact,sans-serif;color:var(--ac);margin-bottom:8px}.mz .mneed b .mlk{position:static}.mz .mneed div:not(.mlk){display:flex;gap:9px;align-items:center;padding:7px 0;border-top:2px solid #0002}.mz .mneed i{flex:none;width:26px;height:26px;border-radius:7px;border:3px solid #23293e;background:#fff;font:900 18px/20px Nunito,sans-serif;text-align:center;color:#fff}.mz .mneed .ok i{background:#22a83e}
+.mz.slR .mst>*{animation:slr .32s cubic-bezier(.2,.8,.3,1)}.mz.slL .mst>*{animation:sll .32s cubic-bezier(.2,.8,.3,1)}@keyframes slr{from{translate:160px 0;opacity:.2}}@keyframes sll{from{translate:-160px 0;opacity:.2}}
+@media(prefers-reduced-motion:reduce){.mz .mst>*{animation:none!important}}.mz .mx{left:0;top:0;width:66px;height:66px;border-radius:16px;background:linear-gradient(#ff6a78,#d31f38);border:5px solid #23293e;font-size:40px;line-height:54px;box-shadow:0 6px 8px #0005}
 .mz .mcards{display:flex;flex-direction:column;gap:22px}.mz .mcards.row{flex-direction:row;gap:16px;align-items:flex-start}.mz .mcards.row .mcard{width:262px;flex:none}
 .mz .mbos{display:flex}.mz .mbo{position:relative;width:182px;text-align:center}.mz .mbo>img{height:112px;max-width:150px;object-fit:contain;margin:auto;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 8px 5px #0007)}.mz .mbo>span{font-size:19px!important;line-height:27px!important;padding-left:12px!important;padding-right:12px!important;margin-top:4px;white-space:nowrap;max-width:178px;overflow:visible}.mz .mbo em{position:absolute;right:14px;top:60px;min-width:44px;height:34px;display:flex;align-items:center;justify-content:center;gap:3px;background:#1d2b66;border:3px solid #fff;border-radius:15px;padding:0 9px;font:400 20px/1 'Lilita One',Impact,sans-serif}.mz .mbo em img{height:20px}.mz .mbo small{display:block;font-size:14px;line-height:15px;margin-top:6px;padding:0 6px;-webkit-text-stroke:4px #14171f;paint-order:stroke fill}
 @media(max-width:420px){.top .pill b{font-size:15px}}.mz.tall .mbo small{font-size:17px;line-height:17px;-webkit-text-stroke-width:5px;padding:0}.mz .mbo.on>img{filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 16px #ffe14a) drop-shadow(0 0 16px #ffe14a);transform:scale(1.07)}.mz .mbo.on em{background:#22a83e;font-size:24px}
@@ -881,7 +886,7 @@ body:has(.mend) #rpbtn{display:none}
   <div id="modal" class="ov" hidden></div>
   <div id="toasts"></div>
 </div>
-<script src="lang/es.js?v=1224c"></script>
+<script src="lang/es.js?v=1225a"></script>
 <script>
 /* ===== Languages: English is written in the game; other languages translate what is on screen. Add one by adding a file in lang/ and a line here. ===== */
 window.LANGS={en:'English',es:'Español'};
@@ -926,8 +931,8 @@ window.LANG=(()=>{try{const l=localStorage.getItem('shopManager.lang');return l&
   let t0=document.title;setInterval(()=>{if(document.title!==t0){document.title=tr(document.title);t0=document.title}},2000)};
  document.readyState==='loading'?document.addEventListener('DOMContentLoaded',start):start()})();
 </script>
-<script src="menus-data.js?v=1224c"></script>
-<script src="menus.js?v=1224c"></script>
+<script src="menus-data.js?v=1225a"></script>
+<script src="menus.js?v=1225a"></script>
 <script>
 {
 'use strict';
@@ -2246,7 +2251,7 @@ function endShift(){
  closeModal();MB=B;const ib=[];
  if(rcap&&canNext)ib.push({k:'next',n:`Level ${L.n+1}`,m:go('',next)});
  if(main[1]!==again)ib.push({k:'again',n:'Replay',d:st===3?'Free, 25% pay':'',m:go('',again)});
- ib.push({k:'map',n:'Levels',m:go('',()=>{showHub();tab='map';renderHub()})});if(!rcap)ib.push({k:'tools',n:'Shop',m:go('',up)});ib.push({k:'home',n:'Home',m:go('',showHub)});
+ ib.push({k:'map',n:'Levels',m:go('',()=>{showHub();tab='map';renderHub()})});if(!rcap)ib.push({k:'tools',n:'Upgrades',m:go('',up)});ib.push({k:'home',n:'Home',m:go('',showHub)});
  ENDC={...c0,n:L.n,st,title:L.boss?esc(bossOf(L).n):'',msg:esc(msg),rows,ib,start:main[0],startM:go('',main[1]),
   tip:st===3?"Three stars! Now that's how you run a shop.":st===2?'Good work, kid. One more push.':st===1?'You passed, kid. On to the next one.':'Shake it off, kid. We all have days like that.',
   note:[ups?'Level up!':'Rewards',`+${xp} XP`,`<span class="mrw">${gems+2*ups?`<i><img src="art/ui/gem.webp" alt="">+${gems+2*ups}</i>`:''}${ups?'<i><img src="art/ui/gas.webp" alt="">Full</i>':''}</span>`+(ups?`<span class="mex">You are level ${S.lvl} now.</span>${S.lvl>=8&&lv0<8?'<span class="mex">The auction yard will sell to you now.</span>':''}`:'')+(nearOk?`<span class="mex">So close. Only ${G0.f(near)} short of ${st+1} star${st?'s':''}.</span>`:'')+plain(early)+plain(retLine)]};
@@ -3271,7 +3276,7 @@ const FUEL='<img class="ico" src="art/ui/gas.webp?v=1215" width="26" height="26"
 const mmss=ms=>{const s=Math.ceil(ms/1000);return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
 const HERO=['breeze','ridge','aurelia','vespera','monarch','summit','duchess','formula','roadstar','duchess'];
 let TITLE=true,LVN=1,LVFROM='lv';
-function showHub(){musicStop(.6);D=null;closeModal();fuelTick();ensureChallenges();applyScene();if(tab==='lvl')tab='lv';show('hub');renderHub();save();if(TITLE)return;
+function showHub(){musicStop(.6);D=null;closeModal();fuelTick();ensureChallenges();applyScene();if(tab==='lvl')tab='lv';PEEK=-1;show('hub');renderHub();save();if(TITLE)return;
  if((S.metNew||[]).length){const w=S.metNew;S.metNew=[];save();setTimeout(()=>toast(w.length>1?'New faces can stand out front now':`${MNU.WHO[w[0]].n} can stand out front now`,'cash'),900)}
  if(!langSet())return askLang(showHub);
  if(!S.pname)return askName(()=>{if(!dailyCheck())introCheck()});
@@ -3370,8 +3375,12 @@ const backBtn=()=>`<button class="btn" data-act="mhome">&#8249; ${tr('Back')}</b
 /* what the menu pictures need to know */
 function menuCtx(){const sh=SHOPS[S.cur],nx=nextLevel(),ao=auctionOpen(),st=shop().stars;
  return {id:sh.id,own:`${ownSign()} SHOP`,shopName:sh.n,name:pName(),lvl:S.lvl,xp:Math.round(S.xp/xpNeed(S.lvl)*100),cash:money(S.cash),gems:S.gems,fuel:`${S.fuel}/${FMAX}`,fuelT:S.fuel<FMAX?mmss(fuelLeft()):'',stars:`${starCount(S.cur)}/${shopNLV()*3}`,who:outFront(),nx,
-  go:`PLAY LEVEL ${nx}`,event:weekend()?'Hail weekend: +50% XP':'',tabs:{lv:{n:'Levels'},up:{n:'Shop',badge:tileBadge('up')},crew:{n:'Crew',lock:!S.shops.main.owned},ex:{n:'Extras',badge:giftCount()||''},gar:{n:'Garage',lock:!ao,badge:tileBadge('gar')},auc:{n:'Auction',lock:!ao,badge:tileBadge('auc')}},
+  go:`PLAY LEVEL ${nx}`,event:weekend()?'Hail weekend: +50% XP':'',tabs:{lv:{n:'Levels'},up:{n:'Upgrades',badge:tileBadge('up')},crew:{n:'Crew',lock:!S.shops.main.owned},ex:{n:'Extras',badge:giftCount()||''},gar:{n:'Garage',lock:!ao,badge:tileBadge('gar')},auc:{n:'Auction',lock:!ao,badge:tileBadge('auc')}},
   levels:Array.from({length:shopNLV()},(_,i)=>({s:st[i]||0,open:!i||st[i-1]>0||st[i]>0,now:i+1===nx}))}}
+/* flip through the shops with the arrows; one shop past the last one you own shows what it still needs */
+let PEEK=-1,SLIDE=0;const isOwn=i=>!!(SHOPS[i]&&S.shops[SHOPS[i].id].owned);
+function homeCtx(c){let i=S.cur;if(PEEK>=0&&!isOwn(PEEK)&&SHOPS[PEEK]){i=PEEK;const sh=SHOPS[i],need=reqs(i),can=need.every(x=>x.ok)&&!sh.soon;c={...c,id:sh.id,shopName:sh.n==='Your Shop'?c.own:sh.n,who:MNU.RUNS[sh.id],stars:`0/${shopNLV(i)*3}`,event:'',go:`${can?'BUY':'COSTS'} ${money(sh.cost)}`,lock:{i,need:need.map(x=>({ok:x.ok,t:esc(x.t)})),can}}}else PEEK=-1;
+ c.icon=SHIMG(i);c.flip=[i>0?1:0,!SHOPS[i+1]||c.lock?0:isOwn(i+1)?1:2];c.slide=SLIDE;SLIDE=0;return c}
 function mapCards(c){const n=c.nx,L=level(S.cur,n),w=newOf(S.cur,n),b=Math.min(30,Math.ceil(n/10)*10);
  return [[`Next: Level ${n}`,w?`New! ${esc(w[0])}.`:esc(GOALS[L.g].n(L.t[0]))],[`Boss at Level ${b}`,esc(bossOf(level(S.cur,b)).n)]]}
 function levelCtx(n){fuelTick();const c=menuCtx(),L=level(S.cur,n),k=c.id,s=shop().stars[n-1]||0,free=s>=3,w=newOf(S.cur,n),need=Object.keys(PB).filter(x=>PB[x]&&!S.boost[x]).reduce((t,x)=>t+BOOSTS[x].g,0),fuelOk=free||S.fuel>=1,two=k==='main'||k==='own';
@@ -3383,9 +3392,9 @@ function levelCtx(n){fuelTick();const c=menuCtx(),L=level(S.cur,n),k=c.id,s=shop
  return {...c,n,goal:esc(two&&L.g==='noWalk'?GOALS.cars.n(L.t[0]):GOALS[L.g].n(L.t[0])),sub:two?(L.g==='noWalk'?'and nobody walks out':srv):'',t:L.t.map((x,i)=>`${esc(unit(x))}${i<s?' <span class="notr" style="color:#22a83e;-webkit-text-stroke:0">&#10003;</span>':''}`),foot:two&&L.g!=='noWalk'||!srv?time:`<span>${time}.</span> <span>${srv}</span>`,
   note:[note[0],esc(note[1]),`<span>${esc(note[2])}</span>`+(extra&&(L.boss||w)?` <span>${esc(extra[1])}</span>`:'')],tip:tip?esc(tip):'',free,cost:!fuelOk?'Refill: 8 gems':free?'Free replay':need?`1 fuel + ${need} gems`:'uses 1 fuel',start:fuelOk?'START':'REFILL',startAct:fuelOk?'lvgo':'lvfuel',
   boost:Object.entries(BOOSTS).filter(([x])=>!L.free||x==='spray').map(([x,b])=>({k:x,n:b.n,d:{spray:'Perfect paint swatch glows',tow:'Start with 3 cars',turbo:'Fewer swipes at the start'}[x]||b.d,g:b.g,have:S.boost[x],on:!!PB[x]}))}}
-function menuDraw(){const c=menuCtx(),h=$('#hub');h.innerHTML=TITLE?MNU.title():tab==='lvl'?MNU.level(levelCtx(LVN)):tab==='map'?MNU.map({...c,cards:mapCards(c)}):MNU.home(c);
+function menuDraw(){const h=$('#hub');let c=menuCtx();if(!TITLE&&tab==='lv'){c=homeCtx(c);document.documentElement.dataset.shop=c.id}else PEEK=-1;h.innerHTML=TITLE?MNU.title():tab==='lvl'?MNU.level(levelCtx(LVN)):tab==='map'?MNU.map({...c,cards:mapCards(c)}):MNU.home(c);
  if(window.trWalk)window.trWalk(h);MNU.fit(h);
- {const rb=$('#rpbtn'),t=h.querySelector('.tall'),g=t&&(t.querySelector('.mgear')||t.querySelector('[data-act=mhome]'));if(rb){const a=g&&g.getBoundingClientRect();rb.style.cssText=a?`left:50%;bottom:auto;top:${Math.round(a.top+(g.offsetHeight?a.height/2:24)-11)}px;transform:translateX(-50%);white-space:nowrap`:''}}document.documentElement.classList.remove('rin');musicStop(.6);if(!TITLE)setTimeout(()=>MNU.warm(c.id,c.who),400)}
+ {const rb=$('#rpbtn'),t=h.querySelector('.tall'),g=t&&(t.querySelector('.mgear')||t.querySelector('[data-act=mhome]'));if(rb){const a=g&&g.getBoundingClientRect();rb.style.cssText=a?`left:50%;bottom:auto;top:${Math.round(a.top+(g.offsetHeight?a.height/2:24)-11)}px;transform:translateX(-50%);white-space:nowrap`:''}}document.documentElement.classList.remove('rin');musicStop(.6);if(!TITLE)setTimeout(()=>{MNU.warm(c.id,c.who);if(tab==='lv')[-1,1].forEach(d=>{const n=SHOPS[(PEEK>=0?PEEK:S.cur)+d];if(n)MNU.warm(n.id,isOwn(SHOPS.indexOf(n))&&S.front&&metOK(S.front)?S.front:MNU.RUNS[n.id])})},400)}
 let RSZ=0;addEventListener('resize',()=>{clearTimeout(RSZ);RSZ=setTimeout(()=>{if(ENDC)return endDraw();if(S&&!$('#hub').hidden&&$('#hub .mz')&&!$('.mpick'))menuDraw()},140)});
 if(document.fonts){const re=()=>{clearTimeout(RSZ);RSZ=setTimeout(()=>{if(S&&!$('#hub').hidden&&$('#hub .mz')&&!$('.mpick'))menuDraw()},30)};document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',re);for(const f of ['Lilita One','Pacifico','Permanent Marker'])document.fonts.load(`20px "${f}"`).catch(()=>0)}
 function renderHub0(){useArt();rNoSw=Date.now();
@@ -3406,7 +3415,7 @@ function renderHub0(){useArt();rNoSw=Date.now();
  if(tab==='auc')body=!ao?`<div class="lotc"><h3>Auction yard</h3><p>Insurance write-offs, repos and mystery wrecks go for pennies on the dollar. The yard only sells to real shops: reach <b>player level 8</b> or buy the <b>Main Street Collision</b> to get a buyer's card.</p><p class="note">Every car with a price that looks too good has a reason. Inspections and history reports help you find it first.</p></div>`:(ensureLots(),`<p class="note">New lots every real day; on Fridays, a barn find. Retail is what it would fetch clean, with no surprises.</p><div class="lots">${S.lots.map(lotHTML).join('')}</div>`);
  if(tab==='gar')body=!ao?`<div class="lotc"><h3>Your garage</h3><p>Cars you win at the auction are parked here. The auction opens at player level 8, or when you buy Main Street Collision.</p></div>`:!S.garage.length?`<div class="lotc"><h3>No projects yet</h3><p>Win a car at the auction, fix it in a bay between customers, then sell it here.</p></div>`:`<p class="note">Projects in bays: ${S.garage.filter(c=>c.inBay).length} of ${Math.max(0,bayCount()-1)}. A project in a bay is one bay fewer for paying customers.</p>`+S.garage.map(c=>{const m=mdl(c.model),left=c.jobs.filter(j=>!j.done).length,st=!c.torn?'Teardown happens the first shift it is in a bay.':c.bo>S.day?`Parts backordered for ${c.bo-S.day} more shift${c.bo-S.day>1?'s':''}.`:left?`${left} job${left>1?'s':''} left.`:'Ready to sell.';
   return `<article class="lotc"><div class="lotpic">${carSVG(c,{k:'G'})}</div><h3 class="pop">${esc(m.name)}<small>${CLS[m.cls].n}</small></h3><dl class="figs"><div><dt>Paid</dt><dd class="money">${money(c.paid)}</dd></div><div><dt>Parts spent</dt><dd class="money">${money(c.spend||0)}</dd></div><div><dt>Worth now, about</dt><dd class="money">${money(saleValue(c,true))}</dd></div></dl><div class="chips">${chipsHTML(c)}</div><div>${knownTags(c.catches)}</div><p class="note">${st}</p><div class="acts"><button class="btn" data-act="inbay" data-id="${c.id}">${c.inBay?'Pull from bay':'Put in a bay'}</button><button class="btn pri" data-act="sell" data-id="${c.id}">Get offers</button></div></article>`}).join('');
- $('#hub').innerHTML=`${top}<div class="mphead">${backBtn()}<h1>${{crew:'Crew',auc:'Auction',gar:'Garage',ex:'Extras',up:'Shop'}[tab]||''}</h1></div>
+ $('#hub').innerHTML=`${top}<div class="mphead">${backBtn()}<h1>${{crew:'Crew',auc:'Auction',gar:'Garage',ex:'Extras',up:'Upgrades'}[tab]||''}</h1></div>
  ${body}${footHTML()}${GEAR}`;
  rPano();
  document.documentElement.classList.toggle('rin',!!$('.rfull'));
@@ -3471,6 +3480,8 @@ const ACT={
  next:()=>openLevel(nextLevel()),
  titletap:()=>{TITLE=false;tab='lv';showHub()},
  endgo:()=>endGo(),
+ flip:el=>{const d=+el.dataset.d,n=(PEEK>=0?PEEK:S.cur)+d;if(!SHOPS[n])return;SLIDE=d;if(isOwn(n)){PEEK=-1;S.cur=n;applyScene();save();renderHub();introCheck()}else{PEEK=n;renderHub()}},
+ needs:()=>{const x=PEEK>=0&&reqs(PEEK).find(x=>!x.ok);if(x)toast(`Still needed: ${x.t}`,'bad')},
  mtab:el=>{const t=el.dataset.t;tab=t==='lv'?'map':t;renderHub();$('#hub').scrollTop=0},
  mhome:()=>{view='shop';tab='lv';renderHub()},
  mlback:()=>{PB={};tab=LVFROM;renderHub()},
@@ -3528,7 +3539,7 @@ const ACT={
  pause:()=>{if(D&&!D.over&&MUS&&!MUS.paused&&MG&&AC)MG.gain.setTargetAtTime(MBASE*musV()*.3,AC.currentTime,.2);if(D&&!D.over)modal('<h2>Paused</h2><p>The clock stops while this is open.</p>',[{t:'Back to work',cls:'pri',f:()=>{if(MG&&AC)MG.gain.setTargetAtTime(MBASE*musV(),AC.currentTime,.2)}},{t:'Close up early',f:()=>{D.t=D.len;endShift()}}])},
  m:el=>{const b=MB[+el.dataset.m];if(!b)return;if(!b.keep)closeModal();b.f&&b.f();if(D&&!D.over)flushPending()}
 };
-const SFXACT={tab:'ui-tab',endgo:'',mtab:'ui-tab',mhome:'ui-back',mlback:'ui-back',mpickx:'ui-back',front:'',rclose:'ui-back',map:'ui-back',ritem:'',rup:'',lot:'',bay:'',claim:'',m:'ui-tap'};
+const SFXACT={tab:'ui-tab',flip:'shop-select',endgo:'',mtab:'ui-tab',mhome:'ui-back',mlback:'ui-back',mpickx:'ui-back',front:'',rclose:'ui-back',map:'ui-back',ritem:'',rup:'',lot:'',bay:'',claim:'',m:'ui-tap'};
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el||el.disabled)return;const a=el.dataset.act,sn=a in SFXACT?SFXACT[a]:'ui-tap';if(sn)sfx(sn,.8);const f=ACT[a];if(f)f(el,e)});
 
 /* ---------- boot ---------- */
