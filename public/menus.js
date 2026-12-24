@@ -130,7 +130,7 @@ function win(c){
  const pal=(c.pals||[]).slice(0,P?2:4),sp=P?[-205,205]:[-300,300,-470,470];
  pal.map((id,i)=>[id,i]).reverse().forEach(([id,i])=>{h+=`<div class="mpop" style="animation-delay:${.5+i*.12}s">${person(id,(i+c.pose)%2?4:5,cx+sp[i],F-(P?120:26)-(i>1?22:0),P?.72:.88-(i>1?.08:0))}</div>`});
  h+=`<div class="mpop mhero">${person(c.who,c.pose,cx,F,g)}</div>`;
- const dg=c.who==='mo'?'glass':big?'cup':'jump',dw=P?cx+(pal.length?170:190):cx+(pal.length?172:236);h+=`<div class="mpop" style="animation-delay:.35s"><img class="ma" src="${dogSrc(dg)}" alt="" style="left:${dw}px;top:${F+(P?26:8)-150}px;height:150px;transform:translateX(-50%);filter:drop-shadow(0 8px 5px #0005)"></div>`;
+ const dg=c.who==='mo'?'glass':big?'cup':'jump-2',dw=P?cx+(pal.length?170:190):cx+(pal.length?172:236);h+=`<div class="mpop" style="animation-delay:.35s"><img class="ma" src="${dogSrc(dg)}" alt="" style="left:${dw}px;top:${F+(P?26:8)-150}px;height:150px;transform:translateX(-50%);filter:drop-shadow(0 8px 5px #0005)"></div>`;
  const ty=P?H-214:26,w=Math.min(W-40,P?600:900),fs=P?84:98;
  h+=`<div class="ma mwin" style="left:${cx-w/2}px;width:${w}px;top:${P?64:ty}px;font-size:${fs}px"><span class="mfit1">${c.head}</span></div><div class="ma mwinr" style="left:${cx-w/2}px;width:${w}px;top:${(P?64:ty)+fs*1.16}px"><span>${c.sub}</span></div>`;
  h+=`<div class="ma mst3 mbig" style="left:${cx-200}px;width:400px;top:${P?H-212:H-146}px">${[0,1,2].map(i=>`<span style="animation-delay:${.7+i*.45}s"><img class="${i<c.st?'':'off'}" src="art/ui/star.webp" alt=""></span>`).join('')}</div>`;
