@@ -932,7 +932,7 @@ window.LANG=(()=>{try{const l=localStorage.getItem('shopManager.lang');return l&
  document.readyState==='loading'?document.addEventListener('DOMContentLoaded',start):start()})();
 </script>
 <script src="menus-data.js?v=1225a"></script>
-<script src="menus.js?v=1225a"></script>
+<script src="menus.js?v=1226a"></script>
 <script>
 {
 'use strict';
@@ -3394,7 +3394,7 @@ function levelCtx(n){fuelTick();const c=menuCtx(),L=level(S.cur,n),k=c.id,s=shop
   boost:Object.entries(BOOSTS).filter(([x])=>!L.free||x==='spray').map(([x,b])=>({k:x,n:b.n,d:{spray:'Perfect paint swatch glows',tow:'Start with 3 cars',turbo:'Fewer swipes at the start'}[x]||b.d,g:b.g,have:S.boost[x],on:!!PB[x]}))}}
 function menuDraw(){const h=$('#hub');let c=menuCtx();if(!TITLE&&tab==='lv'){c=homeCtx(c);document.documentElement.dataset.shop=c.id}else PEEK=-1;h.innerHTML=TITLE?MNU.title():tab==='lvl'?MNU.level(levelCtx(LVN)):tab==='map'?MNU.map({...c,cards:mapCards(c)}):MNU.home(c);
  if(window.trWalk)window.trWalk(h);MNU.fit(h);
- {const rb=$('#rpbtn'),t=h.querySelector('.tall'),g=t&&(t.querySelector('.mgear')||t.querySelector('[data-act=mhome]'));if(rb){const a=g&&g.getBoundingClientRect();rb.style.cssText=a?`left:50%;bottom:auto;top:${Math.round(a.top+(g.offsetHeight?a.height/2:24)-11)}px;transform:translateX(-50%);white-space:nowrap`:''}}document.documentElement.classList.remove('rin');musicStop(.6);if(!TITLE)setTimeout(()=>{MNU.warm(c.id,c.who);if(tab==='lv')[-1,1].forEach(d=>{const n=SHOPS[(PEEK>=0?PEEK:S.cur)+d];if(n)MNU.warm(n.id,isOwn(SHOPS.indexOf(n))&&S.front&&metOK(S.front)?S.front:MNU.RUNS[n.id])})},400)}
+ {const rb=$('#rpbtn'),t=h.querySelector('.tall'),g=t&&(t.querySelector('.mgear')||t.querySelector('[data-act=mhome]'));if(rb){const a=g&&g.getBoundingClientRect(),ev=t&&t.querySelector('.mevent');rb.style.cssText=a?`left:50%;bottom:auto;top:${Math.round(ev?ev.getBoundingClientRect().top-(rb.offsetHeight||22)-3:a.top+(g.offsetHeight?a.height/2:24)-11)}px;transform:translateX(-50%);white-space:nowrap`:''}}document.documentElement.classList.remove('rin');musicStop(.6);if(!TITLE)setTimeout(()=>{MNU.warm(c.id,c.who);if(tab==='lv')[-1,1].forEach(d=>{const n=SHOPS[(PEEK>=0?PEEK:S.cur)+d];if(n)MNU.warm(n.id,isOwn(SHOPS.indexOf(n))&&S.front&&metOK(S.front)?S.front:MNU.RUNS[n.id])})},400)}
 let RSZ=0;addEventListener('resize',()=>{clearTimeout(RSZ);RSZ=setTimeout(()=>{if(ENDC)return endDraw();if(S&&!$('#hub').hidden&&$('#hub .mz')&&!$('.mpick'))menuDraw()},140)});
 if(document.fonts){const re=()=>{clearTimeout(RSZ);RSZ=setTimeout(()=>{if(S&&!$('#hub').hidden&&$('#hub .mz')&&!$('.mpick'))menuDraw()},30)};document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',re);for(const f of ['Lilita One','Pacifico','Permanent Marker'])document.fonts.load(`20px "${f}"`).catch(()=>0)}
 function renderHub0(){useArt();rNoSw=Date.now();

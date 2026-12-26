@@ -74,7 +74,7 @@ function home(c){
  /* top: player plate, gear, money */
  h+=pc(`<img class="ma" src="${A}i-plate.webp" alt="" style="left:0;top:0;width:236px"><div class="ma mc mL notr" style="left:14px;width:208px;top:26px;font-size:26px;color:#1d2b66"><span class="mfit1">${esc(c.name.toUpperCase())}</span></div><div class="ma mc mL" style="left:14px;width:208px;top:52px;font-size:40px;color:#1d2b66;line-height:44px"><span class="mfit1">LEVEL ${c.lvl}</span></div><div class="ma mxp"><i style="width:${c.xp}%"></i></div>`,0,0,P?12:34,P?84:20,P?.66:1);
  h+=`<div class="ma" style="${P?`right:12px;top:84px`:`left:284px;top:36px`}">${GEARB}</div>`+topTags(c,'cgf',P?Math.min(1,(W-24)/(568+Math.max(0,c.cash.length-8)*15)):1);
- if(c.event)h+=`<div class="ma mc mevent" style="left:${W/2-200}px;width:400px;top:${P?ty+52:ty+46}px"><span>${c.event}</span></div>`;
+ if(c.event)h+=`<div class="ma mc mevent" style="${P?`left:50%;transform:translateX(-50%);top:126px`:`right:34px;top:98px`};white-space:nowrap"><span>${c.event}</span></div>`;
  /* six buttons, or what this shop still needs */
  const btn=(t,x,y,s)=>{const b=c.tabs[t];return pc(`<div class="ma mhang mc ${b.lock?'mlocked':''}" style="left:0;top:0;width:200px"><div style="position:relative;height:118px"><img src="${A}i-${{lv:'map',up:'tools',crew:'crew',ex:'gift',gar:'garage',auc:'auction'}[t]}.webp" alt="" style="height:118px;max-width:170px;object-fit:contain;margin:auto">${b.lock?LOCK:b.badge?`<div class="mbdg">${b.badge}</div>`:''}</div><span class="${d.lab}" style="margin-top:3px">${b.n}</span></div>`,0,0,x,y,s,'mtab" data-t="'+t)};
  const ls=P?.72:1,step=P?Math.min(150,112+(H-1040)*.12):172,y0=P?ty+58:150+oy;
