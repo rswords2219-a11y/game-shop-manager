@@ -19,7 +19,7 @@
 /* VOICE occasion: bright, cartoony mobile game about a busy collision shop
    IDEA a sticker-bright illustrated garage: blue walls, yellow pillars, paint cans, lifts, candy buttons, ink outlines
    PICTURE the live shop floor: cars on yellow lifts in front of an illustrated garage wall
-   COLOUR garage blue ground, safety yellow, candy red, green and orange, thick ink outlines #141a33 (fixed palette)
+   COLOR garage blue ground, safety yellow, candy red, green and orange, thick ink outlines #141a33 (fixed palette)
    TYPE Lilita One for banners and numbers, Nunito for everything you read
    LAYOUT phone housing: HUD tray, waiting lot rail, lift bays over the scene, hint bar; office scrolls with tabs */
 :root{color-scheme:dark;--ink:#fff;--line:#141a33;--navy:#1c2756;--navy2:#26346e;--mute:#cdd7ff;--yel:#ffc93c;--red:#ff4b5c;--grn:#2bd67b;--blu:#38a8ff;--org:#ff8a1f;--card:#f4f6ff}
@@ -942,7 +942,7 @@ body:has(.mend) #rpbtn{display:none}
   <div id="modal" class="ov" hidden></div>
   <div id="toasts"></div>
 </div>
-<script src="lang/es.js?v=1227t"></script>
+<script src="lang/es.js?v=1227v"></script>
 <script>
 /* ===== Languages: English is written in the game; other languages translate what is on screen. Add one by adding a file in lang/ and a line here. ===== */
 window.LANGS={en:'English',es:'Español'};
@@ -987,10 +987,10 @@ window.LANG=(()=>{try{const l=localStorage.getItem('shopManager.lang');return l&
   let t0=document.title;setInterval(()=>{if(document.title!==t0){document.title=tr(document.title);t0=document.title}},2000)};
  document.readyState==='loading'?document.addEventListener('DOMContentLoaded',start):start()})();
 </script>
-<script>/* VERSION is raised by hand for each real update; the build number is filled in by build.py when it goes live */window.VERSION='0.9.2';window.BUILDNO='__BUILDNO__';if(BUILDNO.startsWith('__'))BUILDNO='test';</script>
-<script src="menus-data.js?v=1227t"></script>
-<script src="menus.js?v=1227t"></script>
-<script src="town.js?v=1227t"></script>
+<script>/* VERSION is raised by hand for each real update; the build number is filled in by build.py when it goes live */window.VERSION='0.9.3';window.BUILDNO='__BUILDNO__';if(BUILDNO.startsWith('__'))BUILDNO='test';</script>
+<script src="menus-data.js?v=1227v"></script>
+<script src="menus.js?v=1227v"></script>
+<script src="town.js?v=1227v"></script>
 <script>
 {
 'use strict';
@@ -1108,7 +1108,7 @@ const SHOPS=[
   rule:{dom:'Custom paint',econ:'tips',twist:'Miami. Candy coats, pinstripes, flake and pearl. Customers pay for a look nobody else has.'},
   d:'A custom paint shop in an Art Deco building by the beach. Candy and neon colors, airbrush work and show cars.'},
  {id:'glass',n:'The Glasshouse',sign:'GLASSHOUSE',bays:2,max:3,cls:['lux','exo'],cost:150000,lvl:16,stars:30,pay:2.8,um:10,nlv:30,img:3,
-  rule:{dom:'Paint',econ:'fees',twist:'Private clients and the colour bet: fleet white, solid black, metallic, deep red or pearl tri-coat. Pick the risky colour, earn the big fee. A franchise offer arrives here.'},d:'A second site with glass walls and private clients.'},
+  rule:{dom:'Paint',econ:'fees',twist:'Private clients and the color bet: fleet white, solid black, metallic, deep red or pearl tri-coat. Pick the risky color, earn the big fee. A franchise offer arrives here.'},d:'A second site with glass walls and private clients.'},
  {id:'dunmore',n:'Dunmore Yard',sign:'DUNMORE YARD',bays:3,max:4,cls:['suv'],cost:300000,lvl:18,stars:30,pay:8.5,um:11,nlv:30,img:2,own6:1,
   rule:{dom:'Fleet, wraps and tires',econ:'contract',twist:'Vans on a deadline. No tips, but every shift without three marks pays a contract bonus.'},d:'A fleet yard on the edge of town. Vans in, vans out, and a manager who grades every one.'},
  {id:'cordell',n:'Cordell Works',sign:'CORDELL WORKS',bays:2,max:3,cls:['cls'],cost:400000,lvl:20,stars:30,pay:5,um:13,nlv:30,img:1,own6:1,
@@ -1150,10 +1150,10 @@ const UNLOCK=[[[1,['body','detail']],[3,['paint']],[5,['sand']],[11,['parts']]],
 const POOL={body:['paint','sand','detail']};
 const TYPES={reg:{drain:1,pay:1},teen:{drain:1.6,pay:1.1,tag:'In a hurry'},ins:{drain:.6,pay:.85,tag:'Insurance'},vip:{drain:1.3,pay:2.5,tag:'VIP'},cruise:{drain:.5,pay:1,tag:'Cruiser'},priv:{drain:.45,pay:1.6,tag:'Private client'}};
 const BOSSX={
- main:[['fleet','Sidewalk Sale','The whole street is queuing up at your door. Keep the line moving.'],['show','Parade Day','Classic cars for the parade. Big tickets, a short clock, and they want clean work.'],['fleet','Grand Reopening','Full house, all day. Turn every car around.']],
+ main:[['fleet','Sidewalk Sale','The whole street is lining up at your door. Keep the line moving.'],['show','Parade Day','Classic cars for the parade. Big tickets, a short clock, and they want clean work.'],['fleet','Grand Reopening','Full house, all day. Turn every car around.']],
  own:[['fleet','First Big Contract','A dealer just sent a row of trade-ins. Turn them around fast.'],['show','Dealer Deadline','Every car is a big ticket, and the dealer wants them today.'],['show','Shop of the Year','A judge is watching every job. Big tickets, short clock.']],
  ocean:[['fleet','Boardwalk Cruise Night','A row of cruisers, all wanting to be ready for the cruise.'],['show','Lowrider Show','Show cars with big tickets, and the show opens soon.'],['show','Ocean Drive Classic','Hero cars only: big tickets, short clock, every custom skill you have.']],
- glass:[['show','The First Client Dinner','Three clients, three colours, one evening.'],['fleet','Showroom Delivery','Every car leaves under the inspection lights today.'],['show','The Unveiling','The riskiest colour, and the client is watching.']]};
+ glass:[['show','The First Client Dinner','Three clients, three colors, one evening.'],['fleet','Showroom Delivery','Every car leaves under the inspection lights today.'],['show','The Unveiling','The riskiest color, and the client is watching.']]};
 const bossOf=L=>{const x=BOSSX[SHOPS[L.si].id];return x?{n:x[L.n/10-1][1],d:x[L.n/10-1][2]}:BOSS[L.boss]};
 const BOSS={hail:{n:'Hail Storm',d:'A hail storm just rolled through town. Dented cars everywhere, and they keep coming.'},fleet:{n:'Fleet Day',d:'The taxi company sent its whole fleet. Turn them around fast.'},show:{n:'Car Show Deadline',d:'Show cars with big tickets, and the show opens soon. Short clock.'}};
 const GOAL_ROT=['earn','cars','earn','paint','combo','earn','noWalk','cars','vip'];
@@ -1564,7 +1564,7 @@ const GOALS={
  vip:{n:t=>`Serve the VIP well and earn ${money(t)}`,v:()=>D.earned,f:money},
  cars:{n:t=>t===1?'Hand back 1 car':`Hand back ${t} cars`,v:()=>D.done,f:x=>String(x)},
  noWalk:{n:t=>t===1?'Hand back 1 car with nobody walking out':`Hand back ${t} cars with nobody walking out`,v:()=>D.done,f:x=>String(x)},
- paint:{n:t=>`Nail ${t} perfect paint matches`,v:()=>D.perfect,f:x=>String(x)},
+ paint:{n:t=>t===1?'Nail 1 perfect paint match':`Nail ${t} perfect paint matches`,v:()=>D.perfect,f:x=>String(x)},
  combo:{n:t=>`Chain a ${t}-car combo`,v:()=>D.maxCombo,f:x=>String(x)}};
 const custTot=()=>Math.max(D.L.custN,D.total||0),custNeed=()=>Math.ceil(custTot()*D.L.ratio-1e-9);
 /* Shop rating: one point per upgrade step bought (an item at level 3 = 2 points) and one per one-time buy.
@@ -1854,20 +1854,20 @@ const NEWX={ocean:{
  29:['Sunset rush','Everyone wants their car back before the cruise. More customers, less patience.']},
 glass:{
  1:['Private clients','One client at a time here. They wait a long time and pay very well, but anything under Good work means no tip.'],
- 3:['The colour bet','Before you paint, bet on the colour. White, black, metallic and red each pay more and are each harder to match. Miss badly and it costs you.'],
- 5:['The colour reader','In paint, tap Colour reader to narrow the choice down to two swatches.'],
+ 3:['The color bet','Before you paint, bet on the color. White, black, metallic and red each pay more and are each harder to match. Miss badly and it costs you.'],
+ 5:['The color reader','In paint, tap Color reader to narrow the choice down to two swatches.'],
  7:['Ceramic coating','Tap a section to wipe the coating on, then tap it again to buff when its ring reaches the green. Wait too long and it flashes.'],
  9:['Inspection lights','Every car leaves under the lights now. Flawless work earns more. A flaw costs you.'],
- 11:['Pearl tri-coat','The hardest bet of all. Three coats and the tightest colour match, for the biggest payout.'],
+ 11:['Pearl tri-coat','The hardest bet of all. Three coats and the tightest color match, for the biggest payout.'],
  13:['The sanding arm','The robot arm sands for you. Tap to stop it in the green, before it goes too far.'],
  15:['The curing lamp','Ceramic coating now gets cured under the lamp. Hold, and let go in the green.'],
- 17:['The concierge','Clients book ahead. Before the doors open, pick a featured colour. Bets you win on it pay 20% more.'],
+ 17:['The concierge','Clients book ahead. Before the doors open, pick a featured color. Bets you win on it pay 20% more.'],
  19:['The car broker','She brings two cars and wants a matching pair. Match the paint quality on both for a bonus.'],
  21:['Paint depth','Measure before you polish. Tap the four points, then polish for the thinnest one.'],
  23:['The franchise offer','Your second site earns while you work. Once a shift it needs help: pay to fix it, or lose the day\'s income.'],
  25:['The repeat client','Regulars here expect better every time they come back.'],
  27:['Black car day','Every car today is black, and black shows everything. Only Perfect work earns a tip.'],
- 29:['Two bets at once','Clients arrive in pairs now. Two cars, two colour bets, one clock.']},
+ 29:['Two bets at once','Clients arrive in pairs now. Two cars, two color bets, one clock.']},
 own:{
  1:['Full-service tickets','Some customers want the works: repair, paint and detail on one ticket. Full-service cars pay 50% more.'],
  3:['Room crews','Each tech has a room of their own here, and works 25% faster in it.'],
@@ -1942,7 +1942,7 @@ const XJ={
 const XTK={
  dunmore:[['loading dock dent',['body']],['scraped side door',['body','paint']],['bent rear bumper',['parts']],['muddy route van',['detail']],['dragging exhaust',['under']],['nail in the tire',['patch']],['slow leak',['patch','detail']],['faded van',['wrap']],['new logo day',['wrap','detail']],['dented and rewrapped',['body','wrap']],['bald tire',['tire']],['blown tire',['tire','parts']],['curb hit',['tire','under']],['shaky steering',['balance']],['new tire, balanced',['tire','balance']],['worn out van',['tire','balance','wrap']],['backed into a dock',['body','parts','wrap']]],
  cordell:[['tired paint',['sand','paint']],['bumper off a barn find',['parts','paint']],['dented fender',['body','sand','paint']],['bent frame rail',['frame']],['rusty floor',['cut']],['rusted rocker panel',['cut','paint']],['hole in the fender',['cut','weld']],['rotten trunk floor',['cut','weld','paint']],['crusty old hood',['blast','paint']],['barn-find door',['blast','sand','paint']],['new fender skin',['ewheel','paint']],['hand-made patch',['ewheel','weld']],['crumpled fender',['shape','paint']],['rough tail panel',['shape','weld','sand']],['wavy quarter panel',['lead','paint']],['old school repair',['weld','lead']],['dull bumper',['chrome']],['pitted grille',['chrome','blast']],['wavy door',['block','paint']],['show car panel',['shape','block','paint']]],
- paddock:[['brushed the wall',['body','paint']],['scuffed side pod',['sand','paint']],['clipped a cone',['parts']],['worn race tires',['nuts']],['flat-spotted tire',['nuts','body']],['kerb strike',['jack','nuts']],['wheel bang',['jack','parts']],['loose side panel',['gap']],['bent engine cover',['gap','paint']],['cracked floor',['carbon']],['cracked side pod',['carbon','paint']],['rough carbon repair',['carbon','csand']],['new sponsor colors',['livery']],['scraped livery',['csand','livery']],['new tires and stripes',['nuts','livery']],['broken nose',['nose']],['first-corner crash',['jack','nose','nuts']]]};
+ paddock:[['brushed the wall',['body','paint']],['scuffed side pod',['sand','paint']],['clipped a cone',['parts']],['worn race tires',['nuts']],['flat-spotted tire',['nuts','body']],['curb strike',['jack','nuts']],['wheel bang',['jack','parts']],['loose side panel',['gap']],['bent engine cover',['gap','paint']],['cracked floor',['carbon']],['cracked side pod',['carbon','paint']],['rough carbon repair',['carbon','csand']],['new sponsor colors',['livery']],['scraped livery',['csand','livery']],['new tires and stripes',['nuts','livery']],['broken nose',['nose']],['first-corner crash',['jack','nose','nuts']]]};
 const XTY={dunmore:['fleet','fleet','fleet','rush'],cordell:['walkin'],paddock:['team'],marchmont:['owner'],hall:['exhibit']};
 const XGOAL={dunmore:['earn','cars','earn','noWalk'],cordell:['earn','noWalk','earn','cars'],paddock:['earn','cars','noWalk','earn']};
 Object.assign(BOSSX,{
@@ -1965,7 +1965,7 @@ const EXH=[
  ['Opening night: the red roadster','roadstar','#c1121f',['frame','body','sand','paint','polish','detail'],'It is the car on the poster, so it had better be good.'],
  ['The candy lowrider','roadstar','#ff5fa2',['sand','paint','stripe','airb'],'Three coats of candy and a stripe you could follow home.',{candy:3}],
  ['The boardwalk cruiser','duchess','#0fb5ae',['paint','stripe','coat','detail'],'It only ever went one mile an hour, and that was the point.',{candy:1}],
- ['The pearl gamble','vespera','#e9e4f5',['mask','paint','coat','polish'],'The riskiest colour in the book, and somebody asked for it.',{bet:1}],
+ ['The pearl gamble','vespera','#e9e4f5',['mask','paint','coat','polish'],'The riskiest color in the book, and somebody asked for it.',{bet:1}],
  ['The glass house coupe','monarch','#1c1d22',['polish','coat','swirl'],'Black paint under white lights. Nowhere to hide.'],
  ['The route 6 van','cargo','#ff7a1a',['wrap','tire','balance'],'One million delivered boxes. One missing, still.'],
  ['The night shift truck','boxer','#2f7bff',['patch','tire','wrap','detail'],'It never missed a morning. The driver missed a few.'],
@@ -2020,7 +2020,7 @@ paddock:{
  1:['Race weekend','Three sessions in every shift: practice, qualifying and the race. The cars you fix go back out, and they come back.'],
  3:['The pit stop','Five wheel nuts, one burst. Tap each nut when the ring closes on it.'],
  5:['The quick-lift jack','One push and the car is up. Hold, and let go in the green. It moves fast.'],
- 7:['Tight tolerances','Race cars are set to the millimetre. Drag the panel until the gap is the same on both sides.'],
+ 7:['Tight tolerances','Race cars are set to the millimeter. Drag the panel until the gap is the same on both sides.'],
  9:['The team boss','She pays for speed. The faster a car leaves, the bigger the bonus.'],
  11:['Carbon repair','Drop the carbon sheet over the crack, then roll the bubbles out from the middle to the edge.'],
  13:['Sanding carbon','Sand the patch smooth and stop in the green. Go too far and you are through the weave.'],
@@ -2055,7 +2055,7 @@ hall:{
  7:['The tribute to your shop','A full-service ticket. Every room you ever built, on one car.'],
  9:['Visitors','People come to watch you work now. Every Perfect job signs the guest book, and every tenth name earns a gem.'],
  11:['The Ocean Drive tribute','Three coats of candy, a pinstripe and the airbrush. Miami, one more time.'],
- 13:['The Glasshouse tribute','Pick a colour and bet on yourself.'],
+ 13:['The Glasshouse tribute','Pick a color and bet on yourself.'],
  15:['The Dunmore tribute','A full wrap and fresh tires for a van that earned them.'],
  17:["The curator's list",'From here on you choose. The curator has two cars, and you pick which one to restore.'],
  19:['The Cordell tribute','Cut it, weld it, shape it and fill it. A panel from scratch.'],
@@ -2130,7 +2130,7 @@ function startShift(n,bo={}){
  fuelTick();const L=level(S.cur,n),nb=bayCount(),free=(shop().stars[n-1]||0)>=3;
  if(!free){if(S.fuel<1)return toast('Out of fuel','bad');if(S.fuel>=FMAX)S.fuelAt=Date.now();S.fuel--}
  for(const k in bo)if(bo[k])S.boost[k]=Math.max(0,S.boost[k]-1);
- D={L,n,t:0,len:L.len,earned:0,spawnIn:L.spawn*.6,lot:[],bays:Array(nb).fill(null),done:0,walk:0,perfect:0,combo:0,maxCombo:0,lastDel:-99,busy:{},dirty:true,over:false,mg:null,queue:[],fleetN:0,vipOk:false,vipLost:false,vipDue:false,vipSpawned:L.g!=='vip',coffee:!!bo.coffee,spray:bo.spray?1:0,turboUntil:bo.turbo?30:0,comboCh:false,replay:free};newBanner(L.si,n);if(S.buzz&&L.si>=3){S.buzz=0;D.buzz=1;setTimeout(()=>toast('The video went viral. More customers today','cash'),1200)}if(lad(4,17)&&!L.boss){const BC=BETS.filter(b=>b.lv<=n||L.si>4);D.queue.push(()=>modal('<h2>The concierge</h2>'+FACE('cust-concierge')+'<p>Today\'s clients are booked. Pick a featured colour: every colour bet you win on it pays 20% more.</p>',BC.map(b=>({t:b.n,cls:'pri',f:()=>{D.feat=b.n;toast(b.n+' is today\'s featured colour','cash')}}))));setTimeout(flushPending,1600)}if(lad(2,17)&&!L.boss){const pc=r50(300*SHOPS[L.si].pay);D.queue.push(()=>modal(`<h2>Parts shelf</h2><p>Order parts ahead for today? No car waits on a delivery, and your techs pay less for parts.</p>`,[{t:`Stock the shelf (${money(pc)})`,cls:'pri',f:()=>{if(S.cash<pc)return toast('Not enough cash','bad');S.cash-=pc;D.shelf=true;toast('Shelf stocked for the day','cash')}},{t:'Skip it today'}]));setTimeout(flushPending,1600)}if(lad(1,25)&&!L.boss&&(S.callIn||[]).length>1){D.queue.push(()=>modal('<h2>Crew plan</h2><p>Pick one of today\'s two techs to lead. The lead works 30% faster all shift.</p>',(D.crew||[]).map(id=>({t:`${TECH[id].n}, ${TECH[id].role}`,cls:'pri',f:()=>{D.lead=id;toast(`${TECH[id].n} leads today`,'cash')}}))));setTimeout(flushPending,1600)}
+ D={L,n,t:0,len:L.len,earned:0,spawnIn:L.spawn*.6,lot:[],bays:Array(nb).fill(null),done:0,walk:0,perfect:0,combo:0,maxCombo:0,lastDel:-99,busy:{},dirty:true,over:false,mg:null,queue:[],fleetN:0,vipOk:false,vipLost:false,vipDue:false,vipSpawned:L.g!=='vip',coffee:!!bo.coffee,spray:bo.spray?1:0,turboUntil:bo.turbo?30:0,comboCh:false,replay:free};newBanner(L.si,n);if(S.buzz&&L.si>=3){S.buzz=0;D.buzz=1;setTimeout(()=>toast('The video went viral. More customers today','cash'),1200)}if(lad(4,17)&&!L.boss){const BC=BETS.filter(b=>b.lv<=n||L.si>4);D.queue.push(()=>modal('<h2>The concierge</h2>'+FACE('cust-concierge')+'<p>Today\'s clients are booked. Pick a featured color: every color bet you win on it pays 20% more.</p>',BC.map(b=>({t:b.n,cls:'pri',f:()=>{D.feat=b.n;toast(b.n+' is today\'s featured color','cash')}}))));setTimeout(flushPending,1600)}if(lad(2,17)&&!L.boss){const pc=r50(300*SHOPS[L.si].pay);D.queue.push(()=>modal(`<h2>Parts shelf</h2><p>Order parts ahead for today? No car waits on a delivery, and your techs pay less for parts.</p>`,[{t:`Stock the shelf (${money(pc)})`,cls:'pri',f:()=>{if(S.cash<pc)return toast('Not enough cash','bad');S.cash-=pc;D.shelf=true;toast('Shelf stocked for the day','cash')}},{t:'Skip it today'}]));setTimeout(flushPending,1600)}if(lad(1,25)&&!L.boss&&(S.callIn||[]).length>1){D.queue.push(()=>modal('<h2>Crew plan</h2><p>Pick one of today\'s two techs to lead. The lead works 30% faster all shift.</p>',(D.crew||[]).map(id=>({t:`${TECH[id].n}, ${TECH[id].role}`,cls:'pri',f:()=>{D.lead=id;toast(`${TECH[id].n} leads today`,'cash')}}))));setTimeout(flushPending,1600)}
  D.crew=[];if(!(S.callIn||[]).length)rollCall();if(!L.boss&&!L.free&&(S.callIn||[]).length){D.crew=S.callIn.slice(0,CREWMAX);S.callIn=[];rollCall();D.crew.forEach(id=>{if(!metOK(id))(S.metNew||(S.metNew=[])).push(id);S.met[id]=1});save();setTimeout(()=>toast(`${D.crew.map(id=>TECH[id].n).join(' and ')} ${D.crew.length>1?'are':'is'} in today`,'cash'),600)}
  voxLoad();if(isX())xStart();D.lot.push(spawnCustomer());if(bo.tow&&!L.free)D.lot.push(spawnCustomer(),spawnCustomer());
  if(S.cur===0&&n===1&&!S.seen.tut1){const c=D.lot[0];c.jobs=[{k:'body',done:false,q:0}];c.issue='door ding';c.type='reg';c.sp=null;c.pic=null;D.tut={on:true,step:0};D.spawnIn=4}
@@ -2575,7 +2575,7 @@ const JBIKE={parts:{s:'Fender',n:'Replace the fender',pn:'Rear fender'}},JL=(k,c
 const stageSVG=(x,inner,defs='')=>{if(inner.startsWith(PANEL))inner=(isBike(x.car)?TANKART():DOOR())+inner.slice(PANEL.length);x.stage.innerHTML=`<svg viewBox="0 0 300 220" class="mgsvg"><defs>${defs}</defs>${inner}</svg>`;paintArt(x.stage.firstChild,x.car.color);return x.stage.firstChild};
 const pgrad=col=>`<linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(col,.3)}"/><stop offset="1" stop-color="${shade(col,-.35)}"/></linearGradient>`;
 const PANEL=`<rect x="34" y="46" width="240" height="150" rx="18" fill="#0a0f28" opacity=".35"/><rect x="30" y="40" width="240" height="150" rx="18" fill="url(#pg)" stroke="#141a33" stroke-width="4"/><path d="M48 58 H252" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/><path d="M48 70 H140" stroke="#fff" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/><rect x="214" y="112" width="34" height="9" rx="4.5" fill="#141a33" opacity=".55"/>`;
-/* ===== Demo 2 (Dec 22): real repair art. Pictures live in art/repair/. White art is painted in the car's colour on the device. ===== */
+/* ===== Demo 2 (Dec 22): real repair art. Pictures live in art/repair/. White art is painted in the car's color on the device. ===== */
 const RV='?v=1222',RA=n=>'art/repair/'+n+'.webp'+RV,RM={"sedan":{"a":1.3542,"bb":[0.0105,0.5534,0.9889,0.9083],"bp":[[0.0111,0.5834],[0.0128,0.8443],[0.0269,0.8846],[0.0473,0.8996],[0.2166,0.9083],[0.2872,0.8957],[0.6007,0.902],[0.7134,0.8949],[0.7828,0.9083],[0.9621,0.8957],[0.986,0.8427],[0.9877,0.5826],[0.9597,0.5542],[0.8891,0.5834],[0.8535,0.581],[0.7443,0.6071],[0.676,0.6601],[0.6153,0.6672],[0.3357,0.6632],[0.2966,0.6451],[0.2592,0.6079],[0.1454,0.5802],[0.1115,0.5834],[0.0467,0.5534]],"bt":[[0.1471,0.659],[0.4997,0.7232],[0.8517,0.6596]],"gp":[[0.8465,0.3083],[0.8342,0.3209],[0.1541,0.3146],[0.1874,0.2024],[0.2405,0.0862],[0.3579,0.0688],[0.4658,0.0632],[0.61,0.0656],[0.7577,0.0854],[0.8015,0.1739]],"pl":[0.1806,0.8388,0.74]},"classic":{"a":1.4723,"bb":[0.0061,0.5438,0.9927,0.9052],"bp":[[0.0061,0.6887],[0.0085,0.7066],[0.0328,0.7424],[0.0389,0.8247],[0.0474,0.8462],[0.0765,0.8551],[0.1166,0.8462],[0.158,0.8587],[0.1713,0.8766],[0.1725,0.9052],[0.1774,0.8587],[0.2114,0.8551],[0.3159,0.873],[0.6829,0.873],[0.7886,0.8551],[0.8226,0.8587],[0.8262,0.9052],[0.8275,0.8748],[0.8408,0.8569],[0.8858,0.8444],[0.9125,0.8623],[0.932,0.8587],[0.9429,0.7996],[0.966,0.737],[0.9927,0.6959],[0.9903,0.678],[0.9672,0.6512],[0.8834,0.678],[0.8153,0.6744],[0.7728,0.6225],[0.7618,0.5886],[0.7278,0.5671],[0.5614,0.5438],[0.3062,0.5564],[0.2333,0.5886],[0.2211,0.6225],[0.181,0.6726],[0.1166,0.6798],[0.0923,0.6619],[0.0389,0.6494]],"bt":[[0.1434,0.7164],[0.4994,0.622],[0.8542,0.7178]],"gp":[[0.2296,0.254],[0.2588,0.0662],[0.4642,0.034],[0.5711,0.0394],[0.7412,0.0716],[0.7704,0.2415],[0.7655,0.2576]],"pl":[0.1464,0.8517,0.7906]},"hatch":{"a":1.1786,"bb":[0.0339,0.5743,0.9636,0.9257],"bp":[[0.0352,0.65],[0.0436,0.8429],[0.0545,0.8871],[0.0752,0.9043],[0.1491,0.9143],[0.1624,0.9243],[0.24,0.9257],[0.2824,0.9129],[0.7273,0.9129],[0.7527,0.9243],[0.8352,0.9257],[0.8485,0.9143],[0.9321,0.8986],[0.9515,0.8529],[0.9624,0.6471],[0.9042,0.5743],[0.76,0.6386],[0.5018,0.6543],[0.2436,0.64],[0.0921,0.5743]],"bt":[[0.1636,0.6843],[0.4982,0.7167],[0.8327,0.6854]],"gp":[[0.1612,0.3671],[0.2012,0.2314],[0.2255,0.1686],[0.2473,0.1329],[0.3552,0.1157],[0.457,0.11],[0.6206,0.1129],[0.7539,0.1329],[0.7964,0.23],[0.8364,0.3714],[0.8267,0.38],[0.2073,0.3829],[0.1709,0.38]],"pl":[0.1656,0.8231,0.7286]},"pickup":{"a":1.2012,"bb":[0.0085,0.5714,0.9903,0.8761],"bp":[[0.0085,0.6968],[0.0522,0.8149],[0.0692,0.8149],[0.0886,0.7901],[0.165,0.7988],[0.1784,0.8134],[0.176,0.8571],[0.1881,0.8761],[0.199,0.8746],[0.21,0.8528],[0.3252,0.8499],[0.79,0.8528],[0.7985,0.8732],[0.8131,0.8761],[0.8301,0.8542],[0.8228,0.8178],[0.8374,0.7988],[0.9078,0.7901],[0.9284,0.8178],[0.9466,0.8178],[0.9782,0.7187],[0.9903,0.7055],[0.9854,0.602],[0.9769,0.5875],[0.9041,0.5714],[0.807,0.5743],[0.7549,0.6224],[0.2512,0.6239],[0.1978,0.5758],[0.0595,0.5714],[0.0267,0.5802],[0.0133,0.6006]],"bt":[[0.1456,0.6275],[0.4988,0.6792],[0.8519,0.6275]],"gp":[[0.8313,0.2711],[0.8131,0.2784],[0.1735,0.277],[0.1687,0.2668],[0.2002,0.1531],[0.2403,0.0627],[0.3835,0.0539],[0.6165,0.0539],[0.7609,0.0641],[0.7985,0.1545],[0.8277,0.242]],"pl":[0.1422,0.855,0.7131]},"super":{"a":1.6943,"bb":[0.0158,0.518,0.9819,0.9733],"bp":[[0.0284,0.5367],[0.0386,0.781],[0.0299,0.8117],[0.0315,0.8772],[0.0158,0.9372],[0.0386,0.9693],[0.1316,0.9706],[0.1671,0.9386],[0.1899,0.9519],[0.7006,0.9559],[0.8101,0.9519],[0.8329,0.9386],[0.87,0.972],[0.9441,0.9733],[0.9708,0.964],[0.9819,0.9426],[0.9677,0.8785],[0.9685,0.8104],[0.9606,0.7824],[0.9701,0.5354],[0.9606,0.5207],[0.9448,0.5247],[0.9212,0.5621],[0.7896,0.6142],[0.7581,0.6182],[0.7384,0.5955],[0.7053,0.5955],[0.6785,0.6248],[0.3278,0.6262],[0.2994,0.5968],[0.2711,0.5941],[0.2285,0.6182],[0.1182,0.5808],[0.0954,0.5514],[0.0686,0.5461],[0.0496,0.518],[0.0355,0.5207]],"bt":[[0.1505,0.6763],[0.4988,0.7077],[0.8463,0.6797]],"gp":[[0.8014,0.2857],[0.7943,0.2991],[0.6793,0.3071],[0.3759,0.3084],[0.1978,0.2951],[0.2277,0.1949],[0.279,0.0801],[0.4736,0.0507],[0.6028,0.0561],[0.7187,0.0788],[0.7833,0.2163]],"pl":[0.1641,0.8312,0.7722]},"suv":{"a":1.2386,"bb":[0.0102,0.4946,0.9874,0.8715],"bp":[[0.011,0.518],[0.0118,0.6154],[0.0228,0.6495],[0.0283,0.7566],[0.0786,0.815],[0.114,0.8101],[0.1297,0.8189],[0.1439,0.8491],[0.1659,0.8715],[0.2028,0.852],[0.2296,0.8598],[0.7571,0.8608],[0.7956,0.852],[0.8192,0.8715],[0.8318,0.8715],[0.8679,0.8072],[0.9159,0.814],[0.9426,0.7936],[0.9693,0.7566],[0.9756,0.7215],[0.9717,0.6865],[0.9772,0.6183],[0.9866,0.6037],[0.9874,0.5278],[0.9772,0.5083],[0.956,0.4956],[0.8381,0.5316],[0.8003,0.5063],[0.7626,0.5044],[0.695,0.6076],[0.6564,0.6154],[0.3215,0.6154],[0.2972,0.5979],[0.2712,0.557],[0.2602,0.519],[0.2398,0.5054],[0.2115,0.5015],[0.1792,0.5355],[0.1006,0.519],[0.0503,0.4946]],"bt":[[0.147,0.607],[0.4984,0.6738],[0.8498,0.6059]],"gp":[[0.842,0.3028],[0.7193,0.3135],[0.1604,0.3038],[0.1549,0.295],[0.2052,0.1422],[0.2319,0.0886],[0.3742,0.0769],[0.5684,0.075],[0.7657,0.0876],[0.8058,0.1762]],"pl":[0.1401,0.8599,0.7034]},"truck":{"a":0.8823,"bb":[0.0488,0.7493,0.9501,0.8785],"bp":[[0.0488,0.7694],[0.0694,0.7981],[0.0694,0.8565],[0.077,0.8651],[0.1844,0.8679],[0.2191,0.8785],[0.2549,0.867],[0.2777,0.8737],[0.3525,0.8746],[0.7191,0.8737],[0.7419,0.867],[0.7787,0.8785],[0.8145,0.8679],[0.9165,0.866],[0.9262,0.8565],[0.9284,0.7981],[0.9501,0.7799],[0.949,0.7665],[0.9349,0.7569],[0.8243,0.7569],[0.8026,0.7502],[0.7777,0.7569],[0.7408,0.7541],[0.6996,0.7742],[0.3275,0.7732],[0.3069,0.7646],[0.2733,0.7636],[0.257,0.7541],[0.2169,0.7569],[0.1974,0.7493],[0.1659,0.7569],[0.0694,0.756]],"bt":[[0.1746,0.7821],[0.4989,0.7978],[0.8232,0.7829]],"gp":[[0.8438,0.4947],[0.7484,0.5043],[0.1735,0.5005],[0.1529,0.4871],[0.1833,0.3311],[0.2007,0.288],[0.3265,0.2813],[0.5824,0.2794],[0.7495,0.2842],[0.8004,0.2909],[0.8134,0.3254]],"pl":[0.141,0.8568,0.8189]},"van":{"a":1.123,"bb":[0.0543,0.6759,0.9448,0.9066],"bp":[[0.9448,0.7102],[0.9363,0.6816],[0.9194,0.6759],[0.7606,0.6978],[0.7063,0.7274],[0.2895,0.7264],[0.2419,0.6988],[0.0705,0.6768],[0.0543,0.715],[0.0713,0.7588],[0.0713,0.7817],[0.0925,0.8046],[0.0993,0.8475],[0.1222,0.8589],[0.1868,0.8646],[0.2105,0.8866],[0.2971,0.8847],[0.3183,0.9056],[0.6723,0.9066],[0.702,0.8837],[0.7827,0.8885],[0.8268,0.8608],[0.8981,0.8494],[0.9058,0.8379],[0.9075,0.7884],[0.9423,0.734]],"bt":[[0.1783,0.7323],[0.4992,0.7696],[0.82,0.7328]],"gp":[[0.8497,0.3737],[0.8489,0.3937],[0.8396,0.4051],[0.775,0.4128],[0.2003,0.4118],[0.157,0.4032],[0.1494,0.3813],[0.1834,0.1773],[0.1935,0.1573],[0.2419,0.1468],[0.4363,0.1401],[0.7725,0.1478],[0.8065,0.1573],[0.8243,0.2164]],"pl":[0.1298,0.8689,0.797]},"bike":{"a":1.1084,"bb":[0.0043,0.1337,0.6902,0.5337],"bp":[[0.6902,0.3506],[0.6033,0.2169],[0.5804,0.1554],[0.4446,0.1337],[0.3304,0.1458],[0.25,0.1771],[0.1837,0.2265],[0.1163,0.2349],[0.0989,0.247],[0.0772,0.3205],[0.0989,0.3482],[0.0891,0.3639],[0.0761,0.3651],[0.0761,0.3952],[0.0598,0.4349],[0.0043,0.5229],[0.0565,0.5337],[0.1207,0.5193],[0.262,0.3398],[0.3293,0.3084],[0.3989,0.2952],[0.4804,0.3012],[0.55,0.3325],[0.6359,0.4217]],"bt":[[0.2621,0.2761],[0.525,0.2796],[0.6814,0.3941]]}};
 const RIM={};function rimg(n){return RIM[n]||(RIM[n]=new Promise((ok,no)=>{const i=new Image();i.onload=()=>{i.ok=1;RIM[n].im=i;ok(i)};i.onerror=no;i.src=RA(n)}))}
 const RT=new Map();function rtint(n,col){const k=n+'|'+col;if(RT.has(k)){const v=RT.get(k);RT.delete(k);RT.set(k,v);return v}
@@ -2709,7 +2709,7 @@ function shadeVariant(col,err,used){
  const ops=[c=>shade(c,a),c=>shade(c,-a),c=>mixC(c,'#ff9a3c',a*1.3),c=>mixC(c,'#3c8cff',a*1.3),c=>mixC(c,'#3cff8c',a*1.2)];
  let i;do{i=RI(0,ops.length-1)}while(used.has(err+':'+i)&&used.size<15);used.add(err+':'+i);return ops[i](col);
 }
-G.paint=x=>(lad(4,3)||x.car.wantBet)&&x.car.cust&&!x.car.bet&&!isBike(x.car)?colourBet(x):paintRun(x);
+G.paint=x=>(lad(4,3)||x.car.wantBet)&&x.car.cust&&!x.car.bet&&!isBike(x.car)?colorBet(x):paintRun(x);
 function paintRun(x){
  const col=x.car.color,used=new Set(),errs=shuffle(Math.random()<.65?[0,1,1,2,3]:[1,1,2,2,3]);
  const sw=errs.map(e=>({e,c:e?shadeVariant(col,e,used):col,code:paintCode()}));
@@ -2747,7 +2747,7 @@ ${FI?`<mask id="${fmId}" maskUnits="userSpaceOnUse" x="0" y="0" width="300" heig
    if(got.size>=pts.length*.9){ph='pick';fl.querySelectorAll('circle').forEach(c=>at(c,{r:4.5,fill:'#2f6fff'}));toast('Masked clean','cash');
     x.stage.querySelector('#sw').hidden=false;pa.style.display='';x.tip('Now match the factory paint. Tap a swatch to preview it on the tank, then pick the closest one.')}}}
  if(D&&D.spray>0){D.spray--;const gi=sw.findIndex(q=>q.e===0);x.stage.querySelector(`.swb[data-i="${gi}"]`).classList.add('glow');x.tip('Spray Pro: the glowing swatch is the factory match.')}
- if(lad(3,13)&&!bike){const tb=document.createElement('button');tb.className='btn';tb.textContent=lad(4,5)?'Colour reader':'Spray a test panel';pa.appendChild(tb);tb.addEventListener('click',()=>{const keep=lad(4,5)?2:3;[...sw.keys()].sort((a,b)=>sw[b].e-sw[a].e).slice(0,Math.max(0,sw.length-keep)).forEach(i=>{const b=x.stage.querySelector(`.swb[data-i="${i}"]`);b.disabled=true;b.style.opacity=.25});tb.remove();x.tip('The worst matches are ruled out. Pick from what is left.')})}
+ if(lad(3,13)&&!bike){const tb=document.createElement('button');tb.className='btn';tb.textContent=lad(4,5)?'Color reader':'Spray a test panel';pa.appendChild(tb);tb.addEventListener('click',()=>{const keep=lad(4,5)?2:3;[...sw.keys()].sort((a,b)=>sw[b].e-sw[a].e).slice(0,Math.max(0,sw.length-keep)).forEach(i=>{const b=x.stage.querySelector(`.swb[data-i="${i}"]`);b.disabled=true;b.style.opacity=.25});tb.remove();x.tip('The worst matches are ruled out. Pick from what is left.')})}
  x.stage.querySelectorAll('.swb').forEach(b=>b.addEventListener('click',()=>{if(ph!=='pick'||b.disabled)return;sel=sw[+b.dataset.i];rp.setAttribute('fill',sel.c);x.stage.querySelectorAll('.swb').forEach(o=>o.setAttribute('aria-pressed',o===b));const u=x.stage.querySelector('#puse');u.disabled=false;u.textContent=`Mix ${sel.code}`;u.scrollIntoView({block:'nearest',behavior:'smooth'})}));
  /* Remix Paint: a fresh batch of spray-out cards without leaving the booth. A remix always has one exact match in it. */
  pa.querySelector('#pmix').addEventListener('click',()=>{if(ph!=='pick')return;used.clear();const ne=shuffle(pick([[0,1,1,2,3],[0,1,2,2,3]]));sel=null;rp.setAttribute('fill','url(#prim)');sfx('job-foam',.5);
@@ -2782,8 +2782,8 @@ function holdGauge(x,inner,cx,cy,rad,speed,cb,xg=0){
  return svg;
 }
 const BETS=[{n:'Standard',mul:0,hard:1,lv:1,c:null},{n:'White',mul:.15,hard:.8,lv:3,c:'#f1efe6'},{n:'Black',mul:.25,hard:.7,lv:3,c:'#1c1d22'},{n:'Metallic',mul:.35,hard:.6,lv:3,c:'#8d99ae'},{n:'Red',mul:.45,hard:.52,lv:3,c:'#c1121f'},{n:'Pearl tri-coat',mul:.6,hard:.45,lv:11,c:'#e9e4f5',tri:1}];
-function colourBet(x){
- x.noLimit();x.tip('The colour bet. A riskier colour pays more if you nail the match, and costs you if you miss by a mile.');
+function colorBet(x){
+ x.noLimit();x.tip('The color bet. A riskier color pays more if you nail the match, and costs you if you miss by a mile.');
  const ops=BETS.filter(b=>x.car.wantBet||lad(4,b.lv));
  x.stage.innerHTML=`<div class="pick bets">${ops.map((b,i)=>`<button class="opt" data-b="${i}"><b>${b.n}</b><small>${b.mul?`+${Math.round(b.mul*100)}% if dead-on${D.feat===b.n?' (featured: +20%)':''}`:'No bet. Safe.'}</small></button>`).join('')}</div>`;
  x.stage.querySelectorAll('button.opt').forEach(b=>b.addEventListener('click',()=>{const o=ops[+b.dataset.b];x.car.bet=o;if(o.c&&x.car.tg!=='Black car'&&!x.car.pair)x.car.color=o.c;if(o.tri){x.car.candy=1;x.car.layers=3}D.dirty=true;paintRun(x)}));
@@ -2909,7 +2909,7 @@ function chipFix(x){
  const K=isBike(x.car)?'sedan':frontKey(x.car),v=glassView(K),cx=R(112,188),cy=(v.y0+v.y1)/2+R(-8,14);
  holdGauge(x,BAYBG()+TIMG('full-'+K,...v.box)+`<g stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M${cx} ${cy} l9 -7 M${cx} ${cy} l-8 -6 M${cx} ${cy} l3 10 M${cx} ${cy} l-10 4 M${cx} ${cy} l11 3"/></g><circle cx="${cx}" cy="${cy}" r="3.5" fill="#15171b"/>`,cx,cy,18,.6,k=>{sfx('job-sealant',.8);x.done(GR[k].q*tq(x.el(),5))});
 }
-/* The car's own front end, in its own colour, standing on the stage. */
+/* The car's own front end, in its own color, standing on the stage. */
 function carFront(x,maxW,maxH,cy1){const c=x.car,FK=frontOf(c),a=FRONTBOX[FK][0];let w=maxW,h=w/a;if(h>maxH){h=maxH;w=h*a}const X=150-w/2,Y=cy1-h;return{x:X,y:Y,w,h,html:`<ellipse cx="150" cy="${cy1-3}" rx="${w*.5}" ry="7" fill="#060a1c" opacity=".55"/>`+RACEART('front-'+FK,X,Y,w,h,c.color||'#5aa0ff')}}
 /* Drying lamps: the real car under a bar of heat lamps. The paint starts wet and shiny and dries as the needle climbs. */
 function cureLamp(x,q0,then){
@@ -3198,7 +3198,7 @@ G.nuts=x=>{firstMove(x,'nuts');if(!noClk())x.timeLimit(16);x.tip('Tap each nut w
  const hit=k=>{ks.push(k);stamp(svg,k,P[i][0],P[i][1]-14);sfx('job-wheelgun',.8);at(svg.querySelector(`[data-n="${i}"]`),{fill:k==='r'?'#ff5a6a':'#3ddc84'});i++;r=46;x.prog(i/5);if(i>=5){over=true;at(rg,{opacity:0});return setTimeout(()=>xEnd(x,ks),460)}at(svg.querySelector(`[data-n="${i}"]`),{fill:'#ffc21a'})};
  let go=0;xLoop(x,dt=>{if(over||!go)return at(rg,{cx:P[Math.min(i,4)][0],cy:P[Math.min(i,4)][1],r:over?0:46});r-=dt*sp;if(r<4)return hit('r');at(rg,{cx:P[i][0],cy:P[i][1],r,stroke:Math.abs(r-13)<=5+tl()?'#3ddc84':'#fff'})});setTimeout(()=>go=1,noClk()?500:350);
  drag(svg,{down:p=>{if(over||!go)return;if(Math.hypot(p.x-P[i][0],p.y-P[i][1])>34)return x.tip('Tap the yellow nut.');hit(xBand(Math.abs(r-13),5+tl()*1.2,9))}})};
-/* Paintable race car art: the white body takes the car's colour. */
+/* Paintable race car art: the white body takes the car's color. */
 /* fronts repainted with blue glass (Dec 24) */
 const BLUEG={minivan:1,offroad:1,patrol:1,tuner:1,food:1,tourer:1,lux:1,gt:1,wedge:1,track:1};
 let RCN=0;const RACEART=(n,x,y,w,h,col,o='')=>{const id='rcm'+(++RCN),u=k=>`art/cars/${n}${!k&&n.startsWith('front-')&&BLUEG[n.slice(6)]?'-2':k}.webp?v=1223`;return `<g ${o}><mask id="${id}" maskUnits="userSpaceOnUse" x="${x}" y="${y}" width="${w}" height="${h}"><image href="${u('-m')}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none"/></mask><g style="isolation:isolate"><image href="${u('')}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none"/><g mask="url(#${id})" style="mix-blend-mode:multiply"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${col}"/></g></g></g>`};
@@ -3461,8 +3461,8 @@ function homeCtx(c){let i=S.cur;if(PEEK>=0&&!isOwn(PEEK)&&SHOPS[PEEK]){i=PEEK;co
 function mapCards(c){const n=c.nx,L=level(S.cur,n),w=newOf(S.cur,n),b=Math.min(30,Math.ceil(n/10)*10);
  return [[`Next: Level ${n}`,w?`New! ${esc(w[0])}.`:esc(GOALS[L.g].n(L.t[0]))],[`Boss at Level ${b}`,esc(bossOf(level(S.cur,b)).n)]]}
 function levelCtx(n){fuelTick();const c=menuCtx(),L=level(S.cur,n),k=c.id,s=shop().stars[n-1]||0,free=s>=3,w=newOf(S.cur,n),need=Object.keys(PB).filter(x=>PB[x]&&!S.boost[x]).reduce((t,x)=>t+BOOSTS[x].g,0),fuelOk=free||S.fuel>=1,two=k==='main'||k==='own';
- const serve=L.strict?L.custN:Math.ceil(L.custN*.9),unit={cars:x=>x===1?'1 car':`${x} cars`,noWalk:x=>x===1?'1 car':`${x} cars`,paint:x=>`${x} perfect paints`,combo:x=>`${x}-car combo`,score:x=>`${x} points`}[L.g]||money;
- const extra=L.g==='combo'?['Keep the combo going',`Hand back each car within ${comboWin(L)} seconds of the last one.`]:L.g==='paint'?['Perfect paint','Pick the exact colour for a perfect match.']:L.g==='noWalk'?['No walkouts','Each walkout costs a star.']:L.g==='vip'?['The VIP','The VIP must leave happy.']:null;
+ const serve=L.strict?L.custN:Math.ceil(L.custN*.9),unit={cars:x=>x===1?'1 car':`${x} cars`,noWalk:x=>x===1?'1 car':`${x} cars`,paint:x=>x===1?'1 perfect paint':`${x} perfect paints`,combo:x=>`${x}-car combo`,score:x=>`${x} points`}[L.g]||money;
+ const extra=L.g==='combo'?['Keep the combo going',`Hand back each car within ${comboWin(L)} seconds of the last one.`]:L.g==='paint'?['Perfect paint','Pick the exact color for a perfect match.']:L.g==='noWalk'?['No walkouts','Each walkout costs a star.']:L.g==='vip'?['The VIP','The VIP must leave happy.']:null;
  const note=L.boss?['Boss day!',bossOf(L).n,bossOf(L).d]:w?['New!',w[0],w[1]]:extra?['Tip',...extra]:['Today',SHOPS[S.cur].rule.dom,SHOPS[S.cur].rule.twist];
  const rn=ratingNeed(n),rh=shopRating(),tip=rn&&rh<rn?`3 stars here needs a shop rating of ${rn}. You have ${rh}. Upgrade the shop.`:TIPS[S.cur+'-'+n]||(k==='rusty'?'':MNU.TIP[k]);
  const time=L.free?`${L.custN} car${L.custN>1?'s':''}, no clock`:`${L.custN} customer${L.custN>1?'s':''}, ${Math.round(L.len)} seconds`,srv=L.free?'':`Serve ${serve} for 3 stars`;
@@ -3600,7 +3600,7 @@ const ACT={
  claim:el=>{const c=S.ch.list[+el.dataset.i];if(!c||c.claimed||c.p<CH[c.id].goal)return;c.claimed=true;S.gems+=3;const r=el.getBoundingClientRect();save();renderHub();flyReward('gem',6,{x:r.left+r.width/2,y:r.top+r.height/2});toast('+3 gems','cash')},
  gift:()=>giftModal(),
  hire:el=>{const c=TECH[el.dataset.id],ci=S.callIn||(S.callIn=[]),g=crewCost();if(!c||ci.includes(c.id)||ci.length>=CREWMAX)return;if(S.gems<g)return toast('Not enough gems','bad');S.gems-=g;ci.push(c.id);S.crewRefund=0;save();crewDraw();toast(`${c.n} is booked for your next shift`,'cash')},
- fire:el=>{const ci=S.callIn||[],i=ci.indexOf(el.dataset.id);if(i<0)return;ci.splice(i,1);S.gems+=CREWGEM[ci.length];save();crewDraw();toast('Booking cancelled, gems back','cash')},
+ fire:el=>{const ci=S.callIn||[],i=ci.indexOf(el.dataset.id);if(i<0)return;ci.splice(i,1);S.gems+=CREWGEM[ci.length];save();crewDraw();toast('Booking canceled, gems back','cash')},
  insp:el=>{const l=lotById(el.dataset.id);if(!l||l.insp)return;if(S.cash<150)return toast('Not enough cash','bad');S.cash-=150;l.insp=true;const hid=l.catches.filter(x=>!x.known&&CATCH[x.k].kind==='mech');if(hid.length){const x=pick(hid);x.known=true;l.notes.push(`Inspector found: ${CATCH[x.k].n.toLowerCase()}.`)}else l.notes.push('Inspector: no mechanical surprises.');save();renderHub()},
  hist:el=>{const l=lotById(el.dataset.id);if(!l||l.hist)return;if(S.cash<60)return toast('Not enough cash','bad');S.cash-=60;l.hist=true;const t=l.catches.filter(x=>CATCH[x.k].kind==='title');t.forEach(x=>x.known=true);if(!t.length)l.notes.push('History report: clean title.');save();renderHub()},
  bid:el=>{const l=lotById(el.dataset.id);if(l&&!l.sold)bidOpen(l)},
