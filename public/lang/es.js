@@ -850,5 +850,22 @@ Object.assign(window.I18N.es,{
 "COSTS {1}":"CUESTA {1}",
 "Still needed: {1}":"Falta: {1}",
 "Previous shop":"Taller anterior",
-"Next shop":"Taller siguiente"
+"Next shop":"Taller siguiente",
+"Town":"Ciudad",
+"Go in":"Entrar",
+"Win stars":"Gana estrellas",
+"Collect cash":"Recoger dinero",
+"Ready to open!":"¡Listo para abrir!",
+"is ready to open!":"¡ya se puede abrir!",
+"{1} of {2} stars":"{1} de {2} estrellas",
+"{1} more stars here to open":"{1} estrellas más aquí para abrir",
+"1 more star here to open":"1 estrella más aquí para abrir",
+"{1} stars left to win here":"Te faltan {1} estrellas aquí",
+"Every star won. Nice work!":"Ganaste todas las estrellas. ¡Buen trabajo!",
+"Open for {1}":"Abrir por {1}",
+"Open the shop before this one first":"Primero abre el taller anterior",
+"{1} is open!":"¡{1} ya abrió!",
+"Stay on the map":"Seguir en el mapa",
+"Version {1}":"Versión {1}",
+"Build {1}":"Compilación {1}"
 });

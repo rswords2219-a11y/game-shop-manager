@@ -31,7 +31,7 @@ if demo:
 import os, json, time
 bid = (os.environ.get("GITHUB_SHA") or str(int(time.time())))[:12]
 idx = dist / "index.html"
-idx.write_text(idx.read_text(encoding="utf-8").replace("__BUILD__", bid), encoding="utf-8")
+idx.write_text(idx.read_text(encoding="utf-8").replace("__BUILD__", bid).replace("__BUILDNO__", os.environ.get("GITHUB_RUN_NUMBER") or "test"), encoding="utf-8")
 (dist / "version.json").write_text(json.dumps({"v": bid}))
 hdr = dist / "_headers"
 hdr.write_text((hdr.read_text() + "\n" if hdr.exists() else "") + "/version.json\n  Cache-Control: no-store\n")

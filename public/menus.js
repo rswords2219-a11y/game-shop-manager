@@ -24,7 +24,7 @@ const BG={
  marchmont:[.2479,114,1180,'34px Pacifico;color:#ffe9a6;text-shadow:0 2px 0 #0a123f','Marchmont'],
  hall:[.2689,116,1204,"32px 'Lilita One';letter-spacing:6px;color:#ffe9a6;text-shadow:0 2px 0 #1c0d02",'THE HALL']};
 /* the bulldog off the bumper, on open ground */
-const FWD={ocean:130,glass:130,dunmore:124,cordell:132,marchmont:134};
+const FWD={rusty:134,main:128,own:122,ocean:130,glass:130,dunmore:124,cordell:132,marchmont:134};
 const DARK={rusty:'#23293e',main:'#14204c',own:'#0d2b1a',ocean:'#0f3b56',glass:'#12332a',dunmore:'#14233d',cordell:'#4a0710',paddock:'#0a0c10',marchmont:'#5c3d05',hall:'#351b05'};
 const TIP={rusty:'Slow is smooth, kid. Smooth is fast.',main:'Nice street, kid. Everybody is watching.',own:"Your name's on the wall now, kid. Keep 'em moving.",ocean:"Count your passes, kid. Candy don't forgive.",glass:'Fancy place. Wipe your boots, kid.',
  dunmore:'Those vans leave on time, kid. With or without paint.',cordell:'Now this is my kind of music, kid.',paddock:"Blink and you'll miss it, kid.",marchmont:"Don't touch anything, kid. I mean it.",hall:'We started with one old garage, kid. Look at you now.'};
@@ -44,8 +44,10 @@ function geo(minP){
  const s=b.height/H;G={P,W,H,s,x:b.left,y:b.top,m:Math.max(b.left,b.top,innerWidth-b.right,innerHeight-b.bottom)/s+4};return G}
 const stage=(k,cls,h)=>`<div class="mz ${cls} ${G.P?'tall':'wide'} mz-${k}"><div class="mst" style="left:${G.x}px;top:${G.y}px;width:${G.W}px;height:${G.H}px;transform:scale(${G.s})">${h}</div></div>`;
 function bg(k,ty,o={}){
- const [sy,,bw,fs,tx]=BG[k],{W,H,m}=G,h=Math.max(bw*.8*(o.z||1),(ty+m)/sy,(H+m-ty)/(1-sy),(W+2*m)*.8),w=h/.8,f=w/bw,t=tx==='@'?esc(o.own||''):tx;
- return im(`${A}${o.soft?'bgs':'bg'}-${k}.webp`,W/2-w/2,ty-sy*h,w,h,'max-width:none')+(t&&!o.soft?`<div class="ma mc msign notr" style="left:${W/2-w*.18}px;width:${w*.36}px;top:${ty}px;transform:translateY(-50%) scale(${f});${''}"><span class="mfit1" style="font:400 ${fs.replace('px ','px/1.35 ')};white-space:nowrap">${t}</span></div>`:'')}
+ const [sy,,bw,fs,tx]=BG[k],{P,W,H,m}=G,h0=Math.max(bw*.8*(o.z||1),(ty+m)/sy,(H+m-ty)/(1-sy)),full=(W+2*m)*.8,
+  /* very wide screens (a phone on its side): keep the whole shop and its ground in view, and carry the street on past both edges with a flipped copy */
+  h=P?Math.max(h0,full):Math.max(h0,Math.min(full,bw*.8*1.13)),w=h/.8,f=w/bw,t=tx==='@'?esc(o.own||''):tx,F=`${A}${o.soft?'bgs':'bg'}-${k}.webp`;
+ return (w<W+2*m?[-1,1].map(q=>im(F,W/2-w/2+q*(w-1),ty-sy*h,w,h,'max-width:none;transform:scaleX(-1)')).join(''):'')+im(`${A}${o.soft?'bgs':'bg'}-${k}.webp`,W/2-w/2,ty-sy*h,w,h,'max-width:none')+(t&&!o.soft?`<div class="ma mc msign notr" style="left:${W/2-w*.18}px;width:${w*.36}px;top:${ty}px;transform:translateY(-50%) scale(${f});${''}"><span class="mfit1" style="font:400 ${fs.replace('px ','px/1.35 ')};white-space:nowrap">${t}</span></div>`:'')}
 const tag=(ic,t,w,act='',extra='')=>`<div class="mf mtag" ${act?`data-act="${act}" role="button" tabindex="0"`:''} style="width:${w}px"><img src="${ic}" alt="">${t}${extra}</div>`;
 const tags=(c,L)=>{const cs=c.cash.length>8?Math.max(0,(c.cash.length-8)*15):0;return `<div class="mf mtags">${L.includes('c')?tag('art/ui/coin.webp',`<b>${c.cash}</b>`,206+cs):''}${L.includes('g')?tag('art/ui/gem.webp',`<b>${c.gems}</b>`,142+Math.max(0,String(c.gems).length-3)*16):''}${tag('art/ui/gas.webp',`<b id="fuelN">${c.fuel}</b>`,166,'fuel',`<small id="fuelT">${c.fuelT}</small>`)}</div>`};
 const topTags=(c,L,s=1)=>`<div class="ma" style="right:${G.P?12:34}px;top:${G.P?12:24}px;transform-origin:100% 0;${s!==1?`transform:scale(${s})`:''}">${tags(c,L)}</div>`;
@@ -68,21 +70,25 @@ function home(c){
   F=H-228;g=Math.min(1,.74+(H-1040)*.0011);
   if(d.car){const cw=d.car[3]*g,ch=(d.per[1]-d.car[2])*g,cx=W/2+82*Math.min(1,W/620);h+=shad(cx,F-4,cw*.96,28,'0009')+im(`${A}${d.car[0]}.webp`,cx-cw/2,F-ch,cw,0,'filter:drop-shadow(0 0 2px #fff8)');h+=person(who,1,cx-cw/2-28,F,g*.98)}
   else h+=person(who,1,W/2-20,F,Math.min(1.05,g*1.18));
-  const dh=(d.car?118:128)*Math.min(1,g+.08);h+=shad(W/2+(d.car?248:170),F+(d.car?46:4),110)+`<img class="ma" src="${dogSrc(dog)}" alt="" style="left:${W/2+(d.car?248:170)}px;top:${F+(d.car?50:8)-dh}px;height:${dh}px;transform:translateX(-50%)${k==='paddock'?' scaleX(-1)':''};filter:drop-shadow(0 4px 3px #0005)">`;
+  const dh=(d.car?118:128)*Math.min(1,g+.08);h+=shad(W/2+(k==='own'?208:d.car?248:170),F+(d.car?46:4),110)+`<img class="ma" src="${dogSrc(dog)}" alt="" style="left:${W/2+(k==='own'?208:d.car?248:170)}px;top:${F+(d.car?50:8)-dh}px;height:${dh}px;transform:translateX(-50%)${k==='paddock'?' scaleX(-1)':''};filter:drop-shadow(0 4px 3px #0005)">`;
  }
  if(lk)h+='</div>';
  /* top: player plate, gear, money */
  h+=pc(`<img class="ma" src="${A}i-plate.webp" alt="" style="left:0;top:0;width:236px"><div class="ma mc mL notr" style="left:14px;width:208px;top:26px;font-size:26px;color:#1d2b66"><span class="mfit1">${esc(c.name.toUpperCase())}</span></div><div class="ma mc mL" style="left:14px;width:208px;top:52px;font-size:40px;color:#1d2b66;line-height:44px"><span class="mfit1">LEVEL ${c.lvl}</span></div><div class="ma mxp"><i style="width:${c.xp}%"></i></div>`,0,0,P?12:34,P?84:20,P?.66:1);
- h+=`<div class="ma" style="${P?`right:12px;top:84px`:`left:284px;top:36px`}">${GEARB}</div>`+topTags(c,'cgf',P?Math.min(1,(W-24)/(568+Math.max(0,c.cash.length-8)*15)):1);
- if(c.event)h+=`<div class="ma mc mevent" style="${P?`left:50%;transform:translateX(-50%);top:126px`:`right:34px;top:98px`};white-space:nowrap"><span>${c.event}</span></div>`;
+ h+=`<div class="ma" style="${P?`right:12px;top:84px`:`left:284px;top:36px`}">${GEARB}</div>`;
+ /* Extras: a slim banner, beside the money on wide screens, beside the hail banner on tall ones */
+ const eb=c.tabs.ex.badge,xb=lk?'':`<button class="mxtra" data-act="mtab" data-t="ex" aria-label="Extras"><img src="${A}i-gift.webp" alt=""><span>Extras</span>${eb?`<b class="notr">${eb}</b>`:''}</button>`,tt=topTags(c,'cgf',P?Math.min(1,(W-24)/(568+Math.max(0,c.cash.length-8)*15)):1);
+ h+=P?tt:tt.replace('<div class="mf mtags">',m=>m+xb);const ev=c.event?`<div class="mc mevent"><span>${c.event}</span></div>`:'';
+ if(P)h+=`<div class="ma mxrow" style="left:174px;width:${W-174-82}px;top:122px"><div>${ev}${xb}</div></div>`;else if(ev)h+=`<div class="ma" style="right:34px;top:98px;white-space:nowrap">${ev}</div>`;
  /* six buttons, or what this shop still needs */
- const btn=(t,x,y,s)=>{const b=c.tabs[t];return pc(`<div class="ma mhang mc ${b.lock?'mlocked':''}" style="left:0;top:0;width:200px"><div style="position:relative;height:118px"><img src="${A}i-${{lv:'map',up:'tools',crew:'crew',ex:'gift',gar:'garage',auc:'auction'}[t]}.webp" alt="" style="height:118px;max-width:170px;object-fit:contain;margin:auto">${b.lock?LOCK:b.badge?`<div class="mbdg">${b.badge}</div>`:''}</div><span class="${d.lab}" style="margin-top:3px">${b.n}</span></div>`,0,0,x,y,s,'mtab" data-t="'+t)};
- const ls=P?.72:1,step=P?Math.min(150,112+(H-1040)*.12):172,y0=P?ty+58:150+oy;
+ const btn=(t,x,y,s)=>{const b=t==='town'?{n:'Town'}:c.tabs[t];return pc(`<div class="ma mhang mc ${b.lock?'mlocked':''}" style="left:0;top:0;width:200px"><div style="position:relative;height:118px"><img src="${A}i-${{lv:'map',up:'tools',crew:'crew',town:'town',gar:'garage',auc:'auction'}[t]}.webp" alt="" style="height:118px;max-width:${t==='town'?196:170}px;object-fit:contain;margin:auto">${b.lock?LOCK:b.badge?`<div class="mbdg">${b.badge}</div>`:''}</div><span class="${d.lab}" style="margin-top:3px">${b.n}</span></div>`,0,0,x,y,s,t==='town'?'map':'mtab" data-t="'+t)};
+ const ls=P?.72:1,flat=!P&&W/H>1.9,step=P?Math.min(150,112+(H-1040)*.12):flat?186:172,y0=P?ty+58:(flat?146:150)+oy;
  if(lk){const cw=P?330:300;h+=`<div class="ma mneed" style="left:${P?W/2-cw/2:Math.max(24,dx*.5+24)}px;top:${P?ty+66:210+oy}px;width:${cw}px"><b>${LOCK}<span>Not yours yet</span></b>${lk.need.map(r=>`<div class="${r.ok?'ok':''}"><i>${r.ok?'&#10003;':''}</i><span>${r.t}</span></div>`).join('')}</div>`}
- else{['lv','up','crew'].forEach((t,i)=>{h+=btn(t,P?-4:26+Math.min(dx*.5,60),y0+i*step,ls)});['ex','gar','auc'].forEach((t,i)=>{h+=btn(t,P?W-140:W-226-Math.min(dx*.5,60),y0+i*step,ls)})}
+ else{['lv','up','crew'].forEach((t,i)=>{h+=btn(t,P?-4:26+Math.min(dx*.5,60),y0+i*step,ls)});['gar','auc'].forEach((t,i)=>{h+=btn(t,P?W-140:W-226-Math.min(dx*.5,60),y0+(i+1)*step,ls)});}
+ {const t='town';h+=btn(t,P?W-140:W-226-Math.min(dx*.5,60),y0,ls)}
  /* bottom: swap, shop name with stars, play */
  const barY=P?H-212:d.bar[2]+by;
- h+=pc(fill(d.bar[0],{S:c.stars,O:esc(c.shopName)}).replace(/(<div class="ma mf"[^>]*>(?:<span class="mtape"[^>]*>)?)/,`$1<img class="mshi" src="${c.icon}" alt="">`),d.bar[1],d.bar[2],W/2-198,barY,1,'map','mbar','All shops');
+ h+=pc(fill(d.bar[0],{S:c.stars,O:esc(c.shopName)}).replace(/(<div class="ma mf"[^>]*>(?:<span class="mtape"[^>]*>)?)/,`$1<img class="mshi" src="${c.icon}" alt="">`),d.bar[1],d.bar[2],W/2-198,barY,1,'map','mbar','Town');
  const sw=d.swap;if(!lk)h+=pc(sw[0],sw[1],sw[2],P?W/2-300:sw[1]+dx-(k==='paddock'?26:0),P?H-224:sw[2]+by,P?66/sw[3]:1,'mpick','','Who is out front today?');
  const ar=(dir,x)=>`<button class="ma marr" data-act="flip" data-d="${dir}" aria-label="${dir<0?'Previous shop':'Next shop'}" style="left:${x-34}px;top:${barY-9}px"><svg viewBox="0 0 40 40" width="38" height="38"><path d="${dir<0?'M25 7L12 20l13 13':'M15 7l13 13-13 13'}" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>${dir>0&&c.flip[1]===2?LOCK:''}</button>`;
  if(c.flip[0])h+=ar(-1,W/2-198);if(c.flip[1])h+=ar(1,W/2+198);
@@ -153,7 +159,8 @@ function title(){
   h+=im(A+'logo.webp',W/2-250,8+oy*.4,500,0,'filter:drop-shadow(0 0 3px #fff) drop-shadow(0 10px 8px #0008)')+tap(W/2-215,H-108)}
  else{const f=H-190,w=Math.min(560,W-40);
   h+=person('shanice',2,W/2-232,f-96,.8)+person('earl',2,W/2-110,f-104,.8)+person('reggie',2,W/2+88,f-104,.8)+person('kenji',2,W/2+222,f-98,.8)+car(W/2-160,f-292,420)+person('josie',1,W/2-236,f,.82)+person('rusty',1,W/2-96,f+18,.84)+person('beto',1,W/2+236,f+4,.82)+im(A+'d-rusty.webp',W/2+20,f-104,0,128,'filter:drop-shadow(0 6px 4px #0006)');
-  h+=im(A+'logo.webp',W/2-w/2,24,w,0,'filter:drop-shadow(0 0 3px #fff) drop-shadow(0 10px 8px #0008)')+tap(W/2-215,H-122)}
+  h+=im(A+'logo.webp',W/2-w/2,24,w,0,'filter:drop-shadow(0 0 3px #fff) drop-shadow(0 10px 8px #0008)')+tap(W/2-215,H-136)}
+ h+=`<div class="ma mver" style="${P?`left:0;right:0;text-align:center;bottom:8px`:`right:22px;bottom:16px${W/H>1.9?';font-size:27px':''}`}"><span>Version ${window.VERSION}</span> &middot; <span>Build ${window.BUILDNO}</span></div>`;
  return `<div data-act="titletap">${stage('title','mtitle',h)}</div>`}
 /* ---------- who is out front ---------- */
 function picker(c){
@@ -163,6 +170,7 @@ function picker(c){
 function fit(root){
  root=root||document;const z=root.querySelector('.mz');if(!z)return;
  z.querySelectorAll('.mfit1').forEach(e=>{const p=e.parentNode,a=p.clientWidth,w=e.offsetWidth;e.style.display='inline-block';if(w>a&&a>0){const f=parseFloat(getComputedStyle(e).fontSize);e.style.fontSize=f*a/w+'px'}});
+ {const e=z.querySelector('.mxrow>div');if(e){const w=e.offsetWidth,a=e.parentNode.clientWidth;if(w>a)e.style.transform=`scale(${a/w})`}}
  const one=(sel,min=.5)=>z.querySelectorAll(sel).forEach(e=>{const p=e.parentNode,cs=getComputedStyle(p),a=p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-(z.classList.contains('mz-rusty')&&p.closest('.mboard')?52:16);if(!(a>0)||cs.display==='inline')return;e.style.whiteSpace='nowrap';e.style.display='inline-block';const w=e.offsetWidth;if(w>a){e.style.fontSize=parseFloat(cs.fontSize)*Math.max(min,a/w)+'px'}});
  one('.mboard .mt-L,.mboard .mt-G,.mboard .mt-U,.mboard .mt-F');one('.msgn .mt-N');if(z.querySelector('.msgn .mt-B'))one('.msgn .mt-H',.62);one('.mgo .mt-P');z.querySelectorAll('.mres .in').forEach(e=>{const lim=e.parentNode.clientHeight;for(let i=0,f=1;i<14&&e.offsetHeight*f>lim;i++){f*=.95;e.style.width=100/f+'%';e.style.marginLeft=(50-50/f)+'%';e.style.transform=`scale(${f})`;if(e.offsetHeight*f<=lim)break}});one('.mcard .mt-H',.7);z.querySelectorAll('.mbo .mbn').forEach(e=>{e.style.display='inline-block';const w=e.offsetWidth;if(w>146)e.style.fontSize=parseFloat(getComputedStyle(e).fontSize)*146/w+'px'});
  if(z.classList.contains('tall'))z.querySelectorAll('.mcard .mt-B').forEach(e=>{const p=e.parentNode;for(let i=0;i<8;i++){const cs=getComputedStyle(p);if(e.getClientRects().length<3&&e.offsetHeight<parseFloat(cs.lineHeight)*2.4)break;p.style.fontSize=parseFloat(cs.fontSize)*.92+'px';p.style.lineHeight=parseFloat(cs.lineHeight)*.92+'px'}});
@@ -170,7 +178,7 @@ function fit(root){
  z.querySelectorAll('.mbar .mf').forEach((e,i)=>{if(i)return;const tp=e.querySelector('.mtape');if(tp){tp.style.whiteSpace='nowrap';const w=tp.offsetWidth;if(w>330)tp.style.zoom=330/w;return}const b=e,ks=[...b.children],w=ks.reduce((t,x)=>t+x.offsetWidth,0)+14*(ks.length-1),mx=318;if(w>mx)ks.forEach(x=>{x.style.zoom=mx/w})});
  const sc=e=>{const r=e.getBoundingClientRect();return e.offsetHeight?r.height/e.offsetHeight:1};
  const tall=(e,lim)=>{if(!e)return;const p=e.parentNode;for(let i=0;i<16&&e.getBoundingClientRect().bottom>lim;i++){const cs=getComputedStyle(p);p.style.fontSize=parseFloat(cs.fontSize)*.94+'px';p.style.lineHeight=parseFloat(cs.lineHeight)*.94+'px'}};
- const s=z.querySelector('.msgn');if(s){let bot=0,big=0;s.querySelectorAll('.ma').forEach(e=>{const r=e.getBoundingClientRect();if(r.width>120&&r.height>r.width*.5&&r.width*r.height>big*.55){big=Math.max(big,r.width*r.height);bot=Math.max(bot,r.bottom)}});tall(s.querySelector('.mt-B,.mt-H'),bot-20*G.s)}
+ const s=z.querySelector('.msgn');if(s){let bot=0,big=0;s.querySelectorAll('.ma').forEach(e=>{const r=e.getBoundingClientRect();if(r.width>120*Math.min(1,G.s)&&r.height>r.width*.5&&r.width*r.height>big*.55){big=Math.max(big,r.width*r.height);bot=Math.max(bot,r.bottom)}});tall(s.querySelector('.mt-B,.mt-H'),bot-20*G.s)}
  const t=z.querySelector('.mtip .mt-R');if(t){const top=z.querySelector('.mtip .pc>.ma>*,.mtip>.ma>*').getBoundingClientRect().top;tall(t,top+150*G.s)}
 }
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target&&e.target.closest&&e.target.closest('.mz [data-act]')){e.preventDefault();e.target.closest('[data-act]').dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
