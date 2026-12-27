@@ -867,5 +867,11 @@ Object.assign(window.I18N.es,{
 "{1} is open!":"¡{1} ya abrió!",
 "Stay on the map":"Seguir en el mapa",
 "Version {1}":"Versión {1}",
-"Build {1}":"Compilación {1}"
+"Build {1}":"Compilación {1}",
+"Call in crew":"Llamar equipo",
+"Help for this shift":"Ayuda este turno",
+"Help for this shift only. Two at most, and swaps are free.":"Ayuda solo para este turno. Máximo dos, y cambiar es gratis.",
+"Not on boss levels":"No en niveles de jefe",
+"is booked":"viene hoy",
+"Nobody comes in on a boss level":"Nadie viene en un nivel de jefe"
 });
