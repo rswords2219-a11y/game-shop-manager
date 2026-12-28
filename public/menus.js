@@ -148,6 +148,34 @@ function win(c){
  if(P)h+=`<div class="ma mc mtapn" style="left:0;right:0;top:${H-62}px">Tap to continue</div>`;else h+=`<div class="ma mc mtapn" style="right:34px;width:260px;top:${H-62}px">Tap to continue</div>`;
  let cf='';for(let i=0;i<(big?70:36);i++){const x=(i*61.8)%100,d=(i*37)%26/10,z=9+(i*7)%10;cf+=`<i style="left:${x}%;width:${z}px;height:${z*1.5}px;background:${cn[i%6]};animation-delay:${d}s;animation-duration:${2.4+(i%7)*.25}s"></i>`}
  return `<div data-act="endgo">${stage(k,'mwinner mend',h).replace(/<\/div>$/,`<div class="mconf">${cf}</div></div>`)}</div>`}
+/* ---------- Rusty hands over the keys: plays once, when the player buys Main Street, before the "Sold!" card ----------
+   step 1 he holds them out, step 2 the player has them, step 3 he is retired. Tap to move on. */
+const KEYSVG=(()=>{const L='#1b1410',key=(a,m,d,t)=>`<g transform="translate(0 7) rotate(${a} 60 58)"><path d="M54 92h12v62l8 0v10h-8v8h10v10H66l-6 8-6-8z" fill="${m}" stroke="${L}" stroke-width="5" stroke-linejoin="round"/><path d="M58 96v82" stroke="#fff" stroke-width="3" opacity=".55"/>${t}<path d="M50 70a4 4 0 0120 0" fill="none" stroke="${d}" stroke-width="0"/></g>`,
+ rnd=(m,d)=>`<circle cx="60" cy="82" r="22" fill="${m}" stroke="${L}" stroke-width="5"/><circle cx="60" cy="74" r="6.500" fill="${d}" stroke="${L}" stroke-width="4"/><path d="M45 80a16 16 0 018-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>`,
+ sq=(m,d)=>`<rect x="38" y="60" width="44" height="42" rx="11" fill="${m}" stroke="${L}" stroke-width="5"/><circle cx="60" cy="73" r="6.500" fill="${d}" stroke="${L}" stroke-width="4"/><path d="M45 92V72" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6"/>`;
+ return `<svg viewBox="-40 -4 200 212" style="display:block;width:100%;height:100%;overflow:visible">${key(38,'#b9c3cf','#6d7886',rnd('#b9c3cf','#6d7886'))}${key(-34,'#d98a3d','#7c4312',rnd('#d98a3d','#7c4312'))}${key(2,'#ffc928','#8a5a06',sq('#ffc928','#8a5a06'))}<circle cx="60" cy="38" r="31" fill="none" stroke="${L}" stroke-width="14"/><circle cx="60" cy="38" r="31" fill="none" stroke="#c9d2dc" stroke-width="6.500"/><path d="M36 24a29 29 0 0116-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>`})();
+/* the ring sits behind his fingers: keys first, then Rusty on top. (311,150) of his 396 x 732 picture is where the ring hangs */
+function keys(c){
+ const {P,W,H}=geo(1040),side=P&&W>680,oy=(H-820)/2,ty=P?222+(H-1040)*.12:BG.rusty[1]+oy*.7,cx=W/2;let h=bg('rusty',ty);
+ const car=(x,f,w)=>shad(x,f-4,w*.96,32,'0009')+im(A+'c-pickup-rusty.webp',x-w/2,f-w*.8407,w,0,'filter:drop-shadow(0 0 2px #fff8)'),dog=(d,x,f,s)=>shad(x,f-5,s)+`<img class="ma" src="${dogSrc(d)}" alt="" style="left:${x}px;top:${f-s}px;height:${s}px;transform:translateX(-50%);filter:drop-shadow(0 4px 3px #0005)">`;
+ const say=(x,y,w,t,cls)=>`<div class="ma mksay ${cls}" style="left:${x}px;top:${y}px;width:${w}px"><b>Rusty</b>${t}</div>`,F=P?H-218:H-(H>900?120:62);
+ const headline=(t,s)=>{const w=Math.min(W-40,P?600:900),fs=P?76:92,y=P?64:22;return `<div class="ma mwin" style="left:${cx-w/2}px;width:${w}px;top:${y}px;font-size:${fs}px"><span class="mfit1">${t}</span></div><div class="ma mwinr" style="left:${cx-w/2}px;width:${w}px;top:${y+fs*1.16}px"><span>${s}</span></div>`};
+ const rays=y=>`<div class="ma mrays" style="left:${cx-1100}px;top:${y-1100}px"></div><div class="ma" style="inset:-80px;background:radial-gradient(ellipse at 50% 55%,#fff8d8cc 0,#fff0 48%)"></div>`,tapn=`<div class="ma mc mtapn" style="${P?`left:0;right:0`:`right:34px;width:260px`};top:${H-62}px">Tap to continue</div>`;
+ if(c.step===1){
+  const hh=side?540:P?Math.min(640,H*.5):530,s=hh/732,rx=side?cx-190:P?cx-70:cx-150,x0=rx-198*s,y0=F-hh,k=P?128:112,kx=x0+311*s,ky=y0+149*s;
+  h+=car(side?cx-170:P?cx-110:cx-370,F-(P?96:70),P?330:350)+shad(rx-20*s,F-3,200,24);
+  h+=`<div class="ma mkglow" style="left:${kx-150}px;top:${ky-80}px"></div><button class="ma mkey" data-act="keystake" aria-label="Take the keys" style="left:${kx-k/2}px;top:${ky-10}px;width:${k}px;height:${k*1.06}px"><i>${KEYSVG}</i></button>`;
+  h+=`<img class="ma mkrus" src="${A}p-rusty-7.webp" alt="Rusty holding out his keys" style="left:${x0}px;top:${y0}px;width:${396*s}px;height:${hh}px">`;
+  h+=dog('rusty',P?cx+190:cx+470,F+(P?30:6),P?140:134);
+  h+=side?say(cx+30,ty+80,320,c.say1,'lf'):P?say(cx-280,ty+78,560,c.say1,'dn'):say(cx+92,ty+88,400,c.say1,'lf');
+  h+=`<button class="ma mkgo" data-act="keystake" style="left:${P?cx-190:cx+102}px;top:${P?H-146:ty+350}px;width:380px">TAKE THE KEYS</button>`}
+ else if(c.step===2){const k=P?380:360,y=P?H*.5:H*.56;
+  h+=rays(y)+`<div class="ma mkbig" style="left:${cx-k/2}px;top:${y-k*.5}px;width:${k}px;height:${k*1.06}px">${KEYSVG}</div>`+headline("IT'S ALL YOURS!","Rusty's Garage, for keeps")+tapn}
+ else{const hh=side?570:P?Math.min(690,H*.54):540,w=hh*553/1386,rx=side?cx-190:P?cx-70:cx-60;
+  h+=rays(F-300)+`<div class="mpop">${car(P?cx+90:cx-330,F-(P?70:40),P?400:400)}</div><div class="mpop mhero" style="animation-delay:.15s">${shad(rx,F-3,210,24)}<img class="ma" src="${A}p-rusty-8.webp" alt="Rusty, retired, with a fishing rod" style="left:${rx-w/2}px;top:${F-hh}px;width:${w}px;height:${hh}px;filter:drop-shadow(0 0 2px #fff8)"></div><div class="mpop" style="animation-delay:.35s">${dog('jump-2',P?cx+200:cx+130,F+(P?34:8),140)}</div>`;
+  h+=headline('GONE FISHING!','Rusty is retired')+`<div class="mpop" style="animation-delay:.7s">${side?say(cx+10,F-hh+30,330,c.say3,'lf'):P?say(cx-280,F-hh-120,560,c.say3,'dn'):say(cx+170,F-hh+70,390,c.say3,'lf')}</div>`+tapn}
+ const cn=['#ffd23f','#ff5a6a','#38b6ff','#3ddc84','#ff8a1f','#c77dff'];let cf='';if(c.step>1)for(let i=0;i<60;i++){const z=9+(i*7)%10;cf+=`<i style="left:${(i*61.8)%100}%;width:${z}px;height:${z*1.5}px;background:${cn[i%6]};animation-delay:${(i*37)%26/10}s;animation-duration:${2.4+(i%7)*.25}s"></i>`}
+ return `<div ${c.step>1?'data-act="keysgo"':''}>${stage('rusty','mwinner mkeys mend',h).replace(/<\/div>$/,`<div class="mconf">${cf}</div></div>`)}</div>`}
 /* ---------- opening screen ---------- */
 function title(){
  const {P,W,H}=geo(1000),dx=W/2-590,k='own';let h=bg(k,P?190:135+(H-820)*.3,{soft:0,own:' '});
@@ -185,4 +213,4 @@ document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.tar
 /* fetch the next screens' pictures ahead of time */
 const seen={};function warm(k,who){[`bg-${k}`,`bgs-${k}`,`p-${who}-1`,`p-${who}-2`,`p-${who}-3`,...[DT[k].dog[0],DT[k].dog2[0],DT[k].dog3[0]].filter(d=>d!=='own').map(d=>'d-'+d)].forEach(n=>{if(!seen[n]){seen[n]=new Image();seen[n].src=A+n+'.webp'}})}
 {const st=document.createElement('style');st.textContent=window.MNUD.css;document.head.appendChild(st)}
-return {home,map,level,end,win,title,picker,fit,warm,WHO,RUNS,TIP}})();
+return {keys,home,map,level,end,win,title,picker,fit,warm,WHO,RUNS,TIP}})();
