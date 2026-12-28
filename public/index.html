@@ -40,6 +40,7 @@ h1,h2,h3{margin:0;line-height:1.05;font-weight:400}
 .btn.bad{background:var(--red)}
 .btn.ghost{background:var(--navy)}
 .rate{border-radius:14px;padding:9px 12px;margin:6px 0 10px;border:3px solid;color:#141a33;text-shadow:none}.rate b,.newbox b{color:#141a33}.rate b{display:block;font-size:18px}.rate span{font-size:15px;line-height:1.35}.rate.ok{background:#e3f9ec;border-color:#2bd67b}.rate.no{background:#ffe8e3;border-color:#ff6a4d}
+@keyframes twk{0%,100%{opacity:.25}50%{opacity:1}}.twk{animation:twk 1.4s infinite}@media(prefers-reduced-motion:reduce){.twk{animation:none}}
 #mg .rps{position:relative;width:100%;aspect-ratio:300/220;margin:0 auto}#mg .rps>*{position:absolute;inset:0;width:100%!important;height:100%!important;max-height:none!important;display:block}
 @media(min-width:700px){#mg .rps{max-width:calc(max(170px,100dvh - 310px)*300/220)}}
 @media(orientation:landscape) and (max-height:540px){#mg .rps{max-width:none}#mg #stage:not(:has(.sw)):not(:has(.wtools)) .mgsvg{max-height:none;width:100%}}
@@ -942,7 +943,7 @@ body:has(.mend) #rpbtn{display:none}
   <div id="modal" class="ov" hidden></div>
   <div id="toasts"></div>
 </div>
-<script src="lang/es.js?v=1227v"></script>
+<script src="lang/es.js?v=1228a"></script>
 <script>
 /* ===== Languages: English is written in the game; other languages translate what is on screen. Add one by adding a file in lang/ and a line here. ===== */
 window.LANGS={en:'English',es:'Español'};
@@ -987,10 +988,10 @@ window.LANG=(()=>{try{const l=localStorage.getItem('shopManager.lang');return l&
   let t0=document.title;setInterval(()=>{if(document.title!==t0){document.title=tr(document.title);t0=document.title}},2000)};
  document.readyState==='loading'?document.addEventListener('DOMContentLoaded',start):start()})();
 </script>
-<script>/* VERSION is raised by hand for each real update; the build number is filled in by build.py when it goes live */window.VERSION='0.9.3';window.BUILDNO='__BUILDNO__';if(BUILDNO.startsWith('__'))BUILDNO='test';</script>
-<script src="menus-data.js?v=1227v"></script>
-<script src="menus.js?v=1227v"></script>
-<script src="town.js?v=1227v"></script>
+<script>/* VERSION is raised by hand for each real update; the build number is filled in by build.py when it goes live */window.VERSION='0.10.0';window.BUILDNO='__BUILDNO__';if(BUILDNO.startsWith('__'))BUILDNO='test';</script>
+<script src="menus-data.js?v=1228a"></script>
+<script src="menus.js?v=1228a"></script>
+<script src="town.js?v=1228a"></script>
 <script>
 {
 'use strict';
@@ -1101,15 +1102,15 @@ const SHOPS=[
  {id:'main',n:'Main Street Collision',sign:'MAIN ST',bays:2,max:3,cls:['eco','suv'],cost:25000,lvl:8,stars:45,pay:1.4,um:2.5,nlv:30,img:2,
   rule:{dom:'Repair + detail',econ:'tips',tipMul:1.25,twist:'Glass front, walk-ins and the public watching. Customers tip more when they can see the work. Hire your first tech.'},
   d:'A real storefront on Main Street. Two bays, walk-ins, insurance work, your first crew and a buyer card for the auction yard.'},
- {id:'own',get n(){return ownName()},get sign(){return ownSign()},bays:3,max:4,cls:['suv','lux','exo','cls'],cost:60000,lvl:12,stars:30,pay:2.2,um:8,nlv:30,img:3,
+ {id:'own',get n(){return ownName()},get sign(){return ownSign()},bays:3,max:3,cls:['suv','lux','exo','cls'],cost:60000,lvl:12,stars:30,pay:2.2,um:8,nlv:30,img:3,
   rule:{dom:'All three trades',econ:'tips',twist:'Nothing taken away. It\'s yours: repair, paint and detail under one roof, a secondhand booth and nobody grading you but the customer.'},
   d:'Your name over the door. A glass showroom, a real paint booth, VIP owners, exotics and the rarest classics in the state.'},
- {id:'ocean',n:'Ocean Drive Customs',sign:'OCEAN DRIVE',bays:3,max:4,cls:['lux','exo','cls'],cost:110000,lvl:14,stars:30,pay:2.5,um:9,nlv:30,img:3,
+ {id:'ocean',n:'Ocean Drive Customs',sign:'OCEAN DRIVE',bays:3,max:3,cls:['lux','exo','cls'],cost:110000,lvl:14,stars:30,pay:2.5,um:9,nlv:30,img:3,
   rule:{dom:'Custom paint',econ:'tips',twist:'Miami. Candy coats, pinstripes, flake and pearl. Customers pay for a look nobody else has.'},
   d:'A custom paint shop in an Art Deco building by the beach. Candy and neon colors, airbrush work and show cars.'},
  {id:'glass',n:'The Glasshouse',sign:'GLASSHOUSE',bays:2,max:3,cls:['lux','exo'],cost:150000,lvl:16,stars:30,pay:2.8,um:10,nlv:30,img:3,
-  rule:{dom:'Paint',econ:'fees',twist:'Private clients and the color bet: fleet white, solid black, metallic, deep red or pearl tri-coat. Pick the risky color, earn the big fee. A franchise offer arrives here.'},d:'A second site with glass walls and private clients.'},
- {id:'dunmore',n:'Dunmore Yard',sign:'DUNMORE YARD',bays:3,max:4,cls:['suv'],cost:300000,lvl:18,stars:30,pay:8.5,um:11,nlv:30,img:2,own6:1,
+  rule:{dom:'Paint',econ:'fees',twist:'Private clients and the color bet: fleet white, solid black, metallic, deep red or a pearl fade. Pick the risky color, earn the big fee. A franchise offer arrives here.'},d:'A second site with glass walls and private clients.'},
+ {id:'dunmore',n:'Dunmore Yard',sign:'DUNMORE YARD',bays:3,max:3,cls:['suv'],cost:300000,lvl:18,stars:30,pay:8.5,um:11,nlv:30,img:2,own6:1,
   rule:{dom:'Fleet, wraps and tires',econ:'contract',twist:'Vans on a deadline. No tips, but every shift without three marks pays a contract bonus.'},d:'A fleet yard on the edge of town. Vans in, vans out, and a manager who grades every one.'},
  {id:'cordell',n:'Cordell Works',sign:'CORDELL WORKS',bays:2,max:3,cls:['cls'],cost:400000,lvl:20,stars:30,pay:5,um:13,nlv:30,img:1,own6:1,
   rule:{dom:'Restoration',econ:'tips',clock:'multi',twist:'Walk-ins up front and a project car in the back that takes three shifts. Cut, weld and shape metal by hand.'},d:'A restoration works for the classics, with a jukebox that still takes dimes.'},
@@ -1260,7 +1261,7 @@ function rustyShopHTML(){
  return `<div class="rfull ${['','rb-slim','rb-hide'][rbarM()]}" style="${({main:'--cur1:#bcd4ff66;--cur2:#8fb2ff4d',own:'--cur1:#ffd9a866;--cur2:#ffb86b4d',ocean:'--cur1:#ffc2e566;--cur2:#9af0e64d',glass:'--cur1:#c9ffe966;--cur2:#8ff0d24d'})[SHOPS[S.cur].id]||''}" role="dialog" aria-label="Inside Rusty's Garage">
  <div class="rpano" tabindex="0">${rEdge(0)}${RROOMS.map(([id,src])=>`<div class="rroom" data-room="${id}" style="background-image:url('${src}')">${RNAME[id]?`<span class="rtag">${RNAME[id]}</span>`:''}${RITEMS.filter(i=>i.room===id).map(rItemHTML).join('')}</div>`).join('')}${rEdge(1)}</div>
  <div class="rhud"><button class="rchip rback" data-act="rclose" aria-label="Leave the shop">&#8249; Back</button><button class="rchip rrusty" data-act="rtip" aria-label="Show Rusty's last tip"><img src="art/people/rusty2-${rAge()}-happy.webp" alt=""></button><span class="rchip">${COIN}<b>${money(S.cash)}</b></span><span class="rchip">${GEM}<b>${S.gems}</b></span></div>
- <div class="rbayw"><button class="rchip rbay ${can?'on':''}" data-act="buy" data-k="bays" ${can?'':'disabled'}>${bc?`<img src="art/ui/pip-plus.webp?v=1215" alt="">Extra bay ${bl+1}: ${money(bc.cash)}`:'Extra bay: maxed'}</button></div>${rBarHTML()}
+ ${upMax(bays)<1?'':`<div class="rbayw"><button class="rchip rbay ${can?'on':''}" data-act="buy" data-k="bays" ${can?'':'disabled'}>${bc?`<img src="art/ui/pip-plus.webp?v=1215" alt="">Extra bay ${bl+1}: ${money(bc.cash)}`:'Extra bay: maxed'}</button></div>`}${rBarHTML()}
  </div>`}
 // Rusty's tips inside the shop: once per item on its first purchase, once when a one-time buy unlocks, and a suggestion when you walk in.
 const RSAY={door:"New doors! Folks can find us now. More customers will walk in.",desk:"A proper counter. Check-ins go quicker, so nobody stews in the lot.",
@@ -1271,7 +1272,7 @@ const RSAY={door:"New doors! Folks can find us now. More customers will walk in.
  lights:"Good light shows the true color. Shade matching gets easier.",poster:"Every time I look at that hot rod, I work a little faster.",
  sander:"No more dust clouds. Sanding goes quick and comes out clean.",booth:"A better booth, a better finish.",
  mixing:"Mixing our own tints saves money on every blend.",airfilter:"Clean air, clean paint. Dust specks are history.",
- respirator:"Breathe easy and you can spray longer.",paintgun:"A good gun lays paint down fast. Fewer passes per panel.",
+ respirator:"Breathe easy and you can spray longer.",paintgun:"A good gun lays paint down fast. Wider fan, fewer rows per panel.",
  baydoor:"That door rolls up quick. Hand cars back fast and keep your combo going.",wash:"Better wash gear, less grime to scrub.",
  detailcart:"A stocked cart means every car leaves shining. Shiny cars get tips.",vacuum:"This vacuum eats crumbs for breakfast.",
  grille:"That chrome grille is the prettiest thing in the shop. Customers agree."};
@@ -1485,13 +1486,16 @@ function fold5(d){
  const O=d.shops,mx=(a,b)=>Array.from({length:Math.max(a.length,b.length)},(_,i)=>Math.max(a[i]||0,b[i]||0)||undefined);
  const merge=(...xs)=>{xs=xs.filter(Boolean);if(!xs.length)return null;const r=JSON.parse(JSON.stringify(xs[0]));for(const x of xs.slice(1)){r.owned=r.owned||x.owned;r.stars=mx(r.stars||[],x.stars||[]);for(const k in x.up||{})r.up[k]=Math.max(r.up[k]||0,x.up[k]);Object.assign(r.decor||(r.decor={}),x.decor||{})}return r};
  const m=merge(O.two,O.main),o=merge(O.cert,O.prestige),n={rusty:O.rusty};if(m)n.main=m;if(o)n.own=o;d.shops=n;d.cur=[0,1,1,3,3][d.cur]||0;d.v10=true;return d}
+const upBack=(k,from,h)=>{let t=0;for(let i=0;i<k;i++)t+=r50(UPS[0].base[Math.min(from+i,2)]*h.um);return t};
 function migrate(d){
  if(!d)return null;
  if(d.v===2&&d.shops&&(d.shops.two||d.shops.cert||d.shops.prestige))d=fold5(d);
  if(d.v===2&&!d.v10&&d.shops&&!d.shops.body&&d.cur===2)d.cur=3;
  if(d.v===2){const n=fresh();for(const k in n)if(d[k]===undefined)d[k]=n[k];
   for(const id in n.shops){const o=d.shops[id]||{};d.shops[id]={...newShop(),...o,up:{...newShop().up,...(o.up||{})},decor:o.decor||{},items:o.items||{},stars:o.stars||[]}}
-  d.v10=true;d.shops.rusty.owned=true;d.stats={...n.stats,...d.stats};d.boost={...n.boost,...d.boost};if(!SHOPS[d.cur]||!d.shops[SHOPS[d.cur].id].owned)d.cur=0;return d}
+  d.v10=true;d.shops.rusty.owned=true;d.stats={...n.stats,...d.stats};d.boost={...n.boost,...d.boost};if(!SHOPS[d.cur]||!d.shops[SHOPS[d.cur].id].owned)d.cur=0;
+  /* Dec 27: no shop has more than 3 bays. A 4th bay already bought is paid back in full. */
+  SHOPS.forEach((h,i)=>{const u=d.shops[h.id].up,mx=h.max-h.bays;if(u.bays>mx){const bk=upBack(u.bays-mx,mx,h);d.cash+=bk;d.bayBack=(d.bayBack||0)+bk;u.bays=mx}});return d}
  if(d.v!==1)return null;
  const n=fresh();n.cash=d.cash||0;n.crew=d.crew||[];n.garage=d.garage||[];n.day=d.day||1;n.stats={...n.stats,...(d.stats||{})};
  const u=n.shops.rusty.up;for(const k in u)u[k]=(d.up&&d.up[k])||0;u.bays=Math.min(u.bays,1);
@@ -1522,12 +1526,13 @@ function jobsFor(si,n){if(si>=5)return jobsX(si,n);const id=SHOPS[si].id;if(POOL
 function goalType(si,n,jobs){const k=(n-1)%GOAL_ROT.length;for(let i=0;i<GOAL_ROT.length;i++){const g=GOAL_ROT[(k+i)%GOAL_ROT.length];if(g==='paint'&&!jobs.has('paint'))continue;if(g==='vip'&&(si<1||SHOPS[si].id==='body'))continue;if(g==='combo'&&si===0)continue;return g}return 'earn'}
 const LVC={};
 /* Balance: how long one job really takes a player, in seconds, including opening and closing it. Levels are sized from this. */
-const JSEC={body:5,sand:5.5,paint:10,parts:7,under:7,detail:6,glass:5.5,frame:7,wiring:7,airbag:7,engine:7};
+const JSEC={airb:15,stripe:14,body:5,sand:5.5,paint:10,parts:7,under:7,detail:6,glass:5.5,frame:7,wiring:7,airbag:7,engine:7};
 function jobSec(k,si,n){let t=(JSEC[k]||6)+1.2;
  if(k==='parts'&&si===0)t+=2;if(k==='detail'&&(si>0||n>=19))t+=4;if(k==='sand'&&(si>0||n>=15))t+=1.5;
  if(k==='paint'){if(si>0||n>=25)t+=1.5;if(si>1||(si===1&&n>=21))t+=4.5;if(si>=3)t+=4;if(si>=4)t+=2}
- if((k==='parts'||k==='under')&&si>=2)t+=3;return t}
-const BAL={slack:(n,si=0)=>n<=20?.64+.011*n:si>=1?.8+.004*(n-20):.86+.01*(n-20),extra:[0,0,3,6,9],crew:[1,1,1,1,1]};
+ if((k==='parts'||k==='under')&&si>=2)t+=1.5;if(k==='parts'&&si>=2)t+=4;if(k==='paint'&&si>0)t+=3;return t}
+const BAL={slack:(n,si=0)=>n<=20?.64+.011*n:si>=1?.8+.004*(n-20):.86+.01*(n-20),extra:[0,0,3,8,9],crew:[1,1,1,1,1]};
+const BUSY=(n,boss)=>boss?(n<20?4:n<30?5:6):n<9?3:n<20?4:n<26?5:6;
 function level(si,n){
  const key=si+'-'+n;if(LVC[key])return LVC[key];if(si>=5)return LVC[key]=levelX(si,n);
  const sh=SHOPS[si],boss=n%10===0?(BOSSX[sh.id]?BOSSX[sh.id][n/10-1][0]:['hail','fleet','show'][n/10-1]):null,jobs=jobsFor(si,n);
@@ -1547,15 +1552,16 @@ function level(si,n){
  const carT=avg(tks.map(t=>t.j.reduce((s,k)=>s+jobSec(k,si,n),0)))+2.5+(BAL.extra[si]??9)+((si>1||(si===1&&n>=23))&&!boss?4:0);
  {const want=clamp(4+Math.floor(n/5),4,8)+(boss==='hail'||boss==='fleet'?1:0);len=clamp(Math.round((want*carT/((BAL.crew[si]||1.3)*BAL.slack(n,si))+12)/5)*5,80,boss==='show'?120:160)}
  const cap=(len-12)/carT*(BAL.crew[si]||1.3);
- const cars=Math.max(3,Math.round(cap*BAL.slack(n,si)*1));
+ /* busier shifts: more customers as the levels go up, and a longer day to fit them. From level 21 there is more work than one pair of hands can do. */
+ const busy=si>=2,cars=busy?BUSY(n,boss)-(sh.id==='own'&&n===29?1:0):Math.max(3,Math.round(cap*BAL.slack(n,si)*1));if(busy)len=clamp(Math.round((cars*carT*(n>20?.8:.98)*(boss==='show'?.92:1)+14)/5)*5,120,n>20?235:215);
  const pm=clamp(carT*(2.2-n*.015)/32,1,3.5);
- const R1=sh.rule||{},f=[.4,.6,.8].map(x=>(x+Math.min(.06,n*.002))*(n<=3?(si===0?.75:.82):1)*(R1.econ==='retainer'?.85:1));
+ const R1=sh.rule||{},f=(si>=2&&n>20?[.28,.55,.8]:[.4,.6,.8]).map(x=>(x+Math.min(.06,n*.002))*(n<=3?(si===0?.75:.82):1)*(R1.econ==='retainer'?.85:1));
  let t;
  if(g==='earn'||g==='vip')t=f.map(x=>Math.max(50,r50(cars*avgPay*x)));
  else if(g==='cars'||g==='noWalk')t=f.map(x=>Math.max(1,Math.round(cars*x)));
  else if(g==='paint'){const t3=Math.max(2,Math.round(cars*.45));t=[1,Math.max(1,t3-1),t3]}
  else t=cars>=5?[2,3,4]:cars===4?[2,3,3]:[2,2,3];
- const custN=cars,strict=n>shopNLV(si)*2/3,ratio=strict?1:.9;
+ const custN=cars,strict=n>shopNLV(si)*2/3,ratio=strict?(si>=2?.8:1):.9;
  return LVC[key]={si,n,boss,jobs,tks,len,spawn:Math.max(3,(len-carT-10)/Math.max(1,custN-1))*(sh.id==='ocean'&&n===29?.85:1),carT,pm,drain,types,g,t,custN,strict,ratio};
 }
 const GSHORT={earn:'Earned',vip:'Earned (VIP)',cars:'Cars done',noWalk:'Cars, no walkouts',paint:'Perfect paints',combo:'Best combo'};
@@ -1660,15 +1666,20 @@ function faceUp(c){if(!c||c.sp||c.ret||!D)return c;const f=c.mayor?'mayor':c.riv
 const FACE=(f,o='')=>`<img class="${o||'pface'}" src="art/people/${f}.webp?v=1224" alt="">`;
 const isWoman=c=>FEM.has(String(custPic(c)));
 const NAMES_F=['Rosa','Jen','Aunt Carol','Priya','Mrs. Kim','Nadia','Ivy','Gloria','Tia'],NAMES_M=['Mr. Patel','Big Mike','Theo','Duke','Leo','Sam','Frank','Omar','Wes'];
-/* Special customer voices, one woman and one man per shop (Dec 27). About half the time the shop's own voice speaks, otherwise the regular sound.
- English only for now, except the Colombian woman at Ocean Drive. If a clip is missing the regular sound plays. Files: sfx/v-<shop>-<f|m>-<happy|love|angry>.mp3 */
-const VOX={rusty:1,main:1,own:1,ocean:1,glass:1},VXL={};let VXT=-99,VXN='';
-function voxLoad(){if(!AC)return;const id=SHOPS[S.cur].id,L=['v-extra-m-happy','v-extra-m-love'];if(VOX[id])for(const g of 'fm')for(const m of ['happy','love','angry'])L.push(`v-${id}-${g}-${m}`);
+/* Special customer voices, one woman and one man per shop (Dec 27). The rest of the time the regular sound plays.
+ English only for now, except the Colombian woman at Ocean Drive. If a clip is missing the regular sound plays. Files: sfx/v-<shop>-<f|m>-<happy|love|angry>.mp3, then -2 and -3 */
+const VOX={rusty:1,main:1,own:1,ocean:1,glass:1},VXL={};let VXT=-99,VXP=false;const VXB={},VXA={};
+/* Three lines per person and mood (Dec 27): -2 and -3 are the second set. The Colombian woman still has one of each. */
+const voxLines=(id,g,m)=>{const b=`v-${id}-${g}-${m}`;return id==='ocean'&&g==='f'?[b]:[b,b+'-2',b+'-3']};
+function voxLoad(){if(!AC)return;const id=SHOPS[S.cur].id,L=['v-extra-m-happy','v-extra-m-love'];if(VOX[id])for(const g of 'fm')for(const m of ['happy','love','angry'])L.push(...voxLines(id,g,m));
  L.forEach(n=>{if(VXL[n])return;VXL[n]=1;fetch(`sfx/${n}.mp3`).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>AC.decodeAudioData(b,ok,no))).then(buf=>SB[n]=buf).catch(()=>{VXL[n]=0})})}
-function voxPick(n,c){if(!c||!AC)return '';const now=AC.currentTime,id=SHOPS[S.cur].id,m=n.slice(5),g=isWoman(c)?'f':'m';if(now-VXT<3)return '';
- let v=`v-${id}-${g}-${m}`;if(window.LANG!=='en'&&!(id==='ocean'&&g==='f'))return '';
- if(g==='m'&&id!=='own'&&SB['v-extra-m-'+m]&&Math.random()<.1)v='v-extra-m-'+m;else if(!SB[v]||Math.random()<.5)return '';
- if(v===VXN&&now-VXT<9)return '';VXT=now;VXN=v;return v}
+/* A regular sound always comes between two special voices. That makes the special man speak for about 1 in 3 men and the special woman for about half the women.
+ A line does not come back until that person's other lines for the mood have been used. */
+function voxPick(n,c){if(!c||!AC)return '';const now=AC.currentTime,id=SHOPS[S.cur].id,m=n.slice(5),g=isWoman(c)?'f':'m';
+ if(VXP||now-VXT<3){VXP=false;return ''}if(!VOX[id]||window.LANG!=='en'&&!(id==='ocean'&&g==='f')||Math.random()>(g==='m'?.5:.9))return '';
+ let v='';if(g==='m'&&id!=='own'&&SB['v-extra-m-'+m]&&Math.random()<.12)v='v-extra-m-'+m;
+ else{const L=voxLines(id,g,m).filter(k=>SB[k]);if(!L.length)return '';const k=id+g+m;let b=(VXB[k]||[]).filter(q=>L.includes(q));if(!b.length){b=shuffle(L);if(b.length>1&&b[0]===VXA[k])b.push(b.shift())}v=b.shift();VXB[k]=b;VXA[k]=v}
+ if(now-(VXA['t'+v]??-99)<25)return '';VXA['t'+v]=now;VXT=now;VXP=true;return v}
 const sfxC=(n,c,vol,delay)=>{const v=voxPick(n,c);sfx(v||(c&&!isWoman(c)&&SB[n+'-m']?n+'-m':n),vol,delay)};
 const moodOf=p=>p>.55?'happy':p>.28?'wait':'angry';
 function avatarSVG(c){return `<span class="avw"><img class="av" src="art/people/cust-${custPic(c)}.webp?v=1215" alt="">${c.cust!==false?`<img class="mood" data-mood="${c.id}" src="art/ui/mood-${moodOf(c.pat??1)}.webp" alt="">`:''}${c.type==='vip'?'<b class="vipc">&#9733;</b>':''}</span>`}
@@ -1777,6 +1788,7 @@ function spawnCustomer(){if(D.L.si>=5)return spawnX();
   if(z.small){const p=pool.filter(t=>t.j.length<=2&&t.j.every(k=>['body','sand','paint','detail'].includes(k)));if(p.length)pool=p}}
  else if(!L.boss&&type!=='vip'&&spOpenP(L)&&['eco','suv'].includes(model.cls)&&Math.random()<.18)model=mdl('hauler');
  let tow=false;if(!sp&&!L.boss&&lad(1,23)&&Math.random()<.15){const p3=L.tks.filter(t=>t.j.length>=3);if(p3.length){pool=p3;tow=true}}
+ const artDue=L.si===3&&lad(3,5)&&!L.boss&&!sp&&!D.artDone&&(D.total||0)>=1;if(artDue){const p=pool.filter(t=>t.j.includes('paint'));if(p.length)pool=p}
  const t=pick(pool);if(t.j.includes('paint'))D.paintN=(D.paintN||0)+1;
  if(L.boss==='fleet'){if(L.si===0){model=mdl('pip');color='#ffc21a';name=`Taxi ${++D.fleetN}`}type=L.types.includes('priv')?'priv':'reg'}
  if(D.vipDue){D.vipDue=false;type='vip';const top=sh.cls[sh.cls.length-1];model=pick(MODELS.filter(m=>m.cls===top&&!m.sp))}
@@ -1796,11 +1808,11 @@ if(tow||(sh.id==='own'&&L.n===29))c.tg='Tow-in';
    if(bs||Math.random()<.4){c.candy=1;c.layers=lad(3,21)&&Math.random()<.5?3:1}
    if(lad(3,7)&&(bs==='show'||Math.random()<.3))c.flake=1;
    if(lad(3,5)&&(bs==='show'||Math.random()<.3))addJ('stripe');
-   if(lad(3,11)&&!bs&&Math.random()<.2)addJ('airb');
+   if(artDue&&!c.tg){D.artDone=1;addJ('airb');c.tg='Art car'}
    if(!sp&&!c.tg&&!bs&&lad(3,23)&&Math.random()<.15){c.candy=1;c.flake=1;addJ('stripe');c.custom=1;c.est=r5(c.est*1.4);c.tg='Custom order'}
    else if(!sp&&!c.tg&&!bs&&lad(3,27)&&!D.showDone&&D.total>=3&&Math.random()<.5){D.showDone=1;c.showcar=1;c.candy=1;c.layers=3;addJ('sand',pi());c.tg='Show car'}
    else if(!sp&&!c.tg&&!bs&&lad(3,19)&&!D.inflDone&&D.total>=2&&Math.random()<.4){D.inflDone=1;c.infl=1;c.tg='Influencer'}
-   if(c.candy){c.est=r5(c.est*(1+.12*(c.layers||1)));if(!c.tg)c.tg=c.layers===3?'Three-layer candy':'Candy'}}
+   if(c.candy){c.est=r5(c.est*(1+.12*(c.layers||1)));if(!c.tg)c.tg=c.layers===3?'Two-color fade':'Candy';if(['#f1efe6','#2b2d33'].includes(c.color))c.color=pick(['#ff5fa2','#e63946','#2f7bff','#7a3cff','#ff7a1a','#0fb5ae'])}}
   if(lad(4,7)&&(bs||Math.random()<.4))addJ('coat');
   if(lad(4,21)&&Math.random()<.3)addJ('polish');
   if(sh.id==='glass'&&L.n===27){c.color='#17181c';c.tg='Black car'}
@@ -1837,20 +1849,20 @@ const NEWAT={2:['Dents move around','From now on a dent can be anywhere on the p
  25:['Blend or not','After you pick a paint color you can now pay to blend it into the next panel. A blend hides a near miss. A perfect match does not need it.'],
  29:['Power flicker','The old wiring is acting up. The lights dim for a second now and then, and the greens are harder to see. Wait it out or trust your hands.']};
 const NEWX={ocean:{
- 1:['Candy coats','Candy paint goes on in passes. After you spray, sweep across the panel the exact number of times, then tap Done. Too few is pale. Too many and it runs.'],
+ 1:['Candy coats','Candy goes on in rows. The fan is strongest in the middle, so each row should cover half of the last one. Too little overlap is light. Too much is dark, and it runs.'],
  3:['The masking station','Two-tone jobs get taped first. Trace the tape line from end to end.'],
- 5:['Pinstriping','One long, steady line. Trace it without wandering off.'],
- 7:['Flake and pearl','Some cars want flake in the mix. Tap to stop the shaker when the needle is in the green.'],
+ 5:['Pinstripes and art cars','Steer the striping wheel along the dots and the other side copies you. And once a shift an art car rolls in: spray over the stencil, then peel it off.'],
+ 7:['Flake by the gram','Some cars want flake in the paint. Hold to pour it on the scale. The longer you hold, the faster it comes out, so let go early. A tenth of a gram counts.'],
  9:['Beach cruisers','Relaxed customers who are happy to wait. Give them all Perfect work and the tip is huge.'],
- 11:['Airbrush','Follow the stencil with the brush: a flame, a wave or a palm.'],
+ 11:['Airbrush fades','Art cars get two colors now. Spray the first one from the top to the middle, then the second one. Overlap them and they melt together.'],
  13:['The test panel wall','In paint, tap Spray a test panel to rule out the worst matches before you choose.'],
- 15:['The sparkle light','If your flake mix is off, the sparkle light catches it and you get one more try.'],
+ 15:['The sparkle light','If your flake is off the mark, the sparkle light catches it and you get to pour it again, once.'],
  17:['Humid day','The air is heavy today and paint cures slowly under the lamps. Hold longer and keep your eye on the needle.'],
  19:['The influencer','She films the reveal. All Perfect work and the video brings more customers to your next shift.'],
- 21:['Three-layer candy','Base, candy and clear. Three coats, each with its own pass count.'],
+ 21:['Two-color fades','Some candy cars want two colors that melt into each other. Work from the top down and keep the same overlap.'],
  23:['Custom orders','The customer picks candy, flake and a stripe. Pays 40% more. Do all of it Good or better for a double tip.'],
- 25:['The spray gun rack','Pick your gun for candy. The wide fan needs one pass fewer but must be exact. The detail gun takes two more passes and forgives one.'],
- 27:['The show car','A collector, once a shift. Three-layer candy, sanded between coats. Everything Perfect or there is no tip.'],
+ 25:['The spray gun rack','Pick your gun for candy. The wide fan needs fewer rows, but the overlap has to be close. The detail gun takes more rows and forgives a bit more.'],
+ 27:['The show car','A collector, once a shift. A two-color candy fade over fresh sanding. Everything Perfect or there is no tip.'],
  29:['Sunset rush','Everyone wants their car back before the cruise. More customers, less patience.']},
 glass:{
  1:['Private clients','One client at a time here. They wait a long time and pay very well, but anything under Good work means no tip.'],
@@ -1858,7 +1870,7 @@ glass:{
  5:['The color reader','In paint, tap Color reader to narrow the choice down to two swatches.'],
  7:['Ceramic coating','Tap a section to wipe the coating on, then tap it again to buff when its ring reaches the green. Wait too long and it flashes.'],
  9:['Inspection lights','Every car leaves under the lights now. Flawless work earns more. A flaw costs you.'],
- 11:['Pearl tri-coat','The hardest bet of all. Three coats and the tightest color match, for the biggest payout.'],
+ 11:['Pearl fade','The hardest bet of all. Pearl on top, a second color below, and the tightest color match, for the biggest payout.'],
  13:['The sanding arm','The robot arm sands for you. Tap to stop it in the green, before it goes too far.'],
  15:['The curing lamp','Ceramic coating now gets cured under the lamp. Hold, and let go in the green.'],
  17:['The concierge','Clients book ahead. Before the doors open, pick a featured color. Bets you win on it pay 20% more.'],
@@ -1871,7 +1883,7 @@ glass:{
 own:{
  1:['Full-service tickets','Some customers want the works: repair, paint and detail on one ticket. Full-service cars pay 50% more.'],
  3:['Room crews','Each tech has a room of their own here, and works 25% faster in it.'],
- 5:['The air hose','Bolt jobs start with the air line. Hold to charge it and let go in the green. A good charge makes the bolts go easier.'],
+ 5:['The air hose','Bolt jobs start with the air line. Tap when the needle is in the green. One charge lasts the whole car. Weak air means two taps on every bolt.'],
  7:['The diagnostic cart','Some cars need a scan first. Sweep the scanner over every point. Sometimes it finds a hidden job, and that is extra pay.'],
  9:['Regulars','Do Good work or better and customers come back. A regular tips more on every visit, up to three.'],
  11:['Hand-offs','A finished car sitting in a bay is in the way. Its owner gets impatient, and that eats the tip. Hand cars back quickly.'],
@@ -1963,7 +1975,7 @@ const EXH=[
  ['The family wagon','shuttle','#2ec27e',['parts','glass','paint','detail'],'There is still a crayon under the back seat. Leave it there.'],
  ["The mayor's first car",'roadstar','#c1121f',['body','sand','paint','polish'],'He swears it was fast. The odometer disagrees.'],
  ['Opening night: the red roadster','roadstar','#c1121f',['frame','body','sand','paint','polish','detail'],'It is the car on the poster, so it had better be good.'],
- ['The candy lowrider','roadstar','#ff5fa2',['sand','paint','stripe','airb'],'Three coats of candy and a stripe you could follow home.',{candy:3}],
+ ['The candy lowrider','roadstar','#ff5fa2',['sand','paint','stripe','airb'],'A two-color candy fade and a stripe you could follow home.',{candy:3}],
  ['The boardwalk cruiser','duchess','#0fb5ae',['paint','stripe','coat','detail'],'It only ever went one mile an hour, and that was the point.',{candy:1}],
  ['The pearl gamble','vespera','#e9e4f5',['mask','paint','coat','polish'],'The riskiest color in the book, and somebody asked for it.',{bet:1}],
  ['The glass house coupe','monarch','#1c1d22',['polish','coat','swirl'],'Black paint under white lights. Nowhere to hide.'],
@@ -2054,7 +2066,7 @@ hall:{
  5:['The Main Street tribute','Glass, frame and a clean finish, the way you learned it on Main Street.'],
  7:['The tribute to your shop','A full-service ticket. Every room you ever built, on one car.'],
  9:['Visitors','People come to watch you work now. Every Perfect job signs the guest book, and every tenth name earns a gem.'],
- 11:['The Ocean Drive tribute','Three coats of candy, a pinstripe and the airbrush. Miami, one more time.'],
+ 11:['The Ocean Drive tribute','A two-color candy fade, a pinstripe and the airbrush. Miami, one more time.'],
  13:['The Glasshouse tribute','Pick a color and bet on yourself.'],
  15:['The Dunmore tribute','A full wrap and fresh tires for a van that earned them.'],
  17:["The curator's list",'From here on you choose. The curator has two cars, and you pick which one to restore.'],
@@ -2360,7 +2372,7 @@ function levelX(si,n){
  if(id==='dunmore'&&n===20)tks=tks.filter(t=>t.j.includes('wrap'));if(id==='dunmore'&&n===27)tks=tks.filter(t=>t.j.includes('tire'));if(boss==='show')tks=tks.filter(t=>t.j.length>=2);
  if(solo)tks=[{n:'full restoration',j:['blast','cut','weld','ewheel','shape','lead','block','paint','chrome']}];
  const pay=t=>t.j.reduce((s,k)=>s+JOBS[k].labor+(JOBS[k].part||0)*.4,0),avgPay=avg(tks.map(pay))*cm*(boss==='show'||solo?1.5:1);
- const xsec=k=>JSEC[k]+1.2+({parts:4,under:2,paint:7,sand:1.5,detail:4}[k]||0),carT=avg(tks.map(t=>t.j.reduce((s,k)=>s+xsec(k),0)))+9;
+ const xsec=k=>JSEC[k]+1.2+({parts:4,under:2,paint:10,sand:1.5,detail:4}[k]||0),carT=avg(tks.map(t=>t.j.reduce((s,k)=>s+xsec(k),0)))+9;
  const sl=BAL.slack(n,1)*({dunmore:1.22,paddock:1.24}[id]||1.04),want=solo?1:clamp(4+Math.floor(n/6),4,7)+(boss==='fleet'?1:0);
  const len=solo?Math.round((carT/.82+14)/5)*5:clamp(Math.round((want*carT/sl+12)/5)*5,85,boss?190:165),cars=solo?1:Math.max(3,Math.round((len-12)/carT*sl));
  const g=boss==='fleet'?'cars':boss?'earn':XGOAL[id][(n-1)%XGOAL[id].length],f=(solo?[.55,.72,.86]:[.4,.6,.8].map(x=>(x+Math.min(.06,n*.002))*(n<=3?.85:1)));
@@ -2755,9 +2767,10 @@ ${FI?`<mask id="${fmId}" maskUnits="userSpaceOnUse" x="0" y="0" width="300" heig
    if(!calmFx)b.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(26px) rotate(5deg)',opacity:0,offset:.45},{transform:'translateY(-26px) rotate(-5deg)',opacity:0,offset:.5},{transform:'translateY(0)',opacity:1}],{duration:430,delay:i*45});
    setTimeout(()=>{b.style.setProperty('--c',s.c);b.querySelector('span').textContent=s.code},calmFx?0:200+i*45)});
   const u=x.stage.querySelector('#puse');u.disabled=true;u.textContent='Pick a swatch';x.tip('Fresh spray-out cards. Pick the closest.')});
- const startSpray=()=>{ph='spray';x.loop='job-spray-loop';sfx('job-gun-click',.8);x.timeLimit(10+sprayExtra());rp.setAttribute('fill','url(#prim)');svg.querySelector('#bg2').setAttribute('stop-color',sel.c);at(gun,{fill:sel.c});pa.innerHTML='';x.stage.querySelector('#sw').hidden=true;svg.scrollIntoView({block:'nearest',behavior:'smooth'});
+ const startSpray=()=>{if(D&&D.L.si>0){ph='done';x.loop=null;x.gun=null;const coat=q0=>sprayCoat(x,sel.c,(k,qs)=>matchDone(q0*qs,k==='r'));return x.car.flake?flakeMix(x,sel.c,coat):coat(1)}
+  ph='spray';x.loop='job-spray-loop';sfx('job-gun-click',.8);x.timeLimit(10+sprayExtra());rp.setAttribute('fill','url(#prim)');svg.querySelector('#bg2').setAttribute('stop-color',sel.c);at(gun,{fill:sel.c});pa.innerHTML='';x.stage.querySelector('#sw').hidden=true;svg.scrollIntoView({block:'nearest',behavior:'smooth'});
   x.tip(blend?'Hold and sweep over the new panel. The blend will feather it into the old paint.':'Hold and sweep over the new panel.')};
- x.stage.querySelector('#puse').addEventListener('click',()=>{if(!sel)return;if(D&&D.L.si===0&&D.n<25){blend=false;return startSpray()}ph='blend';
+ x.stage.querySelector('#puse').addEventListener('click',()=>{if(!sel)return;if(D&&(D.L.si===0&&D.n<25||x.car.candy)){blend=false;return startSpray()}ph='blend';
   x.tip('Blend it? Blending feathers the new paint into the next panels so small differences disappear. A perfect match does not need it.');
   x.stage.querySelector('#sw').hidden=true;pa.innerHTML=`<button class="btn pri" id="pb1">Blend into the next panels (${money(cost)})</button><button class="btn" id="pb0">No blend</button>`;pa.scrollIntoView({block:'nearest',behavior:'smooth'});
   pa.querySelector('#pb1').addEventListener('click',()=>{blend=true;spend(x.car,cost,'Blend materials');startSpray()});
@@ -2766,9 +2779,12 @@ ${FI?`<mask id="${fmId}" maskUnits="userSpaceOnUse" x="0" y="0" width="300" heig
   cells.forEach((c,i)=>{if(!painted.has(i)&&Math.hypot(p.x-(c.x+c.w/2),p.y-(c.y+c.h/2))<Math.max(26,c.w*.8)){painted.add(i);rs[i].setAttribute('fill',sel.c)}});
   x.prog(painted.size/cells.length);
   if(painted.size>=cells.length*coverNeed()){ph='done';x.loop=null;loopOff();rp.setAttribute('fill',sel.c);if(blend){at(svg.querySelector('#bl'),{opacity:1});at(svg.querySelector('#tape'),{opacity:0})}
-   const m=Math.min(1,QT[sel.e][blend?1:0]+paintQ());if(sel.e===0){if(D)D.perfect++;S.stats.perfect++;chal('perfect')}
-   toast(sel.e===0?(blend?'Perfect match. The blend was not needed':'Dead-on match'):blend?'The blend hid the difference':sel.e>=2?'The new panel is plainly the wrong shade':'You can see a line where new meets old',m>=.9?'cash':'bad');
-   setTimeout(()=>{const bt=x.car.bet;if(bt&&bt.mul){const add=r5(x.car.est*bt.mul*(D.feat===bt.n?1.2:1));if(sel.e===0){x.car.est+=add;sfx('bet-won',.8);toast(`${bt.n} bet won: +${money(add)}`,'cash')}else if(sel.e>=2){x.car.est=Math.max(0,x.car.est-r5(add/2));sfx('bet-lost',.8);toast(`${bt.n} bet lost: -${money(r5(add/2))}`,'bad')}}paintChain(x,m*tq(x.el(),9))},700)}};
+   matchDone(tq(x.el(),9))}};
+ /* the color match, the bet and what comes after the spray. qs: how well it was sprayed */
+ const matchDone=(qs,rough)=>{
+   const m=Math.min(1,QT[sel.e][blend?1:0]+paintQ());if(sel.e===0&&!rough){if(D)D.perfect++;S.stats.perfect++;chal('perfect')}
+   toast(rough?'The coat came out uneven':sel.e===0?(blend?'Perfect match. The blend was not needed':'Dead-on match'):blend?'The blend hid the difference':sel.e>=2?'The new panel is plainly the wrong shade':'You can see a line where new meets old',m>=.9&&!rough?'cash':'bad');
+   setTimeout(()=>{const bt=x.car.bet;if(bt&&bt.mul){const add=r5(x.car.est*bt.mul*(D.feat===bt.n?1.2:1));if(sel.e===0){x.car.est+=add;sfx('bet-won',.8);toast(`${bt.n} bet won: +${money(add)}`,'cash')}else if(sel.e>=2){x.car.est=Math.max(0,x.car.est-r5(add/2));sfx('bet-lost',.8);toast(`${bt.n} bet lost: -${money(r5(add/2))}`,'bad')}}paintChain(x,m*qs)},700)};
  drag(svg,{down:p=>{if(ph==='tape')x.tape(p);if(ph==='spray')spray(p)},move:p=>{if(ph==='tape')x.tape(p);if(ph==='spray')spray(p)},up:()=>at(gun,{opacity:0})});
 }
 function holdGauge(x,inner,cx,cy,rad,speed,cb,xg=0){
@@ -2781,7 +2797,7 @@ function holdGauge(x,inner,cx,cy,rad,speed,cb,xg=0){
   up:()=>{if(!hold||over)return;hold=false;cancelAnimationFrame(raf);if(x.gl)loopOff();if(v<gc-gw-ext-.1)return x.tip('Not yet. Keep holding until the needle reaches the green.');const e=Math.abs(v-gc);fin(e<=gw?'p':e<=gw+ext?'g':'r')}});
  return svg;
 }
-const BETS=[{n:'Standard',mul:0,hard:1,lv:1,c:null},{n:'White',mul:.15,hard:.8,lv:3,c:'#f1efe6'},{n:'Black',mul:.25,hard:.7,lv:3,c:'#1c1d22'},{n:'Metallic',mul:.35,hard:.6,lv:3,c:'#8d99ae'},{n:'Red',mul:.45,hard:.52,lv:3,c:'#c1121f'},{n:'Pearl tri-coat',mul:.6,hard:.45,lv:11,c:'#e9e4f5',tri:1}];
+const BETS=[{n:'Standard',mul:0,hard:1,lv:1,c:null},{n:'White',mul:.15,hard:.8,lv:3,c:'#f1efe6'},{n:'Black',mul:.25,hard:.7,lv:3,c:'#1c1d22'},{n:'Metallic',mul:.35,hard:.6,lv:3,c:'#8d99ae'},{n:'Red',mul:.45,hard:.52,lv:3,c:'#c1121f'},{n:'Pearl fade',mul:.6,hard:.45,lv:11,c:'#e9e4f5',tri:1}];
 function colorBet(x){
  x.noLimit();x.tip('The color bet. A riskier color pays more if you nail the match, and costs you if you miss by a mile.');
  const ops=BETS.filter(b=>x.car.wantBet||lad(4,b.lv));
@@ -2789,38 +2805,9 @@ function colorBet(x){
  x.stage.querySelectorAll('button.opt').forEach(b=>b.addEventListener('click',()=>{const o=ops[+b.dataset.b];x.car.bet=o;if(o.c&&x.car.tg!=='Black car'&&!x.car.pair)x.car.color=o.c;if(o.tri){x.car.candy=1;x.car.layers=3}D.dirty=true;paintRun(x)}));
 }
 function paintChain(x,q){
- const c=x.car,st=[];
- if(c.flake)st.push(flakeMix);
- if(c.candy){const names=c.layers===3?['Base coat','Candy coat','Clear coat']:['Candy coat'];names.forEach(nm=>st.push((x2,q2,th)=>candyCoat(x2,q2,th,nm)))}
+ const st=[];
  if(lad(1,21)&&!xClear())st.push(cureLamp);
  const nx=q2=>{const f=st.shift();f?f(x,q2,nx):x.done(q2)};nx(q);
-}
-function candyCoat(x,q0,then,label){
- x.timeLimit(16);firstMove(x,'candy');
- let want=RI(3,5),tol=0,n=0,side=0,over=false;
- const go=()=>{x.loop='job-spray-loop';
-  x.tip(`${label}: lay exactly ${want} passes. Sweep all the way across the panel for each pass, then tap Done. Too few is pale. Too many runs.`);
-  const svg=stageSVG(x,PANEL+`<rect id="cc" x="62" y="78" width="176" height="76" rx="14" fill="#d6006f" opacity="0"/><text id="cn" x="150" y="52" text-anchor="middle" font-size="30" font-weight="900" fill="#fff" stroke="#15171b" stroke-width="5" paint-order="stroke">0 / ${want}</text><circle id="gn" r="18" fill="#ff5fa2" opacity="0"/>`,pgrad(x.car.color));
-  x.stage.insertAdjacentHTML('beforeend','<div class="pacts wtools"><button class="btn pri" id="cdone">Done</button></div>');
-  const cc=svg.querySelector('#cc'),cn=svg.querySelector('#cn'),gn=svg.querySelector('#gn');
-  const mv=p=>{if(over)return;at(gn,{cx:p.x,cy:p.y,opacity:.5});const sd=p.x<70?-1:p.x>230?1:0;if(sd&&sd!==side){if(side){n++;cn.textContent=`${n} / ${want}`;at(cc,{opacity:Math.min(.85,n/want*.6)});x.prog(Math.min(1,n/want))}side=sd}};
-  drag(svg,{down:mv,move:mv,up:()=>at(gn,{opacity:0})});
-  x.stage.querySelector('#cdone').addEventListener('click',()=>{if(over)return;if(n===0)return x.tip('Sweep across the panel first.');over=true;x.loop=null;const d=Math.abs(n-want),k=d<=tol?'p':d<=tol+1?'g':'r';stamp(svg,k,150,110);x.tip(n<want-tol?'A little pale.':n>want+tol?'It ran.':'Even and deep.');setTimeout(()=>then(q0*({p:1,g:.9,r:.7})[k]),600)})};
- if(lad(3,25)&&!x.gun){x.noLimit();x.tip('Pick your gun from the rack.');
-  x.stage.innerHTML='<div class="pick"><button class="opt" data-g="w"><b>Wide fan gun</b><small>One pass fewer. Must be exact.</small></button><button class="opt" data-g="d"><b>Detail gun</b><small>Two passes more. One off still counts as Perfect.</small></button></div>';
-  x.stage.querySelectorAll('button.opt').forEach(b=>b.addEventListener('click',()=>{x.gun=b.dataset.g;if(x.gun==='w')want=Math.max(2,want-1);else{want+=2;tol=1}x.timeLimit(18);go()}));return}
- if(x.gun==='w')want=Math.max(2,want-1);else if(x.gun==='d'){want+=2;tol=1}
- go();
-}
-function flakeMix(x,q0,then,redo){
- x.timeLimit(12);firstMove(x,'flake');x.tip('Flake and pearl. Tap to stop the shaker when the needle is in the green.');
- const gc=R(.3,.7),gw=.06+tl()*.015,ext=.08,MX=40,MW=220,zx=v=>MX+MW*clamp(v,0,1);let t0=performance.now(),raf=0,over=false;
- const svg=stageSVG(x,`${BAYBG(.45)}<ellipse cx="150" cy="200" rx="62" ry="8" fill="#060a1c" opacity=".55"/><g id="jar">${IMG('x-flakejar',94,32,112,166.4)}<g id="fsp">${Array.from({length:12},()=>`<path transform="translate(${R(108,192).toFixed(0)} ${R(106,184).toFixed(0)}) scale(${R(.6,1.2).toFixed(2)})" d="M0 -7L1.6 -1.6L7 0L1.6 1.6L0 7L-1.6 1.6L-7 0L-1.6 -1.6Z" fill="${pick(['#fff','#ffe08a','#9be7ff','#ff9de1'])}"/>`).join('')}</g></g><rect x="${MX}" y="8" width="${MW}" height="12" rx="6" fill="#0e1430" stroke="#15171b" stroke-width="2"/><rect x="${zx(gc-gw-ext)}" y="9" width="${zx(gc+gw+ext)-zx(gc-gw-ext)}" height="10" fill="#ffc21a"/><rect x="${zx(gc-gw)}" y="9" width="${zx(gc+gw)-zx(gc-gw)}" height="10" fill="#3ddc84"/><rect id="nd" x="${MX-2}" y="4" width="5" height="20" rx="2" fill="#fff" stroke="#15171b" stroke-width="1.5"/>`);
- const nd=svg.querySelector('#nd'),val=()=>{const t=(performance.now()-t0)/1000*.9%2;return t<1?t:2-t};
- const jar=svg.querySelector('#jar'),sps=[...svg.querySelectorAll('#fsp path')],loop=()=>{if(over)return at(jar,{transform:''});const T=performance.now()/1000;at(nd,{x:zx(val())-2});at(jar,{transform:`rotate(${(Math.sin(T*17)*5).toFixed(1)} 150 190) translate(0 ${(Math.abs(Math.sin(T*17))*-5).toFixed(1)})`});sps.forEach((e,i)=>e.setAttribute('opacity',(.5+.5*Math.sin(T*7+i*2)).toFixed(2)));raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop);x.cleanup(()=>cancelAnimationFrame(raf));
- drag(svg,{down:()=>{if(over)return;over=true;cancelAnimationFrame(raf);const e=Math.abs(val()-gc),k=e<=gw?'p':e<=gw+ext?'g':'r';stamp(svg,k,150,100);
-  if(k!=='p'&&lad(3,15)&&!redo){x.tip('The sparkle light shows the flake is off. One more try.');return setTimeout(()=>flakeMix(x,q0,then,1),700)}
-  setTimeout(()=>then(q0*({p:1,g:.92,r:.75})[k]),560)}});
 }
 function tracePath(x,pts,tipText,key,done){
  x.timeLimit(14);firstMove(x,key);x.tip(tipText);const got=new Set();let off=0,was=false,over=false;
@@ -2830,10 +2817,207 @@ function tracePath(x,pts,tipText,key,done){
   if(got.size>=pts.length){over=true;const k=off===0?'p':off===1?'g':'r';stamp(svg,k,150,60);done?done(k):gradeEnd(x,[k])}};
  drag(svg,{down:mv,move:mv});
 }
-G.stripe=x=>{x.loop='job-pinstripe';const ph=R(0,6.28),am=R(10,18),y=R(100,126);tracePath(x,Array.from({length:22},(_,i)=>[40+i*220/21,y+Math.sin(ph+i*.42)*am]),'Lay the pinstripe in one long steady line. Stay on it.','stripe')};
-G.airb=x=>{x.loop='job-spray-loop';const sh=pick(['flame','wave','palm']),N=24,cx=150,cy=116;
- const pts=Array.from({length:N},(_,i)=>{const t=i/(N-1);return sh==='wave'?[60+t*180,cy+Math.sin(t*9.4)*26*(1-t*.3)]:sh==='flame'?[70+t*160,cy+30-Math.abs(Math.sin(t*9.4))*(56-t*26)]:[cx+Math.cos(t*6.28-1.57)*(34+Math.abs(Math.sin(t*15.7))*22),cy+Math.sin(t*6.28-1.57)*(26+Math.abs(Math.sin(t*15.7))*16)]});
- tracePath(x,pts,`Airbrush: follow the ${sh} stencil with the brush. Stay on the line.`,'airb')};
+/* ===== Dec 27: the Ocean Drive jobs. Overlap spray, stencil airbrush, mirror pinstripe, flake scale. =====
+ All of them draw on one stage: a canvas for the picture and an svg on top for the tools and the finger. 300 x 220 units, K canvas dots per unit. */
+const K3=3,GW2=150,GH2=110,HEXC=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),MIXA=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),LUMC=h=>{const c=HEXC(h||'#7a1fd1');return c[0]*.3+c[1]*.59+c[2]*.11};
+const cvs=(w=300*K3,h=220*K3)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+const PIMG={},pimg=u=>PIMG[u]||(PIMG[u]=new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>{delete PIMG[u];no(u)};i.src=u}));
+const bayPic=()=>{const id=D&&D.L?SHOPS[D.L.si].id:'';return pimg('art/ui/bay'+(id&&id!=='rusty'?'-'+id:'')+'.webp').catch(()=>pimg('art/ui/bay.webp'))};
+/* the canvas sits under the svg. live() is false once the job is closed. */
+function duoStage(x,inner){x.stage.innerHTML='<div class="rps"><svg viewBox="0 0 300 220" class="mgsvg">'+inner+'</svg></div>';const box=x.stage.firstChild,sv=box.firstChild,cv=cvs();box.insertBefore(cv,sv);let on=true;x.cleanup(()=>{on=false});return{box,sv,cv,g:cv.getContext('2d'),live:()=>on&&sv.isConnected}}
+const hueOf=h=>{const [r,g,b]=HEXC(h).map(v=>v/255),M=Math.max(r,g,b),m=Math.min(r,g,b),d=M-m;return{s:M?d/M:0,l:M,h:d?((M===r?(g-b)/d+6:M===g?(b-r)/d+2:(r-g)/d+4)*60)%360:0}};
+const colName=h=>{const {s,l,h:q}=hueOf(h);return l<.27?'black':s<.16?(l>.8?'white':'silver'):q<14||q>=345?'red':q<38?'orange':q<66?'yellow':q<160?'green':q<192?'teal':q<250?'blue':q<292?'purple':'pink'};
+const FADE2=[['orange','#ff8a1c'],['pink','#ff2f93'],['purple','#8a3df0'],['blue','#2360e8'],['teal','#12c2b4'],['yellow','#ffc81f'],['red','#e8262f']];
+const fadeMate=h=>{const a=hueOf(h),o=FADE2.filter(f=>{const d=Math.abs(hueOf(f[1]).h-a.h),e=Math.min(d,360-d);return a.s<.16||a.l<.27?true:e>=28&&e<=115&&f[0]!==colName(h)});return pick(o.length?o:FADE2)};
+const PMASK={},panelMask=(n,m,B)=>{if(PMASK[n])return PMASK[n];const c=cvs(GW2,GH2),x=c.getContext('2d',{willReadFrequently:true});x.drawImage(m,B[0]/2,B[1]/2,B[2]/2,B[3]/2);const d=x.getImageData(0,0,GW2,GH2).data,o=new Uint8Array(GW2*GH2);for(let i=0;i<GW2*GH2;i++)o[i]=d[i*4+3]>128&&(n!=='door'||(i/GW2|0)*2>=38)?1:0;return PMASK[n]=o};
+const artMask=p=>{const c=cvs(GW2,GH2),x=c.getContext('2d',{willReadFrequently:true});x.scale(.5,.5);x.fill(p,'evenodd');const d=x.getImageData(0,0,GW2,GH2).data,m=new Uint8Array(GW2*GH2);for(let i=0;i<GW2*GH2;i++)m[i]=d[i*4+3]>128?1:0;return m};
+const coverPic=(b,im,w,h)=>{const s=Math.max(w/im.naturalWidth,h/im.naturalHeight),a=im.naturalWidth*s,c=im.naturalHeight*s;b.drawImage(im,(w-a)/2,(h-c)/2,a,c)};
+const circ=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z`,slit=(cy,r,y,h)=>{const w=Math.sqrt(r*r-Math.pow(Math.max(Math.abs(y-cy),Math.abs(y+h-cy)),2))-.5;return `M${150-w} ${y}h${2*w}v${h}h${-2*w}Z`};
+const ART=[
+ {n:'flames',car:'#2d3142',c:[['yellow','#ffd92e'],['orange','#ff8a1c'],['red','#e8262f']],d:'M33 58C70 54 100 64 132 58C162 52 192 46 220 55C196 60 178 68 166 79C194 74 228 77 262 92C228 90 200 95 180 104C208 105 236 114 256 131C224 122 194 121 168 126C190 134 206 147 214 164C186 149 152 145 122 150C92 155 62 163 33 160C44 126 44 92 33 58Z',ink:''},
+ {n:'wave',car:'#ffe2b0',c:[['aqua','#7df3e4'],['teal','#19b4cf'],['blue','#1f55c8']],d:'M36 168C40 112 82 56 150 55C196 55 226 82 224 112C222 134 202 144 186 136C174 129 177 113 190 111C180 92 150 92 138 115C129 135 146 152 186 154C216 155 242 150 264 142L264 168Z',ink:'M58 150C66 112 98 78 146 74M84 152C88 122 104 100 124 92'},
+ {n:'shark',car:'#19c1b6',c:[['navy','#26458f'],['blue','#4f8fe0'],['white','#eaf6ff']],d:'M36 118C66 92 108 82 144 82C150 64 162 52 180 46C175 62 177 77 184 87C206 93 222 103 234 113C243 101 252 91 263 84C257 102 257 126 264 145C252 139 242 131 234 124C214 137 192 143 170 145C164 158 150 168 132 172C137 160 138 152 136 145C100 145 62 137 36 118Z'+circ(74,109,4.5),ink:'M50 124C66 132 84 132 98 124M116 102C111 110 111 120 116 128M125 101C120 110 120 121 125 129M134 101C129 110 129 121 134 130'},
+ {n:'sunset',car:'#4a3391',c:[['yellow','#ffe14a'],['orange','#ff8a2b'],['pink','#ff3d94']],d:circ(150,110,60)+slit(110,60,120,4)+slit(110,60,132,5)+slit(110,60,145,6)+slit(110,60,158,5),
+  palm:'M176 170C181 146 180 122 170 100L175 98C187 122 189 146 186 170ZM172 100C158 84 142 84 130 96C146 92 158 95 172 100ZM172 99C164 78 150 70 136 72C152 78 162 86 172 99ZM172 99C174 78 188 66 204 68C190 74 180 84 172 99ZM172 99C186 84 204 84 216 98C200 93 186 94 172 99ZM172 100C184 98 198 104 204 120C194 110 184 104 172 100ZM172 100C160 100 148 108 144 122C152 110 162 104 172 100Z'}];
+let artN=Math.random()*4|0,pinN=Math.random()*3|0;
+/* The fan is strongest at its middle and fades to nothing at its edges. Two rows half a fan apart add up to one even coat.
+ L: cols [[name,hex]], H fan height, guide, tol, pass [perfect, good], candy, air (the stencil design), car (panel color under a stencil). then(k, seconds). */
+async function overSpray(x,L,then){
+ const {sv,cv,g,live}=duoStage(x,'<g id="gd"></g><g id="fan" opacity="0" pointer-events="none"></g><g id="ui"></g>'),bk=isBike(x.car),air=!!L.air,PN=bk?'tank':'door',[DX,DY,DW,DH]=bk?[8,44,286,154]:[26,-28,248,219.5],K=K3,GW=GW2,GH=GH2,OFF=30,PRIM=HEXC('#c3cad6'),hex=HEXC,mix=MIXA;
+ let door,dm,bay;try{[door,dm,bay]=await Promise.all([rimg(PN),rimg(PN+'-m'),bayPic(),pimg('art/repair/x-spraygun.webp?v=1227')])}catch(e){if(live())then('g',0);return}if(!live())return;
+ const AD=L.air||null,shape=AD&&new Path2D(AD.d),M=air?artMask(shape):panelMask(PN,dm,[DX,DY,DW,DH]),colors=L.cols,N=colors.length,RGB=colors.map(c=>hex(c[1])),dark=!air&&!L.candy&&LUMC(colors[0][1])<62,OV=L.candy||air?.3:.5;
+ let y0=220,y1=0;for(let i=0;i<GW*GH;i++)if(M[i]&&(air||i%GW===75)){const y=(i/GW|0)*2;y0=Math.min(y0,y);y1=Math.max(y1,y+2)}
+ const TOL=L.tol;const gd=sv.querySelector('#gd'),fan=sv.querySelector('#fan'),ui=sv.querySelector('#ui');
+ /* the shop, the door in its own color */
+ const bg=cvs();{const b=bg.getContext('2d');coverPic(b,bay,cv.width,cv.height);b.fillStyle='rgba(12,18,48,.4)';b.fillRect(0,0,cv.width,cv.height);b.drawImage(door,DX*K,DY*K,DW*K,DH*K);if(air){const t=cvs(),x=t.getContext('2d');x.drawImage(dm,DX*K,DY*K,DW*K,DH*K);x.globalCompositeOperation='source-in';x.fillStyle=L.car;x.fillRect(0,0,t.width,t.height);x.globalCompositeOperation='multiply';x.drawImage(door,DX*K,DY*K,DW*K,DH*K);x.globalCompositeOperation='destination-in';x.drawImage(dm,DX*K,DY*K,DW*K,DH*K);b.drawImage(t,0,0)}}
+ const sm=cvs(GW,GH),sx=sm.getContext('2d'),ID=sx.createImageData(GW,GH),lay=cvs(),lx=lay.getContext('2d');
+ const T=new Float32Array(GW*GH),W=RGB.map(()=>new Float32Array(GW*GH)),used=[];let ci=0,over=false,dirty=true,down=null,rowY=null,runs=[],ord=null,busy=false,peel=0,mode='spray',dir=0,ext=0,trail=[],col=0;
+ const H=L.H,ZN=(y1-y0)/N;
+ const paint=i=>{const t=T[i];let c=[0,0,0];if(t>0)for(let k=0;k<N;k++){const w=W[k][i]/t;c[0]+=RGB[k][0]*w;c[1]+=RGB[k][1]*w;c[2]+=RGB[k][2]*w}return t>1?mix(c,dark?[128,134,150]:c.map(v=>v*OV),clamp((t-1)/1.05,0,1)):c};
+ const draw=()=>{const d=ID.data;for(let i=0;i<GW*GH;i++){const t=T[i],c=t>0?paint(i):PRIM,j=i*4;if(air){d[j]=c[0];d[j+1]=c[1];d[j+2]=c[2];d[j+3]=255*Math.pow(Math.min(1,t),.8)}else{const z=mix(PRIM,c,Math.pow(Math.min(1,t),.85));d[j]=z[0];d[j+1]=z[1];d[j+2]=z[2];d[j+3]=255}}
+  sx.putImageData(ID,0,0);lx.globalCompositeOperation='source-over';lx.clearRect(0,0,lay.width,lay.height);lx.drawImage(sm,0,0,lay.width,lay.height);
+  if(!air){lx.fillStyle=L.candy?'rgba(60,0,30,.5)':dark?'rgba(220,226,240,.6)':'rgba(20,24,50,.38)';for(const r of runs){lx.beginPath();lx.roundRect(r.x*K-3,r.y*K,6,r.l*K,3);lx.arc(r.x*K,(r.y+r.l)*K,5,0,7);lx.fill()}
+   lx.globalCompositeOperation='multiply';lx.drawImage(door,DX*K,DY*K,DW*K,DH*K);lx.globalCompositeOperation='destination-in';lx.drawImage(dm,DX*K,DY*K,DW*K,DH*K);g.drawImage(bg,0,0);g.drawImage(lay,0,0);return}
+  g.drawImage(bg,0,0);g.save();g.scale(K,K);g.save();g.clip(shape,'evenodd');g.drawImage(lay,0,0,300,220);g.globalCompositeOperation='multiply';g.globalAlpha=.6;g.drawImage(door,DX,DY,DW,DH);g.restore();
+  if(peel>0){g.lineJoin='round';g.strokeStyle='#14204c';g.lineWidth=2.6;g.stroke(shape);if(AD.ink){g.lineCap='round';g.lineWidth=2.2;g.stroke(new Path2D(AD.ink))}if(AD.palm){g.fillStyle='#14204c';g.fill(new Path2D(AD.palm))}}
+  if(peel<1){/* the stencil sheet, peeled from the bottom right corner */const S=[22,37,258,144],q=peel*(S[2]+S[3])*1.03,e=S[0]+S[2]+S[1]+S[3]-q;g.save();g.beginPath();g.moveTo(-300,-300);g.lineTo(e+300,-300);g.lineTo(e-600,600);g.lineTo(-300,600);g.closePath();g.clip();const sh=new Path2D();sh.roundRect(...S,5);sh.addPath(shape);
+    g.shadowColor='rgba(8,12,36,.55)';g.shadowBlur=8;g.shadowOffsetY=3;g.fillStyle='#bfe3f7';g.fill(sh,'evenodd');g.shadowColor='transparent';g.save();g.clip(sh,'evenodd');g.strokeStyle='#a5d2ec';g.lineWidth=.7;for(let x=S[0]+12;x<S[0]+S[2];x+=12){g.beginPath();g.moveTo(x,S[1]);g.lineTo(x,S[1]+S[3]);g.stroke()}for(let y=S[1]+12;y<S[1]+S[3];y+=12){g.beginPath();g.moveTo(S[0],y);g.lineTo(S[0]+S[2],y);g.stroke()}g.globalAlpha=.85;g.drawImage(lay,0,0,300,220);g.restore();g.strokeStyle='rgba(20,32,76,.55)';g.lineWidth=1.3;g.stroke(sh);
+    g.fillStyle='rgba(255,226,120,.95)';for(const [x,y,r] of [[S[0]+4,S[1]+4,-.75],[S[0]+S[2]-4,S[1]+4,.75],[S[0]+4,S[1]+S[3]-4,.75],[S[0]+S[2]-4,S[1]+S[3]-4,-.75]]){g.save();g.translate(x,y);g.rotate(r);g.fillRect(-13,-4.5,26,9);g.restore()}g.restore();
+    if(q>0){/* the curl: the back of the sheet folded over the peel line */const w=Math.min(26,q*.4),c=new Path2D();c.rect(S[0]-4,S[1]-4,S[2]+8,S[3]+8);g.save();g.clip(c);const a=g.createLinearGradient(e/2-w/2,e/2-w/2,e/2+w/3,e/2+w/3);a.addColorStop(0,'rgba(20,32,76,0)');a.addColorStop(.18,'#8fb9d2');a.addColorStop(.6,'#fff');a.addColorStop(1,'#cfe6f3');g.fillStyle=a;g.beginPath();g.moveTo(e+300-w,-300);g.lineTo(e+300+w*.66,-300);g.lineTo(e-600+w*.66,600);g.lineTo(e-600-w,600);g.closePath();g.fill();g.restore()}}
+  g.restore()};
+ const loop=()=>{if(!live())return;if(dirty){dirty=false;draw()}requestAnimationFrame(loop)};loop();
+ const fanArt=()=>{const h=H/2,c=colors[col][1];fan.innerHTML=`<defs><radialGradient id="fg"><stop offset="0" stop-color="${c}" stop-opacity=".9"/><stop offset="1" stop-color="${c}" stop-opacity=".12"/></radialGradient></defs><ellipse rx="9" ry="${h}" fill="url(#fg)" stroke="#fff" stroke-width="1.6"/><path d="M-15 0H15" stroke="#fff" stroke-width="2.4"/><path d="M-6 ${-h}H6M-6 ${h}H6" stroke="#fff" stroke-width="2"/><image href="art/repair/x-spraygun.webp?v=1227" x="-46" y="-19" width="40" height="67.6"/>`};
+ const line=y=>`<path d="M8 ${y}H292" stroke="#14204c" stroke-opacity=".55" stroke-width="4" stroke-dasharray="9 7"/><path d="M8 ${y}H292" stroke="#fff" stroke-width="2" stroke-dasharray="9 7"/><path d="M4 ${y-7}l9 7l-9 7zM296 ${y-7}l-9 7l9 7z" fill="${colors[col][1]}" stroke="#14204c" stroke-width="1.5"/>`;
+ const guide=()=>{gd.innerHTML='';if(over||busy||mode!=='spray')return;const y=rowY===null?y0+(air?6:0):rowY+H/2;if(y>y1+H*.32)return;if(L.guide||rowY===null||ci>0&&!trailed)gd.innerHTML=line(y)};let trailed=false;
+ const nm=k=>colors[k][0],Nm=k=>nm(k)[0].toUpperCase()+nm(k).slice(1);
+ const say1=()=>x.tip(N===1?(air?`Airbrush: ${AD.n}. Spray right over the stencil, side to side.`:L.guide?'Sweep side to side. Put the middle of the fan on the dashed line.':'Start on the top edge. Then line up the middle of the fan with the bottom of your last row.'):N===2?(ci?`Now ${nm(1)}. Same overlap, so the two colors melt together.`:`${Nm(0)} from the top, down to the middle.`):`${Nm(col)} on the ${['top','middle','bottom'][ci]}. Keep going down.`);
+ const lay1=(a,b)=>{/* paint by distance travelled across, so speed doesn't matter and moving down is free */
+  const dx=b.x-a.x,ad=Math.abs(dx);if(ad<.01)return;const h=H/2,x0=Math.min(a.x,b.x),x1=Math.max(a.x,b.x),w1=W[col];
+  for(let c=Math.max(0,Math.floor(x0/2));c<=Math.min(GW-1,Math.floor(x1/2));c++){const l=Math.max(x0,c*2),r=Math.min(x1,c*2+2),w=(r-l)/2;if(w<=0)continue;const y=a.y+(b.y-a.y)*(((l+r)/2-a.x)/dx),r0=Math.max(0,Math.ceil((y-h)/2)),r1=Math.min(GH-1,Math.floor((y+h)/2));
+   for(let q=r0;q<=r1;q++){const u=Math.abs(q*2+1-y)/h;if(u<1){const v=w*(.5+.5*Math.cos(Math.PI*u));w1[q*GW+c]+=v;T[q*GW+c]+=v}}}
+  dirty=true;if(ad>1)trail.push([(a.y+b.y)/2,ad])};
+ const cover=()=>{let n=0,m=0;for(let i=0;i<GW*GH;i++)if(M[i]){n++;if(T[i]>.45)m++}return m/n};
+ const halt=()=>{down=null;loopOff();at(fan,{opacity:0});trail=[]};
+ /* a finished row: in a fade, the next color comes in once this one has reached its part of the panel */
+ const endRow=()=>{const w=trail.reduce((s,t)=>s+t[1],0);if(w>(air?80:110)){rowY=trail.reduce((s,t)=>s+t[0]*t[1],0)/w;trailed=true;if(ci<N-1){const lim=y0+ZN*(ci+1)-H*.3;if(rowY>=lim){trail=[];next();return true}}}trail=[];return false};
+ const next=()=>{halt();ci++;trailed=false;if(N===3)return pots();col=ci;fanArt();say1();guide();sfx('coin-single',.6)};
+ function pots(){busy=true;gd.innerHTML='';x.tip(`Look at the customer's picture. Which color goes on the ${['top','middle','bottom'][ci]}?`);const o=ord=shuffle([0,1,2]);
+  ui.innerHTML=`<rect width="300" height="220" fill="#0c1230" opacity=".45"/>`+o.map((k,i)=>`<g data-p="${k}" transform="translate(${70+i*80} 128)"><rect x="-30" y="-34" width="60" height="76" rx="10" fill="#fffdf4" stroke="#14204c" stroke-width="3"/><rect x="-20" y="-24" width="40" height="42" rx="6" fill="${colors[k][1]}" stroke="#14204c" stroke-width="3"/><text x="0" y="36" font-size="13" fill="#14204c" font-weight="900" text-anchor="middle">${nm(k)}</text></g>`).join('')+card(true)}
+ const card=big=>{const s=big?.36:.22,x=big?96:228,y=big?12:4;const id2='cg'+(big?1:2);return `<g pointer-events="none"><rect x="${x}" y="${y}" width="${300*s}" height="${big?72:40}" rx="6" fill="${L.car}" stroke="#fffdf4" stroke-width="3"/><defs><linearGradient id="${id2}" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${y0}" y2="${y1}">${colors.map((c,i)=>`<stop offset="${(i+.5)/N}" stop-color="${c[1]}"/>`).join('')}</linearGradient></defs><g transform="translate(${x} ${y-(big?3:4)}) scale(${s})"><path d="${AD.d}" fill="url(#${id2})" fill-rule="evenodd" stroke="#14204c" stroke-width="4"/>${AD.palm?`<path d="${AD.palm}" fill="#14204c"/>`:''}</g></g>`};
+ const pos=p=>({x:p.x,y:clamp(p.y-OFF,8,214)});
+ const turn=p=>{const d=Math.sign(p.x-down.x);if(d&&dir&&d!==dir&&Math.abs(p.x-ext)>5){dir=d;ext=p.x;if(endRow())return true;guide()}else if(d){if(!dir||(p.x-ext)*dir>0)ext=p.x;dir=dir||d}return false};
+ drag(sv,{down:p=>{if(over)return;if(busy&&ord){const h=[0,1,2].find(i=>Math.abs(p.x-70-i*80)<36&&Math.abs(p.y-132)<46);if(h==null)return;col=ord[h];ord=null;used[ci]=col;busy=false;ui.innerHTML=card(false);sfx('ui-tap',.7);fanArt();say1();guide();return}if(busy)return;
+   if(mode==='peel'){down=p;return}down=pos(p);dir=0;ext=down.x;at(fan,{opacity:1,transform:`translate(${down.x} ${down.y})`});sfx('job-gun-click',.6);loopOn('job-spray-loop',.7);hap(HP.tick)},
+  move:p=>{if(!down||over||busy)return;if(mode==='peel'){const m=((down.x-p.x)+(down.y-p.y))/230;down=p;if(m>0){peel=Math.min(1,peel+m*1.25);dirty=true;if(Math.random()<.2)sfxR('job-tape',.25,1.3);if(peel>=.8)peelEnd()}return}
+   const q=pos(p);lay1(down,q);if(turn(q))return;down=q;at(fan,{transform:`translate(${q.x} ${q.y})`});drip()},
+  up:()=>{loopOff();if(!down)return;down=null;at(fan,{opacity:0});if(over||busy||mode!=='spray')return;if(endRow())return;guide();const c=cover();x.prog(c);if(ci===N-1&&c>.94)finish();else if(ci===N-1&&rowY+H/2>y1+H*.32){/* point at the barest strip */let best=0,by=0;for(let q=0;q<GH;q++){let b=0;for(let i=q*GW;i<q*GW+GW;i++)if(M[i]&&T[i]<=.45)b++;if(b>best){best=b;by=q*2+1}}gd.innerHTML=line(by);x.tip(air?'Part of the picture is still bare. Spray the dashed line.':`There is still bare ${PN}. Spray the dashed line.`)}}});
+ const drip=()=>{if(air||runs.length>9)return;for(let t=0;t<6;t++){const i=(R(y0/2,y1/2)|0)*GW+(R(14,136)|0);if(M[i]&&T[i]>2.05&&!runs.some(r=>Math.abs(r.x-(i%GW)*2)<12)){runs.push({x:(i%GW)*2,y:(i/GW|0)*2,l:R(9,20)});dirty=true}}};
+ const grade=()=>{let n=0,ok=0,li=0,da=0;const row=new Float32Array(GH),rn=new Float32Array(GH);for(let i=0;i<GW*GH;i++)if(M[i]){const c=T[i];n++;row[i/GW|0]+=c;rn[i/GW|0]++;if(c<1-TOL)li++;else if(c>1+TOL)da++;else ok++}let ly=0,dy=0,lv=1,dv=1;for(let q=0;q<GH;q++)if(rn[q]>12){const a=row[q]/rn[q];if(a<lv){lv=a;ly=q*2}if(a>dv){dv=a;dy=q*2}}return{e:ok/n,li:li/n,da:da/n,ly,dy}};
+ let G=null;
+ function finish(){gd.innerHTML='';loopOff();G=grade();if(air){mode='peel';x.noLimit();ui.innerHTML=`<g pointer-events="none"><path d="M262 172L206 132" stroke="#14204c" stroke-width="12" stroke-linecap="round"/><path d="M262 172L206 132" stroke="#ffc93c" stroke-width="7" stroke-linecap="round"/><path d="M196 125l19 1l-10 14z" fill="#ffc93c" stroke="#14204c" stroke-width="2.5" stroke-linejoin="round"/></g>`;x.tip('Now the best part. Swipe up from the corner to peel the stencil.');sfx('coin-single',.7);return}end()}
+ function peelEnd(){mode='done';down=null;ui.innerHTML='';over=true;const z=performance.now(),p0=peel;const go2=()=>{if(!live())return;peel=Math.min(1,p0+(performance.now()-z)/260);dirty=true;if(peel<1)requestAnimationFrame(go2);else end()};go2();sfx('job-tape',.8);hap(HP.pop)}
+ function end(){over=true;busy=true;const r=G,bad=used.filter((k,i)=>k!==i).length,e=Math.max(0,r.e-bad*.2),k=e>=L.pass[0]?'p':e>=L.pass[1]?'g':'r',w=L.candy?['too light','too dark']:['too thin','too thick'];stamp(sv,k,150,air?204:112);x.prog(1);
+  if(!air){if(r.li>.06&&!(r.da>r.li*2))sayFx(sv,w[0],'#fff',150,clamp(r.ly+6,y0+14,y1-6),17);if(r.da>.06&&!(r.li>r.da*2))sayFx(sv,w[1],'#ffd0e6',150,clamp(r.dy+6,y0+14,y1-6),17)}
+  if(k==='p'||air)for(let i=0;i<3;i++)setTimeout(()=>live()&&chipsFx(sv,R(80,220),R(70,150),12,['#fff','#ffe27a',colors[0][1]],30,2),i*140);
+  if(k!=='p')x.tip(bad?(bad===1?'One color was in the wrong spot.':'Two colors were in the wrong spot.'):r.li>r.da?'The light parts needed more overlap.':'The dark parts had too much overlap.');
+  setTimeout(()=>{if(live())then(k,x.el()-t1)},calmFx?500:air?1250:1050)}
+ const t1=x.el();if(N===3){ci=0;pots()}else{fanArt();say1();guide()}
+ if(DEV)window.JT={grade,cover,H,N,y0,y1,ci:()=>ci,mode:()=>mode,order:()=>ord}}
+const PIN=[
+ {n:'the scroll',l:[[[0,166],[16,150],[36,130],[44,106],[34,86],[17,87],[14,101],[25,107]],[[0,146],[9,126],[13,104],[7,80],[0,54]],[[8,168],[40,164],[72,148],[92,122],[88,104],[74,106],[76,119]],[[0,166],[14,178],[32,177],[38,166],[28,160]],[[46,170],[74,162],[98,142],[110,114]]]},
+ {n:'the crown',l:[[[0,160],[24,156],[44,140],[52,114],[46,92],[32,90],[28,103],[38,110]],[[0,142],[12,122],[20,96],[12,76],[0,60]],[[12,166],[46,166],[78,150],[86,122],[72,100],[64,110],[72,122]],[[0,172],[18,182],[42,178],[60,168]],[[86,152],[104,132],[108,108],[98,92]]]},
+ {n:'the wings',l:[[[0,138],[20,116],[48,98],[80,92],[98,104],[92,118],[80,114]],[[0,150],[26,136],[56,126],[82,130],[84,144],[72,145]],[[0,122],[8,102],[8,80],[0,60]],[[0,160],[20,156],[44,152],[58,160],[50,170],[42,164]],[[0,150],[6,166],[4,178],[0,186]]]}];
+const smooth=P=>{const o=[];for(let i=0;i<P.length-1;i++){const a=P[Math.max(0,i-1)],b=P[i],c=P[i+1],d=P[Math.min(P.length-1,i+2)];for(let s=0;s<14;s++){const t=s/14,t2=t*t,t3=t2*t;o.push([0,1].map(k=>.5*(2*b[k]+(c[k]-a[k])*t+(2*a[k]-5*b[k]+4*c[k]-d[k])*t2+(3*b[k]-a[k]-3*c[k]+d[k])*t3)))}}o.push(P[P.length-1]);/* even steps */const e=[o[0]];let acc=0;for(let i=1;i<o.length;i++){let [x,y]=e[e.length-1],d=Math.hypot(o[i][0]-x,o[i][1]-y);while(d>=1.6){x+=(o[i][0]-x)*1.6/d;y+=(o[i][1]-y)*1.6/d;e.push([x,y]);d=Math.hypot(o[i][0]-x,o[i][1]-y)}}e.push(o[o.length-1]);return e};
+/* Mirror pinstripe: one side is steered, the other side follows. The tool moves with the finger from anywhere on the screen. */
+async function pinStripe(x,L,then){
+ const {sv,cv,g,live}=duoStage(x,'<g id="gd"></g><g id="tl" pointer-events="none"></g>'),K=K3,A=PIN[pinN++%PIN.length],HK=({classic:'classic',super:'super'})[frontKey(x.car)]||'sedan',HB={classic:[600,1.4723,.4967,78],sedan:[867,1.3546,.5,181],super:[600,1.695,.5,78]}[HK],hood=x.car.color||'#7a1fd1';let bay,car;
+ try{[bay,car]=await Promise.all([bayPic(),rtint('full-'+HK,hood).then(pimg)])}catch(e){if(live())then('g',0);return}if(!live())return;
+ const gd=sv.querySelector('#gd'),tl=sv.querySelector('#tl');
+ const w=HB[0],ht=w/HB[1],X=150-w*HB[2],Y=-HB[3],bs=cvs(),bg=bs.getContext('2d');bg.imageSmoothingQuality='high';coverPic(bg,bay,cv.width,cv.height);bg.drawImage(car,X*K,Y*K,w*K,ht*K);
+ const ys=A.l.flat().map(q=>q[1]),ya=Math.min(...ys),yb=Math.max(...ys),LN=A.l.slice(0,L.k).map(P=>smooth(P.map(([a,b])=>[a*1.04,44+(b-ya)/(yb-ya)*104]))),pale=LUMC(hood)>150,C1=pale?'#d81e6b':'#fff3d6',COL=[C1,L.two?(pale?'#2b49c9':'#ffc93c'):C1],INK='rgba(10,8,30,.45)';let li=0,ix=0,pos=null,last=null,prev=null,err=[],over=false,side=1,phase='draw',dots=0,off=false;
+ const px=(s,x)=>150+s*x,co=()=>COL[li%2];
+ const CH=(s,a,b,c=['#fff','#ffe27a'],n=9)=>chipsFx(s,a,b,n,c,28,2);
+ /* every line is kept as points and drawn as one smooth ribbon, thin at the ends */
+ const SK=[],pearls=[];let dirty=true;const ribbon=k=>{let Q=k.p;for(let n=0;n<3;n++)Q=Q.map((q,i)=>i&&i<Q.length-1?[(Q[i-1][0]+q[0]*2+Q[i+1][0])/4,(Q[i-1][1]+q[1]*2+Q[i+1][1])/4,q[2]]:q);const l=[],r=[];Q.forEach((q,i)=>{const a=Q[Math.max(0,i-1)],b=Q[Math.min(Q.length-1,i+1)],d=Math.hypot(b[0]-a[0],b[1]-a[1])||1,nx=-(b[1]-a[1])/d*q[2]/2,ny=(b[0]-a[0])/d*q[2]/2;l.push([q[0]+nx,q[1]+ny]);r.unshift([q[0]-nx,q[1]-ny])});return l.concat(r)};
+ const paintAll=()=>{g.drawImage(bs,0,0);for(const pass of [0,1])for(const k of SK){if(k.p.length<2)continue;const R0=ribbon(k);for(const s of [1,-1]){g.fillStyle=pass?k.c:INK;g.beginPath();R0.forEach(([x,y],i)=>g[i?'lineTo':'moveTo'](px(s,x)*K,y*K+(pass?0:4)));g.closePath();g.fill()}}
+  for(const q of pearls)for(const s of q[0]?[1,-1]:[1]){const x=(150+s*q[0])*K,y=q[1]*K,c=(X,Y,R1,f)=>{g.fillStyle=f;g.beginPath();g.arc(X,Y,R1,0,7);g.fill()};c(x,y+3.5,9,INK);c(x,y,9,L.two?'#ff7ab8':pale?'#2b49c9':'#ffc93c');c(x-3,y-3,2.6,'rgba(255,255,255,.85)')}};
+ const lp=()=>{if(!live())return;if(dirty){dirty=false;paintAll()}requestAnimationFrame(lp)};lp();
+ const seg=(a,b,wd,c)=>{if(!prev)SK.push({c,p:[[a[0],a[1],.8]]});SK[SK.length-1].p.push([b[0],b[1],wd]);dirty=true};
+ const wide=t=>1.1+2.5*Math.pow(Math.sin(Math.PI*clamp(t*.94+.04,0,1)),.75);
+ /* the striping tool: a chrome wheel head on a clear barrel of paint. The wheel's edge sits on the line. */
+ const WH=c=>`<g transform="rotate(-38)" stroke-linejoin="round" stroke-linecap="round"><g stroke="#14204c" stroke-width="2">
+  <path d="M-4.6 -1V11L-7 16V21H7V16L4.6 11V-1" fill="#c3cddd"/><path d="M-4.6 1V11L-7 16V21H-3V15L-1.6 11V1Z" fill="#fff" stroke="none"/>
+  <rect x="-9" y="20" width="18" height="6" rx="2" fill="#ffc93c"/><path d="M-5 21v4M-1.700 21v4M1.700 21v4M5 21v4" stroke="#b57b00" stroke-width="1.1"/>
+  <rect x="-7.500" y="26" width="15" height="27" fill="#e6f6ff"/><rect x="-6.500" y="31" width="13" height="21.500" fill="${c}" stroke="none"/><path d="M-6.500 31q3.250 -2.200 6.500 0t6.500 0v3h-13z" fill="${c}" stroke="none"/><path d="M4.300 28V51" stroke="#14204c" stroke-opacity=".18" stroke-width="3.400"/><path d="M-4.300 29V48" stroke="#fff" stroke-width="2.400"/>
+  <rect x="-9" y="52" width="18" height="5" rx="2" fill="#dfe6f1"/><path d="M-7.500 57H7.500L6.500 80Q6 84 0 84T-6.500 80Z" fill="#ef2f7d"/><path d="M-5 59L-4.200 79" stroke="#ff9cc6" stroke-width="2.200"/><path d="M-6 64H6.800M-5.800 69H6.600M-5.600 74H6.300" stroke="#a80f50" stroke-width="1.300"/></g>
+  <circle r="6.400" fill="#eef2f8" stroke="#14204c" stroke-width="2"/><circle r="4.700" fill="${c}"/><g class="sp" stroke="#14204c" stroke-width="1.100"><path d="M-4.200 0H4.200M0 -4.200V4.200"/></g><circle r="1.900" fill="#cfd6e4" stroke="#14204c" stroke-width="1.200"/></g>`;
+ const guide=()=>{const P=LN[li],d=s=>'M'+P.map(p=>`${px(s,p[0]).toFixed(1)} ${p[1].toFixed(1)}`).join('L');const a=P[0],b=P[7],e=P[P.length-1];
+  gd.innerHTML=`<path d="${d(1)}" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="${d(1)}" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="1 6" stroke-linecap="round"/><path d="${d(-1)}" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.3" stroke-dasharray="1 7" stroke-linecap="round"/><circle cx="${px(1,e[0])}" cy="${e[1]}" r="4" fill="none" stroke="#ffc93c" stroke-width="2"/>`;
+  tl.innerHTML=`<g id="t2" opacity=".75">${WH(co())}</g><g id="t1">${WH(co())}</g>`;pos=[...a];put()};
+ let sp=0;const put=()=>{tl.querySelectorAll('.sp').forEach(e=>at(e,{transform:`rotate(${sp})`}));at(tl.querySelector('#t1'),{transform:`translate(${px(1,pos[0])} ${pos[1]})`});at(tl.querySelector('#t2'),{transform:`translate(${px(-1,pos[0])} ${pos[1]}) scale(-1 1)`})};
+ const say1=()=>x.tip(li?`Line ${li+1} of ${LN.length}. Slow and smooth.`:`Pinstripe: ${A.n}. Drag from anywhere to roll the striping wheel along the dots. The other side copies you.`);
+ drag(sv,{down:p=>{if(over)return;if(phase==='dots')return dot(p);last=p;loopOn('job-pinstripe',.5)},
+  move:p=>{if(over||phase!=='draw'||!last)return;const dx=p.x-last.x,dy=p.y-last.y;last=p;const n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/1.5));for(let i=0;i<n;i++)if(step(dx/n,dy/n))return},
+  up:()=>{last=null;loopOff()}});
+ function step(dx,dy){const P=LN[li];sp+=Math.hypot(dx,dy)*9;pos[0]=clamp(pos[0]+dx,-20,146);pos[1]=clamp(pos[1]+dy,4,216);let b=-1,bd=15;for(let j=ix;j<Math.min(P.length,ix+9);j++){const d=Math.hypot(P[j][0]-pos[0],P[j][1]-pos[1]);if(d<bd-.001){bd=d;b=j}}put();
+  if(b<0){if(!off){off=true;x.tip('Off the line. Steer back to where the paint stopped.')}return false}if(off){off=false;say1()}
+  if(b>ix){err.push(bd);const t=b/(P.length-1),a=P[b],q=[pos[0]+(a[0]-pos[0])*L.as,pos[1]+(a[1]-pos[1])*L.as];if(q[0]<0)q[0]=0;seg(prev||P[0],q,wide(t),co());prev=q;ix=b}
+  if(ix>=P.length-5){ix=0;prev=null;last=null;loopOff();const e=P[P.length-1];CH(sv,px(1,e[0]),e[1]);CH(sv,px(-1,e[0]),e[1]);sfxR('pip-fill',.6,.9+li*.08);li++;hap(HP.tap);x.prog(li/LN.length*(L.dots?.85:1));if(li<LN.length){guide();say1()}else{gd.innerHTML='';tl.innerHTML='';if(L.dots){phase='dots';x.tip(`Your turn. Tap to add ${L.dots} pairs of dots, anywhere on the hood.`)}else fin()}return true}return false}
+ function dot(p){const a=Math.abs(p.x-150)<3?0:p.x-150,y=clamp(p.y,42,154);pearls.push([a,y]);dirty=true;for(const s of a?[1,-1]:[1])CH(sv,150+s*a,y,['#fff','#ffc93c'],5);sfxR('job-bolt',.5,1.3+dots*.1);if(++dots>=L.dots)fin()}
+ const t1=x.el();
+ function fin(){over=true;loopOff();x.noLimit();x.prog(1);const m=err.reduce((s,v)=>s+v,0)/err.length,k=m<=4.2?'p':m<=7.5?'g':'r';stamp(sv,k,150,196);if(k!=='p')x.tip(k==='g'?'Nice hand. A little slower and it is perfect.':'It wandered. Go slower around the curls.');
+  /* a glint runs along every line */const gl=LN.map(P=>[1,-1].map(s=>`<path d="M${P.map(p=>`${px(s,p[0]).toFixed(1)} ${p[1].toFixed(1)}`).join('L')}" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-opacity=".9" pathLength="100" stroke-dasharray="9 200" stroke-dashoffset="10"/>`).join('')).join('');gd.innerHTML=gl;if(!calmFx)gd.querySelectorAll('path').forEach(e=>e.animate([{strokeDashoffset:10},{strokeDashoffset:-101}],{duration:1100,easing:'ease-in-out',fill:'forwards'}));else gd.innerHTML='';
+  setTimeout(()=>{if(live())then(k,x.el()-t1)},calmFx?500:1350)}
+ guide();say1();if(DEV)window.JT={LN,li:()=>li,ix:()=>ix,phase:()=>phase}}
+const FK=[['Gold','#ffc928'],['Silver','#e4ecf8'],['Blue','#3f8bff'],['Pink','#ff5fb8'],['Teal','#19d3c5']];
+let hiss=null;const pourSnd=v=>{if(!AC||(!hiss&&!v))return;if(!hiss){const b=AC.createBuffer(1,AC.sampleRate,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(Math.random()<.25?1:.25);const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=b;s.loop=true;f.type='highpass';f.frequency.value=5200;g.gain.value=0;s.connect(f).connect(g).connect(AC.destination);s.start();hiss=g}hiss.gain.setTargetAtTime(S&&!S.mute?v*sfxV():0,AC.currentTime,.03)};
+const beep=(f,t=0,l=.07)=>{if(!AC||!S||S.mute||!sfxV())return;const o=AC.createOscillator(),g=AC.createGain(),a=AC.currentTime+t;o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.07*sfxV(),a);g.gain.setTargetAtTime(0,a+l,.01);o.connect(g).connect(AC.destination);o.start(a);o.stop(a+l+.1)};
+/* Flake, weighed to a tenth of a gram. Press and hold to pour: it starts slow and speeds up the longer it is held.
+ What is already falling still lands, so let go early and finish with short holds. */
+async function flakeScale(x,L,then){
+ const {box,sv,cv,g,live}=duoStage(x,'');let jar,bay;try{[jar,bay]=await Promise.all([pimg('art/repair/x-flakejar-open.webp?v=1227'),bayPic()])}catch(e){if(live())then('g',0);return}if(!live())return;
+ const redo=new Set(),pic=(h,a,b,w,q)=>`<image href="${h}" x="${a}" y="${b}" width="${w}" height="${q}" preserveAspectRatio="none"/>`;
+ const need=shuffle(FK.filter(f=>colName(f[1])!==colName(L.paint))).slice(0,L.k).map((f,i)=>({n:f[0],c:f[1],t:Math.round(R(...[[6,11],[3.5,7],[1.5,3.5]][i])*10)/10,w:0})),PAINT=L.paint;
+ const jarOf=c=>{const k=cvs(jar.naturalWidth,jar.naturalHeight),x=k.getContext('2d');x.drawImage(jar,0,0);x.globalCompositeOperation='color';x.globalAlpha=.72;x.fillStyle=c;x.fillRect(0,0,k.width,k.height);x.globalAlpha=1;x.globalCompositeOperation='destination-in';x.drawImage(jar,0,0);return k.toDataURL()};
+ const dia=(x,y,r,c,o='')=>`<path d="M${x} ${y-r}l${r*.7} ${r}l${-r*.7} ${r}l${-r*.7} ${-r}z" fill="${c}" ${o}/>`;
+ const PX=163,PY=70;sv.innerHTML=`${pic(bay.src,-7,0,314,220).replace('"none"','"xMidYMid slice"')}<rect width="300" height="220" fill="#0c1230" opacity=".5"/><rect width="300" height="220" fill="#0c1230" opacity=".12"/>
+  <g id="card"></g>
+  <ellipse cx="143" cy="211" rx="92" ry="6" fill="#0a0f28" opacity=".5"/><path d="M70 172H216L226 206Q227 211 221 211H65Q59 211 60 206Z" fill="#e9eef7" stroke="#14204c" stroke-width="3" stroke-linejoin="round"/><path d="M66 192L61 206Q60 210 65 210H221Q226 210 225 206L220 192Z" fill="#b9c4d8"/>
+  <rect x="84" y="166" width="118" height="8" rx="4" fill="#cfd8e8" stroke="#14204c" stroke-width="2.6"/><rect x="88" y="177" width="110" height="29" rx="5" fill="#14204c"/><rect x="91" y="180" width="104" height="23" rx="3" id="lcd" fill="#bfe8c4"/><text id="num" x="140" y="200" font-size="22" fill="#14321c" text-anchor="middle" style="font-family:'Courier New',monospace;font-weight:700">0.0</text><text x="182" y="199" font-size="14" fill="#14321c" text-anchor="middle" style="font-family:'Courier New',monospace;font-weight:700">g</text>
+  <circle cx="209" cy="191" r="6" fill="#ff4b5c" stroke="#14204c" stroke-width="2"/>
+  <defs><clipPath id="cc"><path d="M112 110H174L169 162Q168 165 164 165H122Q118 165 117 162Z"/></clipPath></defs>
+  <g id="cup"><path d="M112 110H174L169 162Q168 165 164 165H122Q118 165 117 162Z" fill="#dff3ff" fill-opacity=".28"/><g clip-path="url(#cc)"><rect x="100" y="140" width="90" height="30" fill="${PAINT}"/><ellipse cx="143" cy="140" rx="30" ry="4" fill="${PAINT}" stroke="#fff" stroke-opacity=".35"/><g id="fl"></g></g><path d="M112 110H174L169 162Q168 165 164 165H122Q118 165 117 162Z" fill="none" stroke="#14204c" stroke-width="3" stroke-linejoin="round"/><path d="M118 116L122 156" stroke="#fff" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"/><ellipse cx="143" cy="110" rx="31" ry="4.5" fill="none" stroke="#14204c" stroke-width="2.6"/></g>
+  <g id="jr"></g>`;cv.width=600;cv.height=440;cv.style.pointerEvents='none';box.append(cv);
+ const q=i=>sv.querySelector('#'+i),jr=q('jr'),fl=q('fl');let i=0,cur=need[0],tilt=0,want=0,down=false,held=0,got=0,acc=0,P=[],quiet=0,over=false,busy=false,last=performance.now(),shown=-1,jig=0,ov=false;
+ const card=()=>{const h=26+need.length*27;q('card').innerHTML=`<rect x="8" y="14" width="88" height="${h}" rx="7" fill="#fffdf4" stroke="#14204c" stroke-width="2.6"/><rect x="36" y="9" width="32" height="10" rx="3" fill="#ffc93c" stroke="#14204c" stroke-width="2"/><text x="52" y="32" font-size="11.5" fill="#14204c" font-weight="900" text-anchor="middle">Recipe</text>`+need.map((f,k)=>`<g transform="translate(0 ${40+k*27})" opacity="${k<=i?1:.45}">${k===i&&!over?'<rect x="12" y="-2" width="80" height="24" rx="5" fill="#ffe9a8"/>':''}${dia(22,10,8,f.c,'stroke="#14204c" stroke-width="1.6"')}<text x="60" y="16" font-size="17" fill="#14204c" font-weight="900" text-anchor="middle">${f.t.toFixed(1)} g</text>${f.k?`<circle cx="96" cy="10" r="9" fill="#fff" stroke="#14204c" stroke-width="2"/><path d="${f.k==='r'?'M92.5 6.5l7 7m0-7l-7 7':'M91.5 10l3.4 3.8l6-7'}" fill="none" stroke="${f.k==='r'?'#d2233a':f.k==='g'?'#e08a00':'#159a54'}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>`:''}</g>`).join('')};
+ const setJar=()=>{jr.innerHTML=pic(jarOf(cur.c),0,0,60,71.3);say1()};
+ const say1=()=>x.tip(i?`Scale is back to zero. Now hold for ${cur.t.toFixed(1)} grams of ${cur.n.toLowerCase()}.`:`Pour ${cur.t.toFixed(1)} grams of ${cur.n.toLowerCase()} flake. Hold to pour. The longer you hold, the faster it comes out.`);
+ const drop=m=>{got+=m;P.push({m,x:PX+R(-3,2),y:PY+R(0,4),vx:R(-74,-44),vy:R(0,20),r:R(1.2,2.5),a:R(0,6)})};
+ drag(sv,{down:()=>{if(over||busy)return;down=true;held=0;got=0},up:()=>{if(!down)return;down=false;while(got<.099&&!over&&!busy)drop(.05)}});
+ const land=o=>{cur.w+=o.m;cur.c2=(cur.c2||0)+o.m;if(cur.c2>=.1){cur.c2=0;const x=clamp(o.x,119,167),n=need.reduce((s,f)=>s+f.w,0),top=140-Math.min(23,n*1.35),y=top+R(-1,4);fl.insertAdjacentHTML('beforeend',dia(R(116,170).toFixed(1),y.toFixed(1),R(1.6,3).toFixed(1),cur.c,`opacity="${R(.7,1).toFixed(2)}"`))}};
+ const rnd=v=>Math.round(v*10)/10;
+ function frame(){if(!live()){pourSnd(0);return}const n=performance.now(),d=Math.min(.05,(n-last)/1000);last=n;
+  if(down&&!busy)held+=d;const rate=down&&!busy?Math.min(9,.95+2.8*L.sp*held*held):0,open=rate/9;want=rate?.36+.64*Math.sqrt(open):.16;tilt+=(want-tilt)*Math.min(1,d*(want>tilt?14:18));jig*=Math.pow(.001,d);pourSnd(rate?.05+.16*open:0);
+  acc+=rate*d;while(acc>=.05){acc-=.05;drop(.05)}
+  const ang=-(8+tilt*92)+Math.sin(n/22)*jig*7;at(jr,{transform:`translate(${PX-1} ${PY-2+jig*2}) rotate(${ang}) translate(-4 -2)`});
+  g.clearRect(0,0,600,440);P=P.filter(o=>{o.vy+=1000*d;o.x+=o.vx*d;o.y+=o.vy*d;o.vx*=.985;if(o.y>136){land(o);return false}const z=o.r*2*(.6+.4*Math.sin(n/40+o.a));g.fillStyle=cur.c;g.save();g.translate(o.x*2,o.y*2);g.rotate(o.a+n/160);g.fillRect(-z,-z*.8,z*2,z*1.6);g.fillStyle='rgba(255,255,255,.75)';g.fillRect(-z*.5,-z*.5,z*.8,z*.8);g.restore();return true});
+  const w=rnd(cur.w);if(w!==shown){shown=w;q('num').textContent=w.toFixed(1);const e=rnd(w-cur.t);at(q('lcd'),{fill:e===0?'#5dff8e':e>0?'#ffb0a6':e>-1?'#fff0a0':'#bfe8c4'});if(e>0&&!ov&&!busy){ov=true;beep(240,0,.12)}else if(e===0)beep(1500,0,.05)}
+  if(!busy&&!over){if(!P.length&&!rate&&!down&&shown>=rnd(cur.t-.1)){quiet+=d;if(quiet>(shown===cur.t?.5:shown<cur.t?1.1:.75))settle()}else quiet=0}
+  requestAnimationFrame(frame)}
+ function settle(){busy=true;const e=rnd(shown-cur.t),k=e<=.1?'p':e<=.5?'g':'r';cur.k=k;cur.e=e;card();sfx(GR[k].s,.8);hap(k==='r'?HP.bad:HP.perfect);sayFx(sv,e===0?'DEAD ON':k==='p'?'PERFECT':k==='g'?'A LITTLE OVER':'TOO MUCH',GR[k].c,222,122,17);x.prog((i+1)/need.length);if(k==='p')chipsFx(sv,143,120,14,['#fff',cur.c,'#ffe27a'],30,2);
+  setTimeout(()=>{if(!live())return;if(k!=='p'&&L.light&&!redo.has(i)){redo.add(i);cur.w=0;cur.k=0;cur.c2=0;fl.querySelectorAll(`[fill="${cur.c}"]`).forEach(e=>e.remove());shown=-1;quiet=0;acc=0;ov=false;card();x.tip('The sparkle light shows the flake is off. One more try.');busy=false;return}if(i<need.length-1){i++;cur=need[i];shown=-1;quiet=0;acc=0;ov=false;beep(1100);beep(1100,.12);setJar();card();busy=false}else fin()},750)}
+ function fin(){over=true;x.noLimit();card();pourSnd(0);jr.innerHTML='';/* the test card: paint with the flake in it */
+  const o=need.reduce((s,f)=>s+f.e,0),ks=need.map(f=>f.k),k=ks.includes('r')?'r':ks.includes('g')?'g':'p';const N=need.flatMap(f=>Array.from({length:Math.round(12+f.w*5)},()=>dia(R(-46,46).toFixed(1),R(-30,30).toFixed(1),R(1.2,3).toFixed(1),f.c,`class="twk" style="animation-delay:${R(-1.4,0).toFixed(2)}s"`))).join('');
+  const c=document.createElementNS(SVGNS,'g');c.innerHTML=`<g transform="translate(222 70) rotate(5)"><rect x="-54" y="-38" width="108" height="76" rx="9" fill="#fffdf4" stroke="#14204c" stroke-width="3"/><rect x="-48" y="-32" width="96" height="64" rx="5" fill="${PAINT}"/><path d="M-48 -8L48 -28V-32H-48Z" fill="#fff" opacity=".22"/>${N}</g>`;sv.append(c);if(!calmFx)c.animate([{transform:'translateY(-120px)'},{transform:'none'}],{duration:320,easing:'cubic-bezier(.2,1.4,.5,1)'});x.tip('Here is how it sprays out.');
+  setTimeout(()=>{if(live())then(k,x.el()-t1)},calmFx?500:1300)}
+ const t1=x.el();x.cleanup(()=>pourSnd(0));card();setJar();frame();if(DEV)window.JT={need,i:()=>i,w:()=>cur.w,busy:()=>busy}}
+/* ---- where the new jobs plug in ---- */
+/* The color coat, sprayed in overlapping rows. A candy car gets candy in the picked color; layers 3 means a two-color fade. One coat per car.
+ then(k, q): the grade and what it does to the pay. */
+function sprayCoat(x,col,then){
+ const c=x.car,si=D.L.si,n=D.n,oc=SHOPS[si].id==='ocean',candy=!!c.candy,fade=candy&&c.layers===3,easy=si<3;
+ const go=()=>{const g=x.gun,up=RTUNE.paintgun?Math.min(8,up1('paintgun')*2):0,H=(easy||oc&&n<12&&!fade?72:62)+up+(g==='w'?12:g==='d'?-8:0),par=(fade?13:9)+(H<64?2:0);
+  x.timeLimit((fade?26:20)+(H<60?4:0)+sprayExtra());firstMove(x,fade?'fade':candy?'candy2':'overlap');
+  overSpray(x,{cols:fade?[[colName(col),col],fadeMate(col)]:[[colName(col),col]],H,guide:easy||(candy&&!fade&&oc&&n<12),tol:easy?.42:candy?(g==='w'?.26:g==='d'?.36:.3):.34,pass:easy?[.8,.52]:[.86,.62],candy},(k,t)=>then(k,({p:1,g:candy?.9:.94,r:candy?.7:.8})[k]*tq(t,par+2)))};
+ if(candy&&lad(3,25)&&!x.gun){x.noLimit();x.tip('Pick your gun from the rack.');
+  x.stage.innerHTML='<div class="pick"><button class="opt" data-g="w"><b>Wide fan gun</b><small>Fewer rows. The overlap has to be close.</small></button><button class="opt" data-g="d"><b>Detail gun</b><small>More rows. Forgives a bit more.</small></button></div>';
+  x.stage.querySelectorAll('button.opt').forEach(b=>b.addEventListener('click',()=>{x.gun=b.dataset.g;go()}));return}
+ go()}
+/* Flake goes into the paint before it is sprayed. then(q) */
+function flakeMix(x,col,then){const n=D.L.si>3?16:D.n,k=n<16?1:n<26?2:3;x.timeLimit([24,38,50][k-1]);firstMove(x,'flake2');flakeScale(x,{k,sp:[1,1.2,1.4][k-1],paint:LUMC(col)>200?'#d6157c':col,light:lad(3,15)},r=>then(({p:1,g:.93,r:.78})[r]))}
+G.airb=x=>{const n=D.L.si>3?20:D.n,nc=n<11?1:n<24?2:3,A=ART[artN++%ART.length];x.timeLimit([24,30,38][nc-1]);firstMove(x,'airb2');
+ overSpray(x,{air:A,car:x.car.color||'#2d3142',cols:nc===1?[A.c[1]]:nc===2?[A.c[0],A.c[2]]:A.c,H:nc===3?52:62,guide:nc===1,tol:.4,pass:[.82,.58]},k=>x.done(GR[k].q))};
+G.stripe=x=>{const n=D.L.si>3?20:D.n,L=n<15?{k:2,as:.75}:n<25?{k:3,as:.6,dots:3}:{k:5,as:.5,dots:4,two:1};
+ if(isBike(x.car)){x.loop='job-pinstripe';const ph=R(0,6.28),am=R(10,18),y=R(100,126);return tracePath(x,Array.from({length:22},(_,i)=>[40+i*220/21,y+Math.sin(ph+i*.42)*am]),'Lay the pinstripe in one long steady line. Stay on it.','stripe')}
+ x.timeLimit(L.k===2?22:L.k===3?34:50);firstMove(x,'stripe2');pinStripe(x,L,k=>x.done(GR[k].q))};
+/* Air for the bolt jobs: the needle swings by itself, one tap stops it. One charge lasts the whole car. */
+const AIRQ={p:1.06,g:1,r:.93};
+function airCharge(x,then){const c=x.car;if(c.air){x.air=AIRQ[c.air];return then()}
+ firstMove(x,'air2');x.timeLimit(14);const n=D.L.si>3?20:D.n,sp=n<12?1.35:n<21?1.75:2.15,gw=(n<12?.12:n<21?.095:.075)+tl()*.008,CX=150,CY=106,gc=R(.56,.8),ex=.09,ang=v=>-135+270*v,arc=(a,b,c2,w=9)=>{const f=v=>{const q=(ang(v)-90)/57.2958;return `${(CX+Math.cos(q)*45).toFixed(1)} ${(CY+Math.sin(q)*45).toFixed(1)}`};return `<path d="M${f(a)} A45 45 0 ${(b-a)*270>180?1:0} 1 ${f(b)}" fill="none" stroke="${c2}" stroke-width="${w}"/>`};
+ x.tip('Charge the air. Tap when the needle is in the green.');
+ const s=stageSVG(x,BAYBG(.45)+`<path d="M-12 210Q14 184 48 186.5" fill="none" stroke="#14204c" stroke-width="28"/><path d="M-12 210Q14 184 48 186.5" fill="none" stroke="#ff7a1a" stroke-width="24"/>${IMG('x-airgauge',42.4,36.2,230,230)}${arc(0,1,'#4a546e',17)}${arc(Math.max(0,gc-gw-ex),Math.min(1,gc+gw+ex),'#ffc21a',11)}${arc(gc-gw,Math.min(1,gc+gw),'#2fcf74',15)}<g id="nd"><path d="M146.5 118L149 63h2L153.5 118Z" fill="#e63946" stroke="#14204c" stroke-width="1.8" stroke-linejoin="round"/></g><circle cx="150" cy="106" r="7" fill="#c9ced8" stroke="#14204c" stroke-width="2.5"/>`),nd=s.querySelector('#nd');let z=performance.now(),over=false,v=0;
+ xLoop(x,()=>{if(over)return;const t=(performance.now()-z)/1000*sp%2;v=t<1?t:2-t;at(nd,{transform:`rotate(${ang(v)} 150 106)`})});if(DEV)window.JT={v:()=>v,gc,gw};
+ drag(s,{down:()=>{if(over||performance.now()-z<140)return;over=true;const e=Math.abs(v-gc),k=e<=gw?'p':e<=gw+ex?'g':'r';c.air=k;x.air=AIRQ[k];sfx('job-wheelgun',.6);sfx(GR[k].s,.7);hap(k==='r'?HP.bad:HP.thump);sayFx(s,k==='p'?'FULL AIR':k==='g'?'GOOD AIR':'WEAK AIR',GR[k].c,150,44,26);setTimeout(()=>{if(s.isConnected)then()},430)}})}
 G.coat=x=>{
  x.timeLimit(20);firstMove(x,'coat');x.tip('Ceramic coat. Tap a section to wipe it on, then tap it again to buff when its ring is on the green. Too late and it flashes.');
  const B=[[90,94],[210,94],[90,150],[210,150]],st=B.map(()=>({s:0,t:0})),ks=[];let raf=0,over=false;
@@ -2895,15 +3079,6 @@ function swirlBuff(x){
   const f=sw.filter(w=>w.found).length,b=sw.filter(w=>w.hp<=0).length;x.prog(f/8+b/8);if(b>=4){over=true;x.done(tq(x.el(),8))}};
  drag(svg,{down:p=>{last=null;mv(p)},move:mv,up:()=>{last=null;at(lt,{opacity:0})}});
 }
-function airCharge(x,then){
- firstMove(x,'air');x.timeLimit(14);x.tip('Charge the air line. Hold the gauge and let go in the green.');x.gl='gauge-air-loop';
- const CX=150,CY=106,arc=(a,b,c,w=9)=>{const f=v=>{const q=(-135+270*v-90)/57.2958;return `${(CX+Math.cos(q)*45).toFixed(1)} ${(CY+Math.sin(q)*45).toFixed(1)}`};return `<path d="M${f(a)} A45 45 0 ${(b-a)*270>180?1:0} 1 ${f(b)}" fill="none" stroke="${c}" stroke-width="${w}"/>`};
- const svg=holdGauge(x,BAYBG(.5)+`<path d="M-12 210 Q14 184 48 186.5" fill="none" stroke="#15171b" stroke-width="28"/><path d="M-12 210 Q14 184 48 186.5" fill="none" stroke="#ff7a1a" stroke-width="24"/><g id="agw">${IMG('x-airgauge',42.4,36.2,230,230)}<g id="agz"></g><g id="agn"><path d="M${CX-3.5} ${CY+12} L${CX-1} ${CY-42} H${CX+1} L${CX+3.5} ${CY+12}Z" fill="#e63946" stroke="#15171b" stroke-width="1.8" stroke-linejoin="round"/></g><circle cx="${CX}" cy="${CY}" r="7" fill="#c9ced8" stroke="#15171b" stroke-width="2.5"/></g>`,CX,CY,74,.7,k=>{x.air=({p:1.06,g:1,r:.85})[k];then()});
- /* The dial shows the same zones as the meter on top. */
- const nd=svg.querySelector('#nd'),z=(c)=>{const e=[...svg.querySelectorAll('rect')].filter(r=>r.getAttribute('fill')===c).pop(),a=(+e.getAttribute('x')-40)/220;return [clamp(a,0,1),clamp(a+(+e.getAttribute('width'))/220,0,1)]},[y0,y1]=z('#ffc21a'),[g0,g1]=z('#3ddc84');
- svg.querySelector('#agz').innerHTML=arc(0,1,'#4a546e',17)+arc(y0,y1,'#ffc21a')+arc(g0,g1,'#2fcf74')+arc(.95,1,'#ff5a6a');
- let last=0;xLoop(x,()=>{const v=clamp((+nd.getAttribute('x')-38)/220,0,1),mv=v!==last;last=v;at(svg.querySelector('#agn'),{transform:`rotate(${-135+270*v+(mv?R(-1.6,1.6):0)} ${CX} ${CY})`});at(svg.querySelector('#agw'),{transform:mv?`translate(${R(-.7,.7)} ${R(-.7,.7)})`:''})});
-}
 function chipFix(x){
  x.timeLimit(12);firstMove(x,'chip');x.tip('Stone chip. Hold the resin gun on the chip and let go when the needle is in the green.');
  const K=isBike(x.car)?'sedan':frontKey(x.car),v=glassView(K),cx=R(112,188),cy=(v.y0+v.y1)/2+R(-8,14);
@@ -2945,15 +3120,16 @@ G.under=x=>{
   o[h].on=true;o[h].v=-150;g.querySelector('.nm').remove();const bt=g.querySelector('.bt');at(bt,{opacity:1});bt.animate([{transform:'scale(1.7) rotate(-420deg)'},{transform:'scale(1) rotate(0deg)'}],{duration:calmFx?1:300});at(svg.querySelector('#s'+h),{opacity:1});chipsFx(svg,AX[h],BY[h],9,['#fff','#ffe27a','#9be7ff'],30,2);sfxR('job-bolt',.8,.9+a*.13);hap(HP.thump);a++;x.prog(a/5);
   if(a<5)return;over=true;const q=Math.min(1,tq(x.el()-t1,rusty<0?3.2:4)*Math.max(.6,1-.13*miss)*(x.air||1));stamp(svg,q>=.95?'p':q>=.8?'g':'r',150,62);setTimeout(()=>x.done(q),650)}});
 };
-function bumperFit(x){
- const bk=isBike(x.car),PN=bk?'fender':'bumper',K=frontKey(x.car),m=RM[K],cost=r5(JOBS.parts.part*clsM(x.car)*(bk?.3:.5));spend(x.car,cost,bk?'Rear fender':'Bumper cover');x.timeLimit(18);firstMove(x,'bumper');
+/* q0 is set when it follows the bolts on the bar: the part is already paid for. */
+function bumperFit(x,q0){
+ const bk=isBike(x.car),PN=bk?'fender':'bumper',K=frontKey(x.car),m=RM[K],cost=r5(JOBS.parts.part*clsM(x.car)*(bk?.3:.5));if(q0==null)spend(x.car,cost,bk?'Rear fender':'Bumper cover');x.timeLimit(18);firstMove(x,'bumper');
  x.tip(`Drag the new ${PN} up to the dashed outline and let go.`);
  const w=bk?262:286,ht=w/m.a,X=bk?34:7,Y=bk?14:Math.min(118-(m.bb[1]+m.bb[3])/2*ht,206-ht*m.bb[3]),nm=t=>bk?'bike-'+t:t+'-'+K,bx=[X,Y,w,ht],X2=m.bb.map((v,i)=>i%2?Y+v*ht:X+v*w),pts=m.bp.map(([a,b])=>`${(X+a*w).toFixed(1)},${(Y+b*ht).toFixed(1)}`).join(' ');
  let ox=pick([-1,1])*R(16,34),oy=bk?R(58,70):Math.min(62,212-X2[3]),ph=0,g=null,over=false;const ks=[],B=m.bt.map(([a,b])=>({x:X+a*w,y:Y+b*ht,on:false}));
  const svg=stageSVG(x,BAYBG()+TIMG(nm('off'),...bx)+`<polygon id="tg" points="${pts}" fill="#fff" fill-opacity=".07" stroke="#ffc93c" stroke-width="2.5" stroke-dasharray="8 6" stroke-linejoin="round"/><g id="bm">${TIMG(nm('bum'),...bx)}</g>${TIMG(nm('full'),...bx,'id="fu" opacity="0"')}<g id="bo" opacity="0">${B.map((b,i)=>`<g data-b="${i}" transform="translate(${b.x} ${b.y})"><circle class="hl" r="13" fill="#ffc21a" fill-opacity=".5" stroke="#ffc21a" stroke-width="2.5"/><g class="bt">${IMG('bolt',-9,-9,18,18)}</g></g>`).join('')}</g>`);
  const q=id=>svg.querySelector('#'+id),bm=q('bm'),put=()=>at(bm,{transform:`translate(${ox} ${oy})`});put();
  const start=()=>{ph=1;at(q('bo'),{opacity:1});x.tip('Now tap each bolt to tighten it.')};
- const tap=p=>{let b=null,d=30;B.forEach(c=>{const e=Math.hypot(p.x-c.x,p.y-c.y);if(!c.on&&e<d){d=e;b=c}});if(!b)return;b.on=true;const g=svg.querySelector(`[data-b="${B.indexOf(b)}"]`);at(g.querySelector('.hl'),{opacity:0});g.querySelector('.bt').animate([{transform:'scale(1.7) rotate(-420deg)'},{transform:'scale(1) rotate(0deg)'}],{duration:calmFx?1:300});const n=B.filter(c=>c.on).length;chipsFx(svg,b.x,b.y,9,['#fff','#ffe27a'],28,2);sfxR('job-bolt',.85,.92+n*.1);hap(HP.thump);x.prog(.34+n/3*.66);if(n===3){over=true;setTimeout(()=>at(q('bo'),{opacity:0}),380);gradeEnd(x,ks)}};
+ const tap=p=>{let b=null,d=30;B.forEach(c=>{const e=Math.hypot(p.x-c.x,p.y-c.y);if(!c.on&&e<d){d=e;b=c}});if(!b)return;b.on=true;const g=svg.querySelector(`[data-b="${B.indexOf(b)}"]`);at(g.querySelector('.hl'),{opacity:0});g.querySelector('.bt').animate([{transform:'scale(1.7) rotate(-420deg)'},{transform:'scale(1) rotate(0deg)'}],{duration:calmFx?1:300});const n=B.filter(c=>c.on).length;chipsFx(svg,b.x,b.y,9,['#fff','#ffe27a'],28,2);sfxR('job-bolt',.85,.92+n*.1);hap(HP.thump);x.prog(.34+n/3*.66);if(n===3){over=true;setTimeout(()=>at(q('bo'),{opacity:0}),380);if(q0==null)gradeEnd(x,ks);else{x.prog(1);setTimeout(()=>x.done(q0*({p:1,g:.94,r:.82})[ks[0]]),560)}}};
  drag(svg,{down:p=>{if(over)return;if(ph)return tap(p);g=p.x>X2[0]+ox-10&&p.x<X2[2]+ox+10&&p.y>X2[1]+oy-10&&p.y<X2[3]+oy+12?p:null;if(!g)x.tip(`Put your finger on the ${PN}.`)},
   move:p=>{if(ph||!g||over)return;ox=clamp(ox+p.x-g.x,-90,90);oy=clamp(oy+p.y-g.y,-40,90);g=p;put();const d=Math.hypot(ox,oy);at(q('tg'),{stroke:d<=5+tl()*2?'#3ddc84':'#ffc93c'})},
   up:()=>{if(over)return;if(ph)return;if(!g)return;g=null;const d=Math.hypot(ox,oy);if(d>30)return x.tip('Bring it all the way up to the dashed outline.');const k=band(d,5+tl()*2,9);ks.push(k);bm.animate([{transform:`translate(${ox}px,${oy}px)`},{transform:'translate(0,-2px)',offset:.7},{transform:'translate(0,0)'}],{duration:calmFx?1:210});ox=oy=0;put();at(q('tg'),{opacity:0});sfx('job-panel',.8);stamp(svg,k,150,bk?60:70);x.prog(.34);setTimeout(()=>at(q('fu'),{opacity:1}),230);start()}});
@@ -2981,11 +3157,12 @@ function boltScene(x){const k=x.job.k;
  const pt=svg.querySelector('#pt'),avS=()=>P.reduce((s,p)=>s+p.s,0)/4,real=p=>({x:p.x,y:p.y+avS()*11}),G4=i=>svg.querySelector(`[data-b="${i}"]`);
  const draw=()=>{const l=(P[0].s+P[2].s)/2,r=(P[1].s+P[3].s)/2,mm=(l+r)/2,ang=Math.atan((r-l)*13/span)*57.3;at(pt,{transform:`translate(0 ${mm*11}) rotate(${ang} 150 ${cy0}) translate(150 ${cy0}) scale(${1+mm*.035}) translate(-150 ${-cy0})`});P.forEach(p=>at(G4(p.i),{transform:`translate(${p.x} ${p.y}) scale(${p.on?1:1.3})`}))};
  let raf=0,last=0,over=false;const loop=t=>{const d=last?Math.min(.05,(t-last)/1000):0;last=t;P.forEach(p=>{p.s+=((p.on?0:1)-p.s)*Math.min(1,d*14)});draw();raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop);x.cleanup(()=>cancelAnimationFrame(raf));draw();
- const ord=[];x.tip('Tap the four bolts. Corner to corner earns a bonus.');
+ const ord=[];const need=x.car.air==='r'&&x.air!=null?2:1,hits=[0,0,0,0];x.tip(need===2?'Weak air: each bolt takes two taps. Go corner to corner.':'Tap the four bolts. Corner to corner earns a bonus.');
  drag(svg,{down:pp=>{if(over)return;let b=null,d=30;P.forEach(c=>{if(c.on)return;const r=real(c),e=Math.hypot(pp.x-r.x,pp.y-r.y);if(e<d){d=e;b=c}});if(!b)return;
+  if(++hits[b.i]<need){const r=real(b),e=G4(b.i).querySelector('.bt');e.animate([{transform:'scale(1.5) rotate(-300deg)'},{transform:'scale(1) rotate(0deg)'}],{duration:calmFx?1:220});chipsFx(svg,r.x,r.y,5,['#fff','#ffe27a'],22,1.6);sfxR('job-bolt',.6,.8);return hap(HP.tap)}
   b.on=true;ord.push(b.i);const r=real(b),g=G4(b.i);at(g.querySelector('.hl'),{opacity:0});g.querySelector('.bt').animate([{transform:'scale(1.6) rotate(-420deg)'},{transform:'scale(1) rotate(0deg)'}],{duration:calmFx?1:280});chipsFx(svg,r.x,r.y,9,['#fff','#ffe27a'],28,2);sfxR('job-bolt',.85,.95+ord.length*.08);hap(HP.thump);x.prog(ord.length/4);
   if(ord.length<4){if(ord.length===1)x.tip('Now the bolt in the opposite corner, for the crisscross bonus.');else x.tip(ord.length===2?'Pick either one left.':'Last one.');return}
-  over=true;const c=ord[0]+ord[1]===3,fq=Math.min(1,.9*tq(x.el()-t1,fm?6:3)+(c?.1:0)),k2=fq>=.95?'p':fq>=.8?'g':'r';if(c)sayFx(svg,'CRISSCROSS BONUS','#9be7ff',150,48);setTimeout(()=>{sfx('job-panel',.7);stamp(svg,k2,150,185)},320);setTimeout(()=>x.done(q*fq),900)}});
+  over=true;const c=ord[0]+ord[1]===3,fq=Math.min(1,.9*tq(x.el()-t1,(fm?6:3)+(need-1)*2)+(c?.1:0)),k2=fq>=.95?'p':fq>=.8?'g':'r';if(c)sayFx(svg,'CRISSCROSS BONUS','#9be7ff',150,48);setTimeout(()=>{sfx('job-panel',.7);stamp(svg,k2,150,185)},320);setTimeout(()=>lad(2,1)&&x.job.k==='parts'&&x.car.model!=='formula'?bumperFit(x,q*fq):x.done(q*fq),c?800:620)}});
 }
 G.airbag=G.parts;G.engine=G.parts;
 G.glass=x=>{
@@ -3461,7 +3638,7 @@ function homeCtx(c){let i=S.cur;if(PEEK>=0&&!isOwn(PEEK)&&SHOPS[PEEK]){i=PEEK;co
 function mapCards(c){const n=c.nx,L=level(S.cur,n),w=newOf(S.cur,n),b=Math.min(30,Math.ceil(n/10)*10);
  return [[`Next: Level ${n}`,w?`New! ${esc(w[0])}.`:esc(GOALS[L.g].n(L.t[0]))],[`Boss at Level ${b}`,esc(bossOf(level(S.cur,b)).n)]]}
 function levelCtx(n){fuelTick();const c=menuCtx(),L=level(S.cur,n),k=c.id,s=shop().stars[n-1]||0,free=s>=3,w=newOf(S.cur,n),need=Object.keys(PB).filter(x=>PB[x]&&!S.boost[x]).reduce((t,x)=>t+BOOSTS[x].g,0),fuelOk=free||S.fuel>=1,two=k==='main'||k==='own';
- const serve=L.strict?L.custN:Math.ceil(L.custN*.9),unit={cars:x=>x===1?'1 car':`${x} cars`,noWalk:x=>x===1?'1 car':`${x} cars`,paint:x=>x===1?'1 perfect paint':`${x} perfect paints`,combo:x=>`${x}-car combo`,score:x=>`${x} points`}[L.g]||money;
+ const serve=Math.ceil(L.custN*L.ratio-1e-9),unit={cars:x=>x===1?'1 car':`${x} cars`,noWalk:x=>x===1?'1 car':`${x} cars`,paint:x=>x===1?'1 perfect paint':`${x} perfect paints`,combo:x=>`${x}-car combo`,score:x=>`${x} points`}[L.g]||money;
  const extra=L.g==='combo'?['Keep the combo going',`Hand back each car within ${comboWin(L)} seconds of the last one.`]:L.g==='paint'?['Perfect paint','Pick the exact color for a perfect match.']:L.g==='noWalk'?['No walkouts','Each walkout costs a star.']:L.g==='vip'?['The VIP','The VIP must leave happy.']:null;
  const note=L.boss?['Boss day!',bossOf(L).n,bossOf(L).d]:w?['New!',w[0],w[1]]:extra?['Tip',...extra]:['Today',SHOPS[S.cur].rule.dom,SHOPS[S.cur].rule.twist];
  const rn=ratingNeed(n),rh=shopRating(),tip=rn&&rh<rn?`3 stars here needs a shop rating of ${rn}. You have ${rh}. Upgrade the shop.`:TIPS[S.cur+'-'+n]||(k==='rusty'?'':MNU.TIP[k]);
@@ -3575,7 +3752,7 @@ const ACT={
  map:()=>{MAP1=false;view='map';renderHub()},
  twpick:el=>TOWN.pick(+el.dataset.i),
  twcash:el=>{const i=+el.dataset.i,id=SHOPS[i].id,tc=S.townCash||(S.townCash={});if(Date.now()-(tc[id]||0)<TCASH)return;tc[id]=Date.now();S.cash+=townPay(i);save();TOWN.cash(el,money(S.cash));toast(`+${money(townPay(i))}`,'cash')},
- twgo:el=>{if(TOWN.busy())return;townGo(+el.dataset.i);renderHub();introCheck()},
+ twgo:el=>{if(TOWN.busy())return;townGo(+el.dataset.i);renderHub();introCheck();if(S.bayBack){const b=S.bayBack;delete S.bayBack;save();setTimeout(()=>modal(`<h2>Three bays is plenty</h2><p>No shop has more than 3 bays now. You got back every dollar you paid for the extra one: ${money(b)}.</p>`,[{t:'Got it',cls:'pri'}]),700)}},
  twplay:el=>{const i=+el.dataset.i;if(TOWN.busy()||!isOwn(i))return;townGo(i);openLevel(nextLevel())},
  twbuy:el=>{const i=+el.dataset.i,sh=SHOPS[i];if(TOWN.busy()||isOwn(i)||!reqs(i).every(x=>x.ok))return;S.cash-=sh.cost;S.shops[sh.id].owned=true;S.cur=i;S.seen['shop'+i]=1;shopFanfare();setTimeout(()=>confetti(90),1250);checkAch();applyScene();const c=townCtx();S.townStars=c.nx?[c.nx.i,c.nx.have]:null;save();TOWN.opened($('#hub'),c,i,tr(`${shName(i)} is open!`));
   setTimeout(()=>{if(D||modalOpen())return;modal(`<h2>Sold!</h2><p>The keys to <b>${esc(sh.n)}</b> are yours. Your old shops stay open: come back any time to finish their stars.</p><div class="rusty">${RUSTY}<p>${esc(sh.d)}</p></div>`,[{t:'Open the doors',cls:'pri',f:()=>{view='shop';tab='lv';save();renderHub()}},{t:'Stay on the map',cls:'ghost'}])},3000)},
@@ -3641,6 +3818,7 @@ function updCheck(){if(BUILD.startsWith('__')||UPD)return;fetch('version.json?t=
 function updBar(){if(!UPD)return;let b=$('#updbar');if(!b){b=document.createElement('div');b.id='updbar';b.className='updbar';b.innerHTML='<span>✨ Update available</span><button class="btn">Update</button>';b.querySelector('button').onclick=()=>{if(S)save();b.querySelector('button').textContent='Updating…';location.reload()};document.body.appendChild(b)}b.hidden=!updSafe()}
 setTimeout(updCheck,15e3);setInterval(updCheck,3*60e3);setInterval(updBar,1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)updCheck()});
+if(DEV)window.TT={mk:(k,o={})=>{const c={...spawnCustomer(),...o};c.jobs=[{k,done:false,q:0}];D.bays[0]=c;const i=setInterval(()=>{if(c.jobs[0].done)clearInterval(i)},50);startMG(c,c.jobs[0]);return true},c:()=>D.bays[0],start:n=>startShift(n),spawn:()=>spawnCustomer(),voxPick,SB,isWoman,audioInit,voxLoad,get AC(){return AC}};
 window.SM={get S(){return S},get D(){return D},level,starsNow,endShift,addXP,fuelTick,migrate,renderHub};
 };
 try{window.claude?.hot?.snapshot?.(()=>S)}catch(e){}

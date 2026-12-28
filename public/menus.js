@@ -26,7 +26,7 @@ const BG={
 /* the bulldog off the bumper, on open ground */
 const FWD={rusty:134,main:128,own:122,ocean:130,glass:130,dunmore:124,cordell:132,marchmont:134};
 const DARK={rusty:'#23293e',main:'#14204c',own:'#0d2b1a',ocean:'#0f3b56',glass:'#12332a',dunmore:'#14233d',cordell:'#4a0710',paddock:'#0a0c10',marchmont:'#5c3d05',hall:'#351b05'};
-const TIP={rusty:'Slow is smooth, kid. Smooth is fast.',main:'Nice street, kid. Everybody is watching.',own:"Your name's on the wall now, kid. Keep 'em moving.",ocean:"Count your passes, kid. Candy don't forgive.",glass:'Fancy place. Wipe your boots, kid.',
+const TIP={rusty:'Slow is smooth, kid. Smooth is fast.',main:'Nice street, kid. Everybody is watching.',own:"Your name's on the wall now, kid. Keep 'em moving.",ocean:"Mind your overlap, kid. Candy don't forgive.",glass:'Fancy place. Wipe your boots, kid.',
  dunmore:'Those vans leave on time, kid. With or without paint.',cordell:'Now this is my kind of music, kid.',paddock:"Blink and you'll miss it, kid.",marchmont:"Don't touch anything, kid. I mean it.",hall:'We started with one old garage, kid. Look at you now.'};
 const A='art/menu/';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
