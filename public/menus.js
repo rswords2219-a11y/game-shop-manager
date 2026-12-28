@@ -163,7 +163,7 @@ function keys(c){
  const rays=y=>`<div class="ma mrays" style="left:${cx-1100}px;top:${y-1100}px"></div><div class="ma" style="inset:-80px;background:radial-gradient(ellipse at 50% 55%,#fff8d8cc 0,#fff0 48%)"></div>`,tapn=`<div class="ma mc mtapn" style="${P?`left:0;right:0`:`right:34px;width:260px`};top:${H-62}px">Tap to continue</div>`;
  if(c.step===1){
   const hh=side?540:P?Math.min(640,H*.5):530,s=hh/732,rx=side?cx-190:P?cx-70:cx-150,x0=rx-198*s,y0=F-hh,k=P?128:112,kx=x0+311*s,ky=y0+149*s;
-  h+=car(side?cx-170:P?cx-110:cx-370,F-(P?96:70),P?330:350)+shad(rx-20*s,F-3,200,24);
+  h+=car(side?cx-90:P?cx+20:cx-350,F-(P?84:62),hh*1.04)+shad(rx-20*s,F-3,200,24);
   h+=`<div class="ma mkglow" style="left:${kx-150}px;top:${ky-80}px"></div><button class="ma mkey" data-act="keystake" aria-label="Take the keys" style="left:${kx-k/2}px;top:${ky-10}px;width:${k}px;height:${k*1.06}px"><i>${KEYSVG}</i></button>`;
   h+=`<img class="ma mkrus" src="${A}p-rusty-7.webp" alt="Rusty holding out his keys" style="left:${x0}px;top:${y0}px;width:${396*s}px;height:${hh}px">`;
   h+=dog('rusty',P?cx+190:cx+470,F+(P?30:6),P?140:134);
@@ -172,7 +172,7 @@ function keys(c){
  else if(c.step===2){const k=P?380:360,y=P?H*.5:H*.56;
   h+=rays(y)+`<div class="ma mkbig" style="left:${cx-k/2}px;top:${y-k*.5}px;width:${k}px;height:${k*1.06}px">${KEYSVG}</div>`+headline("IT'S ALL YOURS!","Rusty's Garage, for keeps")+tapn}
  else{const hh=side?570:P?Math.min(690,H*.54):540,w=hh*553/1386,rx=side?cx-190:P?cx-70:cx-60;
-  h+=rays(F-300)+`<div class="mpop">${car(P?cx+90:cx-330,F-(P?70:40),P?400:400)}</div><div class="mpop mhero" style="animation-delay:.15s">${shad(rx,F-3,210,24)}<img class="ma" src="${A}p-rusty-8.webp" alt="Rusty, retired, with a fishing rod" style="left:${rx-w/2}px;top:${F-hh}px;width:${w}px;height:${hh}px;filter:drop-shadow(0 0 2px #fff8)"></div><div class="mpop" style="animation-delay:.35s">${dog('jump-2',P?cx+200:cx+130,F+(P?34:8),140)}</div>`;
+  h+=rays(F-300)+`<div class="mpop">${car(P?cx+40:cx-330,F-(P?70:46),hh*1.04)}</div><div class="mpop mhero" style="animation-delay:.15s">${shad(rx,F-3,210,24)}<img class="ma" src="${A}p-rusty-8.webp" alt="Rusty, retired, with a fishing rod" style="left:${rx-w/2}px;top:${F-hh}px;width:${w}px;height:${hh}px;filter:drop-shadow(0 0 2px #fff8)"></div><div class="mpop" style="animation-delay:.35s">${dog('jump-2',P?cx+200:cx+130,F+(P?34:8),140)}</div>`;
   h+=headline('GONE FISHING!','Rusty is retired')+`<div class="mpop" style="animation-delay:.7s">${side?say(cx+10,F-hh+30,330,c.say3,'lf'):P?say(cx-280,F-hh-120,560,c.say3,'dn'):say(cx+170,F-hh+70,390,c.say3,'lf')}</div>`+tapn}
  const cn=['#ffd23f','#ff5a6a','#38b6ff','#3ddc84','#ff8a1f','#c77dff'];let cf='';if(c.step>1)for(let i=0;i<60;i++){const z=9+(i*7)%10;cf+=`<i style="left:${(i*61.8)%100}%;width:${z}px;height:${z*1.5}px;background:${cn[i%6]};animation-delay:${(i*37)%26/10}s;animation-duration:${2.4+(i%7)*.25}s"></i>`}
  return `<div ${c.step>1?'data-act="keysgo"':''}>${stage('rusty','mwinner mkeys mend',h).replace(/<\/div>$/,`<div class="mconf">${cf}</div></div>`)}</div>`}
