@@ -563,6 +563,7 @@ window.I18N=window.I18N||{};window.I18N.es={"+ 50 gems":"+ 50 gemas","+3 gems":"
 "Judge score":"Puntos de la jueza",
 "Exhibit":"Pieza",
 "The curator":"La curadora",
+"The old actor":"El actor",
 "The rookie":"El novato",
 "Back again":"De vuelta",
 "The judge loves: {1}":"A la jueza le encanta: {1}",

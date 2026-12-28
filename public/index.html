@@ -960,7 +960,7 @@ body:has(.mend) #rpbtn{display:none}
   <div id="modal" class="ov" hidden></div>
   <div id="toasts"></div>
 </div>
-<script src="lang/es.js?v=1229a"></script>
+<script src="lang/es.js?v=1229d"></script>
 <script>
 /* ===== Languages: English is written in the game; other languages translate what is on screen. Add one by adding a file in lang/ and a line here. ===== */
 window.LANGS={en:'English',es:'Español'};
@@ -1005,7 +1005,7 @@ window.LANG=(()=>{try{const l=localStorage.getItem('shopManager.lang');return l&
   let t0=document.title;setInterval(()=>{if(document.title!==t0){document.title=tr(document.title);t0=document.title}},2000)};
  document.readyState==='loading'?document.addEventListener('DOMContentLoaded',start):start()})();
 </script>
-<script>/* VERSION is raised by hand for each real update; the build number is filled in by build.py when it goes live */window.VERSION='0.11.1';window.BUILDNO='__BUILDNO__';if(BUILDNO.startsWith('__'))BUILDNO='test';</script>
+<script>/* VERSION is raised by hand for each real update; the build number is filled in by build.py when it goes live */window.VERSION='0.12.0';window.BUILDNO='__BUILDNO__';if(BUILDNO.startsWith('__'))BUILDNO='test';</script>
 <script src="menus-data.js?v=1228b"></script>
 <script src="menus.js?v=1229c"></script>
 <script src="town.js?v=1228a"></script>
@@ -1680,26 +1680,29 @@ function custPic(c){if(c.pic)return c.pic;if(c.type==='vip')return c.id%2?8:9;if
 const FEM=new Set(['1','3','5','8','11','12','biker-2','mom','reporter','regular','influencer','private','broker','vip','crewchief','prepper','judge','curator']);
 /* Special customers have their own portraits. The same face is never on the floor twice: the second one gets an ordinary portrait. */
 const TFACE={ins:'insurance',vip:'vip',cruise:'cruiser',priv:'private'};
-function faceUp(c){if(!c||c.sp||c.ret||!D)return c;const f=c.mayor?'mayor':c.rival?'rival':c.cam?'reporter':c.showcar?'showcar':c.infl?'influencer':c.pair?'broker':c.pur?'purist':c.rookie?'rookie':c.tboss?'crewchief':c.heir?'heir':c.ride?'fleet':c.exh?'curator':c.reg?(NAMES_F.includes(c.name)?'regular':'repeat'):TFACE[c.type];
+function faceUp(c){if(!c||c.sp||c.ret||!D)return c;const f=c.mayor?'mayor':c.rival?'rival':c.cam?'reporter':c.showcar?'showcar':c.infl?'influencer':c.pair?'broker':c.pur?'purist':c.rookie?'rookie':c.tboss?'crewchief':c.heir?'heir':c.ride?'fleet':c.actor?'showcar':c.exh?'curator':c.reg?(NAMES_F.includes(c.name)?'regular':'repeat'):TFACE[c.type];
  if(f&&!D.lot.concat(D.bays).some(o=>o&&o!==c&&o.pic===f&&!(c.pair&&o.pair)))c.pic=f;return c}
 const FACE=(f,o='')=>`<img class="${o||'pface'}" src="art/people/${f}.webp?v=1224" alt="">`;
 const isWoman=c=>FEM.has(String(custPic(c)));
 const NAMES_F=['Rosa','Jen','Aunt Carol','Priya','Mrs. Kim','Nadia','Ivy','Gloria','Tia'],NAMES_M=['Mr. Patel','Big Mike','Theo','Duke','Leo','Sam','Frank','Omar','Wes'];
 /* Special customer voices, one woman and one man per shop (Dec 27). The rest of the time the regular sound plays.
  English only for now, except the Colombian woman at Ocean Drive. If a clip is missing the regular sound plays. Files: sfx/v-<shop>-<f|m>-<happy|love|angry>.mp3, then -2 and -3 */
-const VOX={rusty:1,main:1,own:1,ocean:1,glass:1},VXL={};let VXT=-99,VXP=false;const VXB={},VXA={};
+const VOX={rusty:1,main:1,own:1,ocean:1,glass:1,dunmore:1,cordell:1,paddock:1,marchmont:1,hall:1},VOXCAB={rusty:1,main:1,ocean:1,glass:1},VXL={};let VXT=-99,VXP=false;const VXB={},VXA={};
 /* Three lines per person and mood (Dec 27): -2 and -3 are the second set. The Colombian woman still has one of each. */
 const voxLines=(id,g,m)=>{const b=`v-${id}-${g}-${m}`;return id==='ocean'&&g==='f'?[b]:[b,b+'-2',b+'-3']};
 function voxLoad(){if(!AC)return;const id=SHOPS[S.cur].id,L=['v-extra-m-happy','v-extra-m-love'];if(VOX[id])for(const g of 'fm')for(const m of ['happy','love','angry'])L.push(...voxLines(id,g,m));
  L.forEach(n=>{if(VXL[n])return;VXL[n]=1;fetch(`sfx/${n}.mp3`).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>AC.decodeAudioData(b,ok,no))).then(buf=>SB[n]=buf).catch(()=>{VXL[n]=0})})}
 /* A regular sound always comes between two special voices. That makes the special man speak for about 1 in 3 men and the special woman for about half the women.
  A line does not come back until that person's other lines for the mood have been used. */
-function voxPick(n,c){if(!c||!AC)return '';const now=AC.currentTime,id=SHOPS[S.cur].id,m=n.slice(5),g=isWoman(c)?'f':'m';
- if(VXP||now-VXT<3){VXP=false;return ''}if(!VOX[id]||window.LANG!=='en'&&!(id==='ocean'&&g==='f')||Math.random()>(g==='m'?.5:.9))return '';
- let v='';if(g==='m'&&id!=='own'&&SB['v-extra-m-'+m]&&Math.random()<.12)v='v-extra-m-'+m;
+/* sure: skip the every-other-sound rule and the dice, for moments that come once per car (the judge's score) */
+function voxPick(n,c,sure){if(!c||!AC)return '';const now=AC.currentTime,id=SHOPS[S.cur].id,m=n.slice(5),g=isWoman(c)?'f':'m';
+ if(sure?now-VXT<3:VXP||now-VXT<3){VXP=false;return ''}if(!VOX[id]||window.LANG!=='en'&&!(id==='ocean'&&g==='f')||!sure&&Math.random()>(g==='m'?.5:.9))return '';
+ let v='';if(g==='m'&&VOXCAB[id]&&SB['v-extra-m-'+m]&&Math.random()<.12)v='v-extra-m-'+m;
  else{const L=voxLines(id,g,m).filter(k=>SB[k]);if(!L.length)return '';const k=id+g+m;let b=(VXB[k]||[]).filter(q=>L.includes(q));if(!b.length){b=shuffle(L);if(b.length>1&&b[0]===VXA[k])b.push(b.shift())}v=b.shift();VXB[k]=b;VXA[k]=v}
  if(now-(VXA['t'+v]??-99)<25)return '';VXA['t'+v]=now;VXT=now;VXP=true;return v}
 const sfxC=(n,c,vol,delay)=>{const v=voxPick(n,c);sfx(v||(c&&!isWoman(c)&&SB[n+'-m']?n+'-m':n),vol,delay)};
+/* Dunmore pays no tips, and Marchmont and The Hall have a judge, so the thrilled lines are played from here. The voice only, no regular sound in its place. */
+const voxSay=(n,c,vol,delay,sure)=>{const v=voxPick(n,c,sure);if(v)sfx(v,vol,delay);return !!v};
 const moodOf=p=>p>.55?'happy':p>.28?'wait':'angry';
 function avatarSVG(c){return `<span class="avw"><img class="av" src="art/people/cust-${custPic(c)}.webp?v=1215" alt="">${c.cust!==false?`<img class="mood" data-mood="${c.id}" src="art/ui/mood-${moodOf(c.pat??1)}.webp" alt="">`:''}${c.type==='vip'?'<b class="vipc">&#9733;</b>':''}</span>`}
 /* special customers, released over time: at=[shop index, level] */
@@ -2417,7 +2420,7 @@ GOALS.score={n:t=>`Average ${t} points with the judge`,v:()=>D.scores&&D.scores.
 function xCar(model,color,jobs,o={}){const sh=SHOPS[D.L.si],cl=CLS[mdl(model).cls].m;return {id:nid(),cust:true,type:'walkin',model,color,jobs:jobs.map(k=>({k,done:false,q:0})),name:pick(NAMES),issue:'',pat:1,est:r5(jobs.reduce((s,k)=>s+JOBS[k].labor+(JOBS[k].part||0),0)*cl*sh.pay*xPay()),av:{s:RI(0,4),h:RI(0,5),st:RI(0,2)},...o}}
 function spawnX(){
  const L=D.L,id=SHOPS[L.si].id,n=L.n;D.total=(D.total||0)+1;let c;
- if(id==='hall'){const e=EXH[(D.exh||n)-1],o=e[5]||{};let js=[...e[3]];if(n>=29)js.push('finish');c=xCar(e[1],e[2],js,{type:'exhibit',issue:e[0],est:0,exh:D.exh||n});if(o.candy){c.candy=1;c.layers=o.candy}if(o.bet)c.wantBet=1;if(n===30)c.lastcar=1;c.tg='Exhibit';c.name='The curator';return faceUp(c)}
+ if(id==='hall'){const e=EXH[(D.exh||n)-1],o=e[5]||{};let js=[...e[3]];if(n>=29)js.push('finish');c=xCar(e[1],e[2],js,{type:'exhibit',issue:e[0],est:0,exh:D.exh||n});if(o.candy){c.candy=1;c.layers=o.candy}if(o.bet)c.wantBet=1;if(n===30)c.lastcar=1;c.tg='Exhibit';if(n%2||n===30)c.name='The curator';else{c.name='The old actor';c.actor=1}return faceUp(c)}
  const nw=xNewJob(L.si,n);let pool=L.tks;if(nw&&(D.total===1||Math.random()<.45)){const p=pool.filter(t=>t.j.includes(nw));if(p.length)pool=p}
  const t=pick(pool),type=L.boss?L.types[0]:pick(L.types);
  let mdls,color=pick(COLORS);
@@ -2428,7 +2431,7 @@ function spawnX(){
  c=xCar(back?back.model:pick(mdls),back?back.color:color,t.j,{type,issue:t.n});if(L.boss==='show'||L.boss==='solo')c.est=r5(c.est*1.5);c.est=r5(c.est*TYPES[type].pay);
  const tag=s=>{c.tg=s};
  if(id==='dunmore'){
-  c.name=`Van ${++D.fleetN}`;c.pic=D.fleetN%3?7:'delivery';c.fleet=1;
+  c.name=`Van ${++D.fleetN}`;c.pic=['delivery',7,12,7,1][D.fleetN%5];c.fleet=1;
   if(n>=17&&type!=='rush')c.pat=1;if(n>=17)c.slow=1-.08*up1('route');
   if(type==='rush'&&n<17){c.type='fleet';c.est=r5(c.est/1.5)}
   if(!L.boss&&n>=19&&!D.hook&&D.total>=2&&Math.random()<.5){D.hook=1;c.hook=1;const x=L.tks.filter(t=>t.j.length>=2);if(x.length){const j=pick(x);c.jobs=j.j.map(k=>({k,done:false,q:0}));c.issue=j.n;c.est=r5(xCar(c.model,c.color,j.j).est*1.4)}tag('On the hook')}
@@ -2495,7 +2498,7 @@ function xAfter(c,j){
  if(si===9&&n>=9&&j.q>=.95){S.guest=(S.guest||0)+1;if(S.guest%10===0){S.gems++;sfx('gem',.8);toast(`${S.guest} names in the guest book: +1 gem`,'cash')}}}
 /* ---- handing a car back in shops 6 to 8 ---- */
 function xDeliver(c,q,tip,auto){let pay=1;const id=xId(),n=D.n,rough=c.jobs.some(j=>j.q<.7),good=c.jobs.every(j=>j.q>=.85),say=(t,k,ms=700)=>setTimeout(()=>toast(t,k),ms);
- if(id==='dunmore'){tip=0;let m=rough?1:0;if(c.ride){if(good){pay=2;say('The fleet manager is impressed. Double pay','cash')}else if(rough)m=2}if(m){D.marks=(D.marks||0)+m;say(`The fleet manager marks it down (${Math.min(3,D.marks)}/3)`,'bad',900)}}
+ if(id==='dunmore'){tip=0;if(good&&!auto)voxSay('mood-love',c,.8,.6);let m=rough?1:0;if(c.ride){if(good){pay=2;say('The fleet manager is impressed. Double pay','cash')}else if(rough)m=2}if(m){D.marks=(D.marks||0)+m;say(`The fleet manager marks it down (${Math.min(3,D.marks)}/3)`,'bad',900)}}
  if(id==='cordell'&&c.pur){if(c.am){tip=0;say('The purist spotted the aftermarket part. No tip','bad')}else if(good){tip=Math.max(tip,c.est*.15)*2;say('Just the way it left the factory. Double tip','cash')}}
  if(id==='paddock'){if(rough)D.scrut=1;if(c.tboss){const s=Math.max(0,Math.round(D.L.carT*1.6-(D.t-c.t0)));if(s&&good){const b=r5(s*4*SHOPS[7].pay);tip+=b;say(`${s} seconds saved. The team boss adds ${money(b)}`,'cash')}else say('The team boss checks her watch','bad')}
   if((D.sess||1)<3)D.back.push({model:c.model,color:c.color,name:c.name,pic:c.pic,rookie:c.rookie})}
@@ -2516,7 +2519,7 @@ function xJudgeCar(i,auto){
  const dots=J.map((j,k)=>`<div class="jrow" style="animation-delay:${.5+k*.28}s"><span class="chip" style="background:${JOBS[j.k].c}">${esc(JOBS[j.k].s)}${c.fav===j.k?' x2':''}</span><b class="${j.q>=.95?'ok':j.q>=.85?'mid':'no'}">${j.q>=.95?'Flawless':j.q>=.85?'Clean':j.q>=.7?'A small flaw':'A flaw'}</b></div>`).join('');
  const card=hall&&n>=3?`<div class="gcard"><small>Gallery card</small><b>${esc(EXH[c.exh-1][0])}</b><p>${esc(EXH[c.exh-1][4])}</p></div>`:'';
  const rst=hall&&n>=27?`<div class="rusty"><img class="av big rface" src="art/people/rusty2-ret-${sc>=90?'wow':'happy'}.webp" alt="Rusty"><p>${sc>=90?"I could not have done that. Don't tell anybody I said so.":'Not bad, kid. Not bad at all.'}</p></div>`:'';
- sfx(hall?'hall-reveal':'gauge-rise',hall?.8:.6);setTimeout(()=>sfx(sc>=90?'judge-applause':sc>=78?'coin-payday':'mood-angry',.9),700+J.length*280);
+ sfx(hall?'hall-reveal':'gauge-rise',hall?.8:.6);setTimeout(()=>{if(sc<78&&voxSay('mood-angry',c,.9,0,1))return;sfx(sc>=90?'judge-applause':sc>=78?'coin-payday':'mood-angry',.9);if(sc>=90)voxSay('mood-love',c,.9,1.1,1)},700+J.length*280);
  modal(`<h2>${hall?'On show':'The judge'}</h2><div class="xshow jsweep">${carSVG({id:c.id,model:c.model,color:c.color,jobs:[]},{k:'J'})}<i></i></div><div class="jrows">${dots}</div><div class="jscore" style="animation-delay:${.7+J.length*.28}s">${FACE('cust-judge','jface')}<b>${sc}</b><small>out of 100</small></div>${c.rivalP?FACE('cust-prepper'):''}${L.map(t=>`<p>${esc(t)}</p>`).join('')}${pay?`<p>The owner pays <b class="money">${money(pay)}</b>.</p>`:''}${card}${rst}`,[{t:D.done>=D.L.custN?'Finish':'Next car',cls:'pri'}])}
 /* ---- end of a shift ---- */
 function xEndLines(){let s=D.projLine||'';const id=xId(),n=D.n,rp=D.replay?REPLAYPAY:1;
