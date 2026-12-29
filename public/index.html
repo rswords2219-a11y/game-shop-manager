@@ -919,6 +919,23 @@ body:has(.mend) #rpbtn{display:none}
 .ny .tw-wheel .tw-spin{filter:drop-shadow(0 0 5px #ff6ab8)}
 .tw-nye{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}.tw-ball{position:absolute;pointer-events:none;overflow:visible}
 .ny .tw-pic{background-image:url(art/town/ny/town-ny-1.webp)}.ny .tw-fount{background-image:url(art/town/ny/fountain.webp)}.ny .tw-flag{background-image:url(art/town/ny/flag-wave.webp)}
+/* holiday skins */
+.h-val .tw-pic{background-image:url(art/town/val/town.webp)}.h-val .tw-fount{background-image:url(art/town/val/fountain.webp)}.h-val .tw-flag{background-image:url(art/town/val/flag-wave.webp)}
+.h-pat .tw-pic{background-image:url(art/town/pat/town.webp)}.h-pat .tw-fount{background-image:url(art/town/pat/fountain.webp)}.h-pat .tw-flag{background-image:url(art/town/pat/flag-wave.webp)}
+.h-eas .tw-pic{background-image:url(art/town/eas/town.webp)}.h-eas .tw-fount{background-image:url(art/town/eas/fountain.webp)}.h-eas .tw-flag{background-image:url(art/town/eas/flag-wave.webp)}
+.h-jul .tw-pic{background-image:url(art/town/jul/town.webp)}.h-jul .tw-fount{background-image:url(art/town/jul/fountain.webp)}.h-jul .tw-flag{background-image:url(art/town/jul/flag-wave.webp)}
+.h-hal .tw-pic{background-image:url(art/town/hal/town.webp)}.h-hal .tw-fount{background-image:url(art/town/hal/fountain.webp)}.h-hal .tw-flag{background-image:url(art/town/hal/flag-wave.webp)}
+.h-tha .tw-pic{background-image:url(art/town/tha/town.webp)}.h-tha .tw-fount{background-image:url(art/town/tha/fountain.webp)}.h-tha .tw-flag{background-image:url(art/town/tha/flag-wave.webp)}
+.h-xma .tw-pic{background-image:url(art/town/xma/town.webp)}.h-xma .tw-fount{background-image:url(art/town/xma/fountain.webp)}.h-xma .tw-flag{background-image:url(art/town/xma/flag-wave.webp)}
+.tw-hol{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:880}.tw-hol.lo{z-index:0}
+.tw-hx{position:absolute;left:0;top:0;pointer-events:none;offset-rotate:0deg;animation:hxgo linear infinite}.tw-hx img,.tw-hop{display:block;width:100%}.tw-hx img{animation:hxbob 5s ease-in-out infinite}@keyframes hxgo{from{offset-distance:0%}to{offset-distance:100%}}@keyframes hxbob{0%,100%{transform:translateY(-4%) rotate(-3deg)}50%{transform:translateY(4%) rotate(3deg)}}
+.tw-hx.flap img{animation:hxfl .34s ease-in-out infinite alternate}@keyframes hxfl{from{transform:scaleY(1)}to{transform:scaleY(.62)}}.tw-hx.flut img{animation:hxft .28s ease-in-out infinite alternate}@keyframes hxft{from{transform:scaleX(1)}to{transform:scaleX(.4)}}
+.h-jul .tw-gulls,.h-hal .tw-gulls,.h-xma .tw-gulls{display:none}
+.h-jul,.h-hal{--dim:.72}.h-xma{--dim:.86}.h-jul .tw-mill,.h-hal .tw-mill,.h-xma .tw-mill,.h-jul .tw-crane,.h-hal .tw-crane,.h-xma .tw-crane{filter:brightness(var(--dim))}.h-jul .tw-wave,.h-hal .tw-wave,.h-xma .tw-wave,.h-jul .tw-glint,.h-hal .tw-glint,.h-xma .tw-glint{filter:opacity(.5)}.h-jul .tw-wake,.h-hal .tw-wake,.h-xma .tw-wake{opacity:.45}
+.h-jul .tw-fall i,.h-jul .tw-foam{filter:brightness(.72) hue-rotate(20deg)}.h-hal .tw-fall i,.h-hal .tw-foam{filter:brightness(.68) hue-rotate(50deg)}.h-xma .tw-fall i,.h-xma .tw-foam{filter:brightness(.88)}.h-val .tw-fall i{filter:hue-rotate(75deg)}.h-pat .tw-fall i{filter:hue-rotate(-55deg)}
+.h-hal .tw-wheel .tw-spin,.h-jul .tw-wheel .tw-spin,.h-xma .tw-wheel .tw-spin{filter:drop-shadow(0 0 5px #ffb14a)}
+.h-jul .tw-shop.lock>img,.h-hal .tw-shop.lock>img,.h-xma .tw-shop.lock>img{filter:brightness(.42) saturate(.5)}
+@media(prefers-reduced-motion:reduce){.tw-hx{offset-distance:45%}}
 #day{background:linear-gradient(#fff3,#fff0 40%),var(--homebg) center 30%/cover}.lotwrap .crowd{color:var(--ink)}.lotwrap .crowd>i{background:#cdd3e2}
 .mrays{width:2200px;height:2200px;border-radius:50%;background:repeating-conic-gradient(#fff6 0 9deg,#fff0 9deg 18deg);-webkit-mask:radial-gradient(#000 20%,#0000 62%);mask:radial-gradient(#000 20%,#0000 62%);animation:mrays 40s linear infinite}@keyframes mrays{to{transform:rotate(360deg)}}
 .mz .mpop{position:absolute;inset:0;transform-origin:50% 90%;animation:mpop .55s cubic-bezier(.2,1.5,.4,1) both;pointer-events:none}@keyframes mpop{from{opacity:0;transform:translateY(160px) scale(.8)}to{opacity:1;transform:none}}
@@ -1011,11 +1028,12 @@ window.LANG=(()=>{try{const l=localStorage.getItem('shopManager.lang');return l&
   let t0=document.title;setInterval(()=>{if(document.title!==t0){document.title=tr(document.title);t0=document.title}},2000)};
  document.readyState==='loading'?document.addEventListener('DOMContentLoaded',start):start()})();
 </script>
-<script>/* VERSION is raised by hand for each real update; the build number is filled in by build.py when it goes live */window.VERSION='0.13.1';window.BUILDNO='__BUILDNO__';if(BUILDNO.startsWith('__'))BUILDNO='test';</script>
+<script>/* VERSION is raised by hand for each real update; the build number is filled in by build.py when it goes live */window.VERSION='0.14.0';window.BUILDNO='__BUILDNO__';if(BUILDNO.startsWith('__'))BUILDNO='test';</script>
 <script src="menus-data.js?v=1228b"></script>
 <script src="menus.js?v=1229c"></script>
 <script src="nye.js?v=1228n"></script>
-<script src="town.js?v=1228n"></script>
+<script src="holiday.js?v=1229h"></script>
+<script src="town.js?v=1229h"></script>
 <script>
 {
 'use strict';

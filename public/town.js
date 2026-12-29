@@ -8,7 +8,9 @@ const AT=[[388,532,240],[350,382,158],[277,236,142],[968,454,158],[797,370,126],
 const SAIL=[['c',36,'392 128 Q450 116 505 122',46,-10],['c',42,'585 418 Q596 440 607 470',30,-4],['c',38,'1068 208 Q1085 250 1104 300',38,-22],['d',62,'1215 545 Q1270 560 1322 582',34,-9]];
 const PPL=['rusty','josie','dee','beto','kenji','bogdan','hank','vic','julian','shanice'];
 /* New Year's Eve skin (nye.js says when): night pictures from art/town/ny, and the extra picture height the party hats take */
-const HAT=[20,8,40,44,42,40,42,8,18,20];let ny=false,N=A;
+const NYHAT=[20,8,40,44,42,40,42,8,18,20];let ny=false,H='',HAT=NYHAT,N=A;
+/* which look is on: New Year's, a holiday (holiday.js says when), or neither */
+const skin=()=>{ny=!!window.NYE&&NYE.on()&&!(window.HOL&&HOL.forced);H=!ny&&window.HOL?HOL.on():'';HAT=H?HOL.hats(H):NYHAT;N=ny?A+'ny/':H?A+H+'/':A};
 let K=1,view,town,things,C,sel=0,keepX=null,keepY=0,busy=0,ok2tap=true,seen=null;
 const $=(q,r=document)=>r.querySelector(q),px=n=>(n*K).toFixed(1)+'px',sc=d=>d.replace(/-?[\d.]+/g,n=>(n*K).toFixed(1));
 const LK='<svg width="20" height="22" viewBox="0 0 18 20" aria-hidden="true"><path d="M4 9V6a5 5 0 0110 0v3" fill="none" stroke="#ffd45a" stroke-width="3"/><rect x="1" y="8" width="16" height="12" rx="3" fill="#ffd45a"/></svg>';
@@ -59,12 +61,12 @@ function water(){
 const dogAt=i=>{const [x,y,w]=AT[i];return [x-w*.4,y+w*.26+7,w*.27]};
 function tag(s,i,x,by){return `<div class="tw-tag ${s.own?'':s.next?'nx':'lt'}" style="left:${px(x)};top:${px(by)}"><span class="notr">${s.n}</span>${s.own?`<b><img src="${A}star.webp" alt="">${s.stars}/${s.max}</b>`:s.next?`<span class="tw-bar"><i style="width:${Math.min(1,(seen??C.nx.have)/C.nx.need)*100}%"></i></span><small id="twleft">${C.nx.ready?'Ready to open!':`${C.nx.have} of ${C.nx.need} stars`}</small>`:''}</div>`}
 function build(){
- let q=water()+boats()+(ny?NYE.layer(px):'')+wheel()+mill()+flags()+extras();
+ let q=water()+boats()+(ny?NYE.layer(px):H?HOL.layer(px,H):'')+wheel()+mill()+flags()+extras();
  q+=C.shops.map((s,i)=>{const [x,y,w]=AT[i],by=y+w*.26,z=Math.round(y);
   return (s.next?`<i class="tw-glow" style="left:${px(x)};top:${px(y-w*.1)};width:${px(w*1.7)};height:${px(w*1.2)}"></i>`:'')+
   `<button class="tw-shop ${s.own?'':s.next?'next':'lock'} ${i===sel?'sel':''}" data-act="twpick" data-i="${i}" aria-label="${s.n}" style="left:${px(x)};top:${px(by)};width:${px(w)};z-index:${z}"><img src="${N}s-${s.id}.webp" alt="" draggable="false">${s.own||s.next?'':`<span class="tw-lk">${LK}</span>`}</button>`+tag(s,i,x,by)+
   (s.cash?`<button class="tw-cash" data-act="twcash" data-i="${i}" aria-label="Collect cash" style="left:${px(x-w*.42)};top:${px(by-w*.62)}"><img src="${A}coin.webp" alt=""></button>`:'')+
-  (s.own?`<img class="tw-per" data-p="${i}" src="${N}p-${PPL[i]}.webp" alt="" style="left:${px(x+w*.42)};top:${px(by+5)};height:${px(w*.47*(ny?1+HAT[i]/300:1))};z-index:${z}">`:'')}).join('');
+  (s.own?`<img class="tw-per" data-p="${i}" src="${N}p-${PPL[i]}.webp" alt="" style="left:${px(x+w*.42)};top:${px(by+5)};height:${px(w*.47*(ny||H?1+HAT[i]/300:1))};z-index:${z}">`:'')}).join('');
  const [dx,dy,dw]=dogAt(C.shops[sel].own?sel:C.cur);
  return q+`<div class="tw-dog" style="left:${px(dx)};top:${px(dy)};width:${px(dw)}"><img src="${N}dog.webp" alt=""></div>`}
 function size(){const w=view.clientWidth,h=view.clientHeight,low=h<460;K=low?Math.max(h,w*1.3*H0/W0)/H0:Math.max(h+(w<700?130:56),w*1.45*H0/W0)/H0;town.style.width=px(W0);town.style.height=px(H0)}
@@ -86,10 +88,10 @@ function gain(){const n=C.nx;if(!n||busy||seen==null||n.have<=seen){seen=n?n.hav
  setTimeout(()=>{if(!bar.isConnected){busy=0;return}const f=mid($('.tw-card')),k=Math.min(3,to-from);fly(A+'star.webp',f,mid(bar),k,()=>{C.snd('star-pop')},()=>{busy=0;seen=to;if(!bar.isConnected)return;bar.firstChild.style.width=Math.min(1,to/n.need)*100+'%';bar.animate([{transform:'scale(1.3)'},{transform:'none'}],300);left.textContent=n.ready?'Ready to open!':`${to} of ${n.need} stars`;if(n.ready){sel=n.i;pickCls();card()}})},750)}
 function pickCls(){things.querySelectorAll('.tw-shop').forEach(e=>e.classList.toggle('sel',+e.dataset.i===sel))}
 function draw(host,ctx,o={}){
- C=ctx;ny=!!window.NYE&&NYE.on();N=ny?A+'ny/':A;const fresh=!host.querySelector('.tw-view');if(fresh&&!o.stay){sel=ctx.cur;keepX=null;busy=0;seen=ctx.seen}else if(ctx.nx&&seen==null)seen=ctx.nx.have;
+ C=ctx;skin();const fresh=!host.querySelector('.tw-view');if(fresh&&!o.stay){sel=ctx.cur;keepX=null;busy=0;seen=ctx.seen}else if(ctx.nx&&seen==null)seen=ctx.nx.have;
  if(o.sel!=null)sel=o.sel;
- host.innerHTML=`<div class="tw${ny?' ny':''}"><div class="tw-view"><div class="tw-town"><div class="tw-pic"></div><div class="tw-things"></div></div></div><div class="tw-top">${ctx.back===false?'<span class="tw-back" hidden></span>':'<button class="tw-back" data-act="mhome">&#8249; <span>Back</span></button>'}<span class="tw-pill notr"><img src="${A}coin.webp" alt=""><b class="tw-money">${ctx.cash}</b></span><span class="tw-pill notr"><img src="art/ui/gem.webp" alt=""><b>${ctx.gems}</b></span></div><div class="tw-card" aria-live="polite"></div><div class="tw-big" aria-live="polite"></div></div>`;
- view=$('.tw-view',host);town=$('.tw-town',host);things=$('.tw-things',host);size();things.innerHTML=build();card();if(ny)NYE.start($('.tw-nye',host),$('.tw-ball',host),$('.tw-big',host));if(window.trWalk)window.trWalk(host);
+ host.innerHTML=`<div class="tw${ny?' ny':H?' hol h-'+H:''}"><div class="tw-view"><div class="tw-town"><div class="tw-pic"></div><div class="tw-things"></div></div></div><div class="tw-top">${ctx.back===false?'<span class="tw-back" hidden></span>':'<button class="tw-back" data-act="mhome">&#8249; <span>Back</span></button>'}<span class="tw-pill notr"><img src="${A}coin.webp" alt=""><b class="tw-money">${ctx.cash}</b></span><span class="tw-pill notr"><img src="art/ui/gem.webp" alt=""><b>${ctx.gems}</b></span></div><div class="tw-card" aria-live="polite"></div><div class="tw-big" aria-live="polite"></div></div>`;
+ view=$('.tw-view',host);town=$('.tw-town',host);things=$('.tw-things',host);size();things.innerHTML=build();card();if(ny)NYE.start($('.tw-nye',host),$('.tw-ball',host),$('.tw-big',host));else if(H)HOL.start(host,H);if(window.trWalk)window.trWalk(host);
  if(keepX==null)look(sel);else{view.scrollLeft=keepX*K;view.scrollTop=keepY*K}
  view.addEventListener('scroll',()=>{keepX=view.scrollLeft/K;keepY=view.scrollTop/K},{passive:true});
  let d=null;view.addEventListener('pointerdown',e=>{ok2tap=true;if(e.pointerType==='mouse')d={x:e.clientX,y:e.clientY,l:view.scrollLeft,t:view.scrollTop}});
@@ -99,5 +101,5 @@ function draw(host,ctx,o={}){
 function pick(i){if(busy)return;const s=C.shops[i],e=things.querySelector(`.tw-shop[data-i="${i}"]`);sel=i;pickCls();if(s.own){const g=$('.tw-dog',things),[x,y,w]=dogAt(i);g.classList.add('go');g.style.left=px(x);g.style.top=px(y);g.style.width=px(w);setTimeout(()=>g.classList.remove('go'),1000)}else if(!s.next){e.classList.remove('no');void e.offsetWidth;e.classList.add('no')}look(i,true);card()}
 function cash(el,txt){const m=mid(el);el.remove();C.shops[+el.dataset.i].cash=0;fly(A+'coin.webp',m,mid($('.tw-pill')),4,null,()=>{const t=$('.tw-money');if(t)t.textContent=txt})}
 function opened(host,ctx,i,name){seen=ctx.nx?ctx.nx.have:null;draw(host,ctx,{stay:1,sel:i});look(i,true);const s=things.querySelector(`.tw-shop[data-i="${i}"]`),p=things.querySelector(`[data-p="${i}"]`),b=$('.tw-big',host);s.classList.add('pop');p.classList.add('in');b.classList.remove('on');void b.offsetWidth;b.textContent=name;b.classList.add('on')}
-const warm=()=>['webp'].forEach(()=>{const y=!!window.NYE&&NYE.on();[y?NPIC:PIC,...'c d ferry ship far'.split(' ').map(x=>(y?'ny/':'')+'boat-'+x)].forEach(n=>{new Image().src=A+n+'.webp'})});
+const warm=()=>{skin();[ny?A+NPIC:H?N+'town':A+PIC,...'c d ferry ship far'.split(' ').map(x=>N+'boat-'+x)].forEach(n=>{new Image().src=n+'.webp'})};
 return{draw,pick,cash,opened,warm,busy:()=>busy,redraw:h=>draw(h,C,{stay:1}),seen:()=>seen}})();
