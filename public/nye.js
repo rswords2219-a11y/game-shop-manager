@@ -1,5 +1,5 @@
 /* New Year's Eve on the town map: fireworks, chasing party lights, the ball drop and gold confetti.
-   On from Dec 28, 2026 through Jan 4, 2027 by the player's own clock, then the normal map comes back by itself.
+   On from Dec 28 through Jan 4 every year, by the player's own clock, then the normal map comes back by itself.
    Everything sits on the 1600 x 686 map picture. The show repeats: 24 seconds of ball drop, then midnight. */
 window.NYE=(()=>{
 const W=1600,H=686,LOOP=34,DROP=24;
@@ -12,7 +12,7 @@ const DOTS=LOTS.map(([x,y,a,b])=>{const n=Math.floor((a+b)*.26);return Array.fro
 const BX=674,B0=70,B1=119; /* the ball's pole, on the white roof by the diner */
 const R=(a,b)=>a+Math.random()*(b-a);
 let cv,c,ball,big,raf=0,t0=0,last=0,rockets,sparks,flashes,paper,next,mid,shown=false;
-const on=()=>{const d=new Date();return d>=new Date(2026,11,28)&&d<new Date(2027,0,5)};
+const on=()=>{const d=new Date(),m=d.getMonth(),n=d.getDate();return m===11&&n>=28||m===0&&n<=4};
 const layer=px=>`<canvas class="tw-nye" width="${W}" height="${H}" aria-hidden="true"></canvas><svg class="tw-ball" viewBox="${BX-20} ${B0-20} 40 ${B1-B0+36}" aria-hidden="true" style="left:${px(BX-20)};top:${px(B0-20)};width:${px(40)};height:${px(B1-B0+36)}">
  <path d="M${BX} ${B0-12}V${B1+13}" stroke="#1b2148" stroke-width="4.500" stroke-linecap="round"/><path d="M${BX} ${B0-12}V${B1+13}" stroke="#ffe08a" stroke-width="2" stroke-linecap="round"/>
  <radialGradient id="nyg"><stop offset=".45" stop-color="#fff0b0"/><stop offset="1" stop-color="#ffd95a" stop-opacity="0"/></radialGradient><g class="bl" transform="translate(${BX} ${B0})"><circle class="gl" r="19" fill="url(#nyg)" opacity=".28"/><circle r="10" fill="#8fb8ff" stroke="#1b2148" stroke-width="1.800"/>
