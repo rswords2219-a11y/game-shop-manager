@@ -913,6 +913,12 @@ body:has(.mend) #rpbtn{display:none}
 @media(max-width:560px){.tw-card{flex-wrap:wrap;gap:7px;padding:8px 10px}.tw-card>div{flex-basis:100%}.tw-btns{width:100%}.tw-btns button{flex:1;min-height:44px}.tw-tag{font-size:13px;padding:1px 7px 2px}.tw-bar{width:96px;height:11px}}
 @media(max-height:460px){.tw-card{padding:4px 6px 6px 12px;border-width:3px;border-radius:15px;bottom:calc(env(safe-area-inset-bottom) + 5px);width:auto;max-width:min(560px,70%);left:calc(env(safe-area-inset-left) + 8px);transform:none}.tw-card h2{font-size:16px}.tw-card p{font-size:12px;line-height:1.15}.tw-card button{min-height:40px;font-size:15px;padding:0 12px}.tw-tag{font-size:12px;padding:1px 6px 2px}.tw-bar{width:86px;height:10px}.tw-top{padding-top:calc(env(safe-area-inset-top) + 6px)}.tw-back,.tw-pill{min-height:40px;font-size:16px}body:has(.tw) #rpbtn{top:6px;left:calc(env(safe-area-inset-left) + 118px)}.tw-cash{width:42px;height:42px}}
 @media(prefers-reduced-motion:reduce){.tw *{animation:none!important;transition:none!important}}
+/* New Year's Eve skin */
+.tw.ny{background:#0b1440}.ny .tw-gulls{display:none}.ny .tw-shop>img{filter:drop-shadow(0 5px 5px #000a)}.ny .tw-shop.lock>img{filter:brightness(.42) saturate(.5)}.ny .tw-shop.next>img{filter:brightness(.82)}
+.ny .tw-mill{filter:brightness(.55) saturate(.8) hue-rotate(-8deg)}.ny .tw-crane{filter:brightness(.7)}.ny .tw-fall i,.ny .tw-foam{filter:brightness(.62) hue-rotate(8deg)}.ny .tw-wave{filter:opacity(.45)}.ny .tw-glint{filter:opacity(.6)}.ny .tw-wake{opacity:.4}
+.ny .tw-wheel .tw-spin{filter:drop-shadow(0 0 5px #ff6ab8)}
+.tw-nye{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}.tw-ball{position:absolute;pointer-events:none;overflow:visible}
+.ny .tw-pic{background-image:url(art/town/ny/town-ny-1.webp)}.ny .tw-fount{background-image:url(art/town/ny/fountain.webp)}.ny .tw-flag{background-image:url(art/town/ny/flag-wave.webp)}
 #day{background:linear-gradient(#fff3,#fff0 40%),var(--homebg) center 30%/cover}.lotwrap .crowd{color:var(--ink)}.lotwrap .crowd>i{background:#cdd3e2}
 .mrays{width:2200px;height:2200px;border-radius:50%;background:repeating-conic-gradient(#fff6 0 9deg,#fff0 9deg 18deg);-webkit-mask:radial-gradient(#000 20%,#0000 62%);mask:radial-gradient(#000 20%,#0000 62%);animation:mrays 40s linear infinite}@keyframes mrays{to{transform:rotate(360deg)}}
 .mz .mpop{position:absolute;inset:0;transform-origin:50% 90%;animation:mpop .55s cubic-bezier(.2,1.5,.4,1) both;pointer-events:none}@keyframes mpop{from{opacity:0;transform:translateY(160px) scale(.8)}to{opacity:1;transform:none}}
@@ -960,7 +966,7 @@ body:has(.mend) #rpbtn{display:none}
   <div id="modal" class="ov" hidden></div>
   <div id="toasts"></div>
 </div>
-<script src="lang/es.js?v=1229d"></script>
+<script src="lang/es.js?v=1229e"></script>
 <script>
 /* ===== Languages: English is written in the game; other languages translate what is on screen. Add one by adding a file in lang/ and a line here. ===== */
 window.LANGS={en:'English',es:'Español'};
@@ -1005,10 +1011,11 @@ window.LANG=(()=>{try{const l=localStorage.getItem('shopManager.lang');return l&
   let t0=document.title;setInterval(()=>{if(document.title!==t0){document.title=tr(document.title);t0=document.title}},2000)};
  document.readyState==='loading'?document.addEventListener('DOMContentLoaded',start):start()})();
 </script>
-<script>/* VERSION is raised by hand for each real update; the build number is filled in by build.py when it goes live */window.VERSION='0.12.0';window.BUILDNO='__BUILDNO__';if(BUILDNO.startsWith('__'))BUILDNO='test';</script>
+<script>/* VERSION is raised by hand for each real update; the build number is filled in by build.py when it goes live */window.VERSION='0.13.0';window.BUILDNO='__BUILDNO__';if(BUILDNO.startsWith('__'))BUILDNO='test';</script>
 <script src="menus-data.js?v=1228b"></script>
 <script src="menus.js?v=1229c"></script>
-<script src="town.js?v=1228a"></script>
+<script src="nye.js?v=1228n"></script>
+<script src="town.js?v=1228n"></script>
 <script>
 {
 'use strict';

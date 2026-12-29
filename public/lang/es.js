@@ -968,5 +968,6 @@ Object.assign(window.I18N.es,{
 "Rusty's Garage, for keeps":"Rusty's Garage, para siempre",
 "GONE FISHING!":"¡ME FUI A PESCAR!",
 "Rusty is retired":"Rusty se jubiló",
-"is yours. Rusty's Garage stays open: come back any time to finish your stars.":"es tuyo. Rusty's Garage sigue abierto: vuelve cuando quieras a completar tus estrellas."
+"is yours. Rusty's Garage stays open: come back any time to finish your stars.":"es tuyo. Rusty's Garage sigue abierto: vuelve cuando quieras a completar tus estrellas.",
+"Happy New Year!":"¡Feliz Año Nuevo!"
 });
