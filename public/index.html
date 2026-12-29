@@ -1011,7 +1011,7 @@ window.LANG=(()=>{try{const l=localStorage.getItem('shopManager.lang');return l&
   let t0=document.title;setInterval(()=>{if(document.title!==t0){document.title=tr(document.title);t0=document.title}},2000)};
  document.readyState==='loading'?document.addEventListener('DOMContentLoaded',start):start()})();
 </script>
-<script>/* VERSION is raised by hand for each real update; the build number is filled in by build.py when it goes live */window.VERSION='0.13.0';window.BUILDNO='__BUILDNO__';if(BUILDNO.startsWith('__'))BUILDNO='test';</script>
+<script>/* VERSION is raised by hand for each real update; the build number is filled in by build.py when it goes live */window.VERSION='0.13.1';window.BUILDNO='__BUILDNO__';if(BUILDNO.startsWith('__'))BUILDNO='test';</script>
 <script src="menus-data.js?v=1228b"></script>
 <script src="menus.js?v=1229c"></script>
 <script src="nye.js?v=1228n"></script>
@@ -2809,7 +2809,10 @@ ${FI?`<mask id="${fmId}" maskUnits="userSpaceOnUse" x="0" y="0" width="300" heig
    if(!calmFx)b.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(26px) rotate(5deg)',opacity:0,offset:.45},{transform:'translateY(-26px) rotate(-5deg)',opacity:0,offset:.5},{transform:'translateY(0)',opacity:1}],{duration:430,delay:i*45});
    setTimeout(()=>{b.style.setProperty('--c',s.c);b.querySelector('span').textContent=s.code},calmFx?0:200+i*45)});
   const u=x.stage.querySelector('#puse');u.disabled=true;u.textContent='Pick a swatch';x.tip('Fresh spray-out cards. Pick the closest.')});
- const startSpray=()=>{if(x.car.candy){ph='done';x.loop=null;x.gun=null;return sprayCoat(x,sel.c,(k,qs)=>matchDone(qs,k==='r'))}
+ /* The overlap spray is Ocean Drive only (Rob, Dec 29). Candy cars anywhere else get the quick swipe; a two-color fade still comes out in two colors. */
+ const rowSpray=x.car.candy&&D&&SHOPS[D.L.si].id==='ocean';let mate=null;
+ const startSpray=()=>{if(!rowSpray&&x.car.candy&&x.car.layers===3){mate=fadeMate(sel.c)[1];const ys=cells.map(c=>c.y),y0=Math.min(...ys),y1=Math.max(...cells.map(c=>c.y+c.h));svg.querySelector('defs').insertAdjacentHTML('beforeend',`<linearGradient id="fadeg" gradientUnits="userSpaceOnUse" x1="0" y1="${y0}" x2="0" y2="${y1}"><stop offset=".15" stop-color="${sel.c}"/><stop offset=".85" stop-color="${mate}"/></linearGradient><linearGradient id="fadeo" gradientUnits="userSpaceOnUse" x1="0" y1="${y0}" x2="0" y2="${y1}"><stop offset=".15" stop-color="${col}"/><stop offset=".85" stop-color="${mate}"/></linearGradient>`);rp.previousElementSibling.setAttribute('fill','url(#fadeo)')}
+  if(rowSpray){ph='done';x.loop=null;x.gun=null;return sprayCoat(x,sel.c,(k,qs)=>matchDone(qs,k==='r'))}
   ph='spray';x.loop='job-spray-loop';sfx('job-gun-click',.8);x.timeLimit(10+sprayExtra());rp.setAttribute('fill','url(#prim)');svg.querySelector('#bg2').setAttribute('stop-color',sel.c);at(gun,{fill:sel.c});pa.innerHTML='';x.stage.querySelector('#sw').hidden=true;svg.scrollIntoView({block:'nearest',behavior:'smooth'});
   x.tip(blend?'Hold and sweep over the new panel. The blend will feather it into the old paint.':'Hold and sweep over the new panel.')};
  x.stage.querySelector('#puse').addEventListener('click',()=>{if(!sel)return;if(D&&(D.L.si===0&&D.n<25||x.car.candy)){blend=false;return startSpray()}ph='blend';
@@ -2818,9 +2821,9 @@ ${FI?`<mask id="${fmId}" maskUnits="userSpaceOnUse" x="0" y="0" width="300" heig
   pa.querySelector('#pb1').addEventListener('click',()=>{blend=true;spend(x.car,cost,'Blend materials');startSpray()});
   pa.querySelector('#pb0').addEventListener('click',()=>{blend=false;startSpray()})});
  const spray=p=>{at(gun,{cx:p.x,cy:p.y,opacity:.4});
-  cells.forEach((c,i)=>{if(!painted.has(i)&&Math.hypot(p.x-(c.x+c.w/2),p.y-(c.y+c.h/2))<Math.max(26,c.w*.8)){painted.add(i);rs[i].setAttribute('fill',sel.c)}});
+  cells.forEach((c,i)=>{if(!painted.has(i)&&Math.hypot(p.x-(c.x+c.w/2),p.y-(c.y+c.h/2))<Math.max(26,c.w*.8)){painted.add(i);rs[i].setAttribute('fill',mate?'url(#fadeg)':sel.c)}});
   x.prog(painted.size/cells.length);
-  if(painted.size>=cells.length*coverNeed()){ph='done';x.loop=null;loopOff();rp.setAttribute('fill',sel.c);if(blend){at(svg.querySelector('#bl'),{opacity:1});at(svg.querySelector('#tape'),{opacity:0})}
+  if(painted.size>=cells.length*coverNeed()){ph='done';x.loop=null;loopOff();rp.setAttribute('fill',mate?'url(#fadeg)':sel.c);if(blend){at(svg.querySelector('#bl'),{opacity:1});at(svg.querySelector('#tape'),{opacity:0})}
    matchDone(tq(x.el()-(x.tFlake||0),9))}};
  /* the color match, the bet and what comes after the spray. qs: how well it was sprayed */
  const matchDone=(qs,rough)=>{
