@@ -779,7 +779,7 @@ body.raining #day::after{content:'';position:absolute;inset:0;pointer-events:non
 @media(min-width:700px) and (min-height:541px){#stage.xmv:has(.btn):not(:has(.sw,.wtools)) svg{max-height:max(170px,calc(100dvh - 400px))}}
 /* ---- new menus (Dec 24): see menus.js ---- */
 .mz{position:fixed;inset:0;z-index:20;overflow:hidden;background:#20305f;font:900 16px/1.2 Nunito,system-ui,sans-serif;color:#fff;user-select:none;-webkit-user-select:none;text-align:left;touch-action:manipulation}
-.mz *{box-sizing:border-box;margin:0}.mz .mst{position:absolute;transform-origin:0 0}.mz .ma,.mz .pc{position:absolute}.mz .pc{transform-origin:0 0;width:0;height:0}.mz img{display:block;max-width:none}.mz .mst>img{pointer-events:none}
+.mz *{box-sizing:border-box;margin:0}.mz .mst{position:absolute;transform-origin:0 0}.mz .ma,.mz .pc{position:absolute}.mz .pc{transform-origin:0 0;width:0;height:0}.mz img{display:block;max-width:none}.mz .mst>img{pointer-events:none}.mz img[data-act]{pointer-events:auto;-webkit-touch-callout:none}
 .mz .mL{font-family:'Lilita One',Impact,sans-serif;font-weight:400}.mz .mc{text-align:center}.mz .mf{display:flex;align-items:center}.mz .mhang img{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 8px 6px #0007)}
 .mz [data-act]{cursor:pointer;-webkit-tap-highlight-color:transparent}.mz .mgo:active>.ma,.mz .pc[data-act]:active>.ma{translate:0 4px}.mz .mnode:active{opacity:.75}.mz [data-act]:focus{outline:none}.mz [data-act]:focus-visible{outline:4px solid #fff}
 .mz .mgo>.ma{animation:mgob 2.6s ease-in-out infinite}@keyframes mgob{0%,72%,100%{translate:0 0}82%{translate:0 -7px}90%{translate:0 1px}}
@@ -1028,9 +1028,9 @@ window.LANG=(()=>{try{const l=localStorage.getItem('shopManager.lang');return l&
   let t0=document.title;setInterval(()=>{if(document.title!==t0){document.title=tr(document.title);t0=document.title}},2000)};
  document.readyState==='loading'?document.addEventListener('DOMContentLoaded',start):start()})();
 </script>
-<script>/* VERSION is raised by hand for each real update; the build number is filled in by build.py when it goes live */window.VERSION='0.14.1';window.BUILDNO='__BUILDNO__';if(BUILDNO.startsWith('__'))BUILDNO='test';</script>
+<script>/* VERSION is raised by hand for each real update; the build number is filled in by build.py when it goes live */window.VERSION='0.14.2';window.BUILDNO='__BUILDNO__';if(BUILDNO.startsWith('__'))BUILDNO='test';</script>
 <script src="menus-data.js?v=1228b"></script>
-<script src="menus.js?v=1229c"></script>
+<script src="menus.js?v=1230a"></script>
 <script src="nye.js?v=1229n"></script>
 <script src="holiday.js?v=1229h"></script>
 <script src="town.js?v=1229h"></script>
@@ -1427,7 +1427,7 @@ const BUYERS=['Private buyer','Lakeside Auto Sales','Online flipper','Weekend co
 /* ---------- state ---------- */
 const KEY='shopManager.v1';
 /* ---------- sound ---------- */
-const SFXN=['job-weld-loop','job-plasma-loop','job-blast-loop','job-ewheel-loop','job-bubbles-loop','job-heatgun-loop','job-file-loop','job-tireoff-loop','job-bead','job-plug','job-weight','job-wheelgun','job-quickjack','race-start','rain-start','judge-applause','hall-reveal','park-clean','park-bump','scan-pulse','bet-won','bet-lost','gauge-rise','gauge-air-loop','gauge-lamp-loop','job-tape','job-pinstripe','paint-depth','dent-crease-2','dent-cavein','event-rushhour','event-flicker','event-inspector','event-rescue','event-cheer','event-camera','coin-payday','coin-single','combo','cust-arrive','cust-walkout','fuel-fill','gem','handoff','mood-angry','mood-happy','mood-love','not-enough','pip-fill','shop-buy-once','shop-locked','shop-max','shop-select','shop-upgrade','tip-big','ui-back','ui-tab','ui-tap','mood-happy-m','mood-love-m','mood-angry-m','job-bolt','job-brush-loop','job-buff-loop','job-chain','job-da-loop','job-done','job-foam','job-glass-seat','job-gun-click','job-hammer','job-hand-sand','job-hydraulic-loop','job-panel','job-pdr-tap','job-puller-pop','job-ratchet','job-rinse-loop','job-sealant','job-spray-loop','job-squeegee'];
+const SFXN=['job-weld-loop','job-plasma-loop','job-blast-loop','job-ewheel-loop','job-bubbles-loop','job-heatgun-loop','job-file-loop','job-tireoff-loop','job-bead','job-plug','job-weight','job-wheelgun','job-quickjack','race-start','rain-start','judge-applause','hall-reveal','park-clean','park-bump','scan-pulse','bet-won','bet-lost','gauge-rise','gauge-air-loop','gauge-lamp-loop','job-tape','job-pinstripe','paint-depth','dent-crease-2','dent-cavein','event-rushhour','event-flicker','event-inspector','event-rescue','event-cheer','event-camera','coin-payday','coin-single','combo','cust-arrive','cust-walkout','fuel-fill','gem','handoff','mood-angry','mood-happy','mood-love','not-enough','pip-fill','shop-buy-once','shop-locked','shop-max','shop-select','shop-upgrade','tip-big','ui-back','ui-tab','ui-tap','mood-happy-m','mood-love-m','mood-angry-m','job-bolt','job-brush-loop','job-buff-loop','job-chain','job-da-loop','job-done','job-foam','job-glass-seat','job-gun-click','job-hammer','job-hand-sand','job-hydraulic-loop','job-panel','job-pdr-tap','job-puller-pop','job-ratchet','job-rinse-loop','job-sealant','job-spray-loop','job-squeegee','dog-woof','dog-double-bark','dog-growl','dog-snorty-pant','dog-aroo'];
 let AC=null;const SB={},SLAST={};
 function audioInit(){if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}
  SFXN.forEach(n=>fetch(`sfx/${n}.mp3`).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>AC.decodeAudioData(b,ok,no))).then(buf=>SB[n]=buf).catch(()=>{}))}
@@ -1453,6 +1453,10 @@ function sparkle(svg,cx,cy,n=10){if(!svg)return;for(let i=0;i<n;i++){const a=Mat
  c.setAttribute('fill',i%3?'#fff':'#ffe27a');c.setAttribute('class','spk');c.style.setProperty('--sx',(Math.cos(a)*d).toFixed(1)+'px');c.style.setProperty('--sy',(Math.sin(a)*d).toFixed(1)+'px');svg.appendChild(c);setTimeout(()=>c.remove(),700)}}
 function sfx(n,vol=1,delay=0){hapSfx(n);if(!S||S.mute||!AC||!SB[n])return;const now=AC.currentTime;if(SLAST[n]&&now-SLAST[n]<.06)return;SLAST[n]=now;
  if(AC.state==='suspended')AC.resume();const src=AC.createBufferSource(),g=AC.createGain();src.buffer=SB[n];g.gain.value=vol*sfxV();src.connect(g);g.connect(AC.destination);src.start(now+delay)}
+/* The bulldog on the start menu: one of 5 sounds per tap, never the same one twice in a row, and the two barks come up most. A new tap cuts off the last sound. */
+const DOGS={'dog-woof':3,'dog-double-bark':3,'dog-growl':2,'dog-snorty-pant':2,'dog-aroo':2};let DOGL='',DOGP=null;
+function dogBark(){if(!S||S.mute||!AC)return;const l=Object.keys(DOGS).filter(n=>n!==DOGL&&SB[n]);if(!l.length)return;let r=Math.random()*l.reduce((t,n)=>t+DOGS[n],0);const n=l.find(n=>(r-=DOGS[n])<0)||l[0];DOGL=n;
+ if(AC.state==='suspended')AC.resume();if(DOGP)try{DOGP.stop()}catch(e){}const src=AC.createBufferSource(),g=AC.createGain();src.buffer=SB[n];g.gain.value=.9*sfxV();src.connect(g);g.connect(AC.destination);src.start();DOGP=src}
 /* End-of-shift star sting, made in code: a drum roll with a harp-like sweep, then a chime and a thump per star. The third star gets a cymbal and a shower of little bells. */
 /* New-shop fanfare, made in code: cash register ka-ching, a snare roll with a rising whoosh, a big brass chord with a cymbal, then keys jingling and bells. About 3 seconds. */
 function shopFanfare(){const A=AC;if(!A||!S||S.mute||!sfxV())return;if(A.state==='suspended')A.resume();
@@ -3784,7 +3788,7 @@ function devModal(){
  ${hasRooms()?`<h3 class="sub">Shop items in ${esc(SHOPS[S.cur].n)}</h3><div class="lessl">${[1,2,3].map(n=>`<button class="lchip" style="background:#fff" data-act="devitems" data-n="${n}">All level ${n}</button>`).join('')}</div><p class="note">Level 1 also takes away the one-time buys; 2 and 3 own them.</p>`:''}
  <h3 class="sub">Upgrade bar in the shop view</h3><div class="lessl">${['Normal','Slim','Hide while swiping'].map((t,n)=>`<button class="lchip" style="background:${rbarM()===n?'var(--yel)':'#fff'}" data-act="devbar" data-n="${n}">${t}</button>`).join('')}</div>`,[{t:'Close',cls:'ghost'}]);
 }
-const ACT={
+const ACT={dog:dogBark,
  dev:()=>{if(DEV)devModal()},
  settings:()=>settingsModal(),
  devshop:el=>{S.cur=+el.dataset.i;S.seen['shop'+S.cur]=1;view='shop';tab='lv';applyScene();save();renderHub();devModal()},
@@ -3869,7 +3873,7 @@ const ACT={
  pause:()=>{if(D&&!D.over&&MUS&&!MUS.paused&&MG&&AC)MG.gain.setTargetAtTime(MBASE*musV()*.3,AC.currentTime,.2);if(D&&!D.over)modal('<h2>Paused</h2><p>The clock stops while this is open.</p>',[{t:'Back to work',cls:'pri',f:()=>{if(MG&&AC)MG.gain.setTargetAtTime(MBASE*musV(),AC.currentTime,.2)}},{t:'Close up early',f:()=>{D.t=D.len;endShift()}}])},
  m:el=>{const b=MB[+el.dataset.m];if(!b)return;if(!b.keep)closeModal();b.f&&b.f();if(D&&!D.over)flushPending()}
 };
-const SFXACT={tab:'ui-tab',flip:'shop-select',endgo:'',mtab:'ui-tab',mhome:'ui-back',mlback:'ui-back',mpickx:'ui-back',front:'',rclose:'ui-back',map:'ui-tab',twpick:'shop-select',twcash:'coin-payday',twbuy:'',ritem:'',rup:'',lot:'',bay:'',claim:'',m:'ui-tap'};
+const SFXACT={dog:'',tab:'ui-tab',flip:'shop-select',endgo:'',mtab:'ui-tab',mhome:'ui-back',mlback:'ui-back',mpickx:'ui-back',front:'',rclose:'ui-back',map:'ui-tab',twpick:'shop-select',twcash:'coin-payday',twbuy:'',ritem:'',rup:'',lot:'',bay:'',claim:'',m:'ui-tap'};
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el||el.disabled)return;const a=el.dataset.act,sn=a in SFXACT?SFXACT[a]:'ui-tap';if(sn)sfx(sn,.8);const f=ACT[a];if(f)f(el,e)});
 
 /* ---------- boot ---------- */

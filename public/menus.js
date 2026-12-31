@@ -55,6 +55,8 @@ const person=(id,pose,cx,feet,g=1,flip=0,z=0)=>{const [h,w]=PH[id][pose-1],H=h*g
 const GEARP=(()=>{let d='';for(let i=0;i<8;i++){const a=i*Math.PI/4,p=(r,o)=>`${(24+Math.cos(a+o)*r).toFixed(1)} ${(24+Math.sin(a+o)*r).toFixed(1)}`;d+=(i?'L':'M')+p(15.5,-.24)+'L'+p(21.5,-.17)+'L'+p(21.5,.17)+'L'+p(15.5,.24)}return d+'Z'})();
 const GEARB=`<button class="mgear" data-act="settings" aria-label="Settings"><svg viewBox="0 0 48 48" width="42" height="42"><path d="${GEARP}" fill="#5a6684" stroke="#23293e" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="24" r="6.5" fill="#fff" stroke="#23293e" stroke-width="3"/></svg></button>`;
 /* ---------- start menu ---------- */
+/* tap the bulldog and he barks (dogBark in index.html) */
+const DOGT='alt="Bulldog" data-act="dog" role="button" tabindex="0"';
 function home(c){
  const k=c.id,d=DT[k],{P,W,H}=geo(1040),dx=W/2-590,by=H-820,oy=by/2,ty=P?222+(H-1040)*.12:BG[k][1]+oy*.7;let h=bg(k,ty,{own:c.own});
  const lk=c.lock,who=c.who,mo=who==='mo',dog=mo?'glass':d.dog[0];
@@ -64,13 +66,13 @@ function home(c){
  if(!P){
   if(d.car)h+=shad(d.car[1]+d.car[3]/2+dx,F-6,d.car[3]*.96,34,'0009')+im(`${A}${d.car[0]}.webp`,d.car[1]+dx,d.car[2]-lift+by,d.car[3],0,'filter:drop-shadow(0 0 2px #fff8)');
   h+=person(who,1,d.per[0]+dx+(PH[who][0][1]>260&&d.car?-28:0),F,1,who==='beto'&&k==='ocean'?1:0);
-  if(FWD[k]){const dh=FWD[k];h+=shad(868+dx,642+by,130)+`<img class="ma" src="${dogSrc(dog)}" alt="" style="left:${868+dx}px;top:${646-dh+by}px;height:${dh}px;transform:translateX(-50%);filter:drop-shadow(0 4px 3px #0005)">`}
-  else{const dd=d.dog;h+=shad(dd[1]+dx+70,dd[2]+dd[3]+by-4,140)+im(dogSrc(dog),dd[1]+dx,dd[2]+by,0,dd[3],'filter:drop-shadow(0 4px 3px #0005)')}
+  if(FWD[k]){const dh=FWD[k];h+=shad(868+dx,642+by,130)+`<img class="ma" src="${dogSrc(dog)}" ${DOGT} style="left:${868+dx}px;top:${646-dh+by}px;height:${dh}px;transform:translateX(-50%);filter:drop-shadow(0 4px 3px #0005)">`}
+  else{const dd=d.dog;h+=shad(dd[1]+dx+70,dd[2]+dd[3]+by-4,140)+im(dogSrc(dog),dd[1]+dx,dd[2]+by,0,dd[3],'filter:drop-shadow(0 4px 3px #0005)').replace('alt=""',DOGT)}
  }else{
   F=H-228;g=Math.min(1,.74+(H-1040)*.0011);
   if(d.car){const cw=d.car[3]*g,ch=(d.per[1]-d.car[2])*g,cx=W/2+82*Math.min(1,W/620);h+=shad(cx,F-4,cw*.96,28,'0009')+im(`${A}${d.car[0]}.webp`,cx-cw/2,F-ch,cw,0,'filter:drop-shadow(0 0 2px #fff8)');h+=person(who,1,cx-cw/2-28,F,g*.98)}
   else h+=person(who,1,W/2-20,F,Math.min(1.05,g*1.18));
-  const dh=(d.car?118:128)*Math.min(1,g+.08);h+=shad(W/2+(k==='own'?208:d.car?248:170),F+(d.car?46:4),110)+`<img class="ma" src="${dogSrc(dog)}" alt="" style="left:${W/2+(k==='own'?208:d.car?248:170)}px;top:${F+(d.car?50:8)-dh}px;height:${dh}px;transform:translateX(-50%)${k==='paddock'?' scaleX(-1)':''};filter:drop-shadow(0 4px 3px #0005)">`;
+  const dh=(d.car?118:128)*Math.min(1,g+.08);h+=shad(W/2+(k==='own'?208:d.car?248:170),F+(d.car?46:4),110)+`<img class="ma" src="${dogSrc(dog)}" ${DOGT} style="left:${W/2+(k==='own'?208:d.car?248:170)}px;top:${F+(d.car?50:8)-dh}px;height:${dh}px;transform:translateX(-50%)${k==='paddock'?' scaleX(-1)':''};filter:drop-shadow(0 4px 3px #0005)">`;
  }
  if(lk)h+='</div>';
  /* top: player plate, gear, money */
